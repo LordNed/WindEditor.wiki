@@ -15,7 +15,7 @@ Thereafter are the chunks themselves. The data within them depends on the chunk 
 
 Chunk List:
 
-2DMA - Onscreen Mini-Map Properties
+[2DMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#2dma) - Onscreen Mini-Map Properties
 
 [ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
 
@@ -80,6 +80,18 @@ TRES - Treasure Chests
 Virt - Part of Environment Lighting
 
 LGTV - Assumed to be an interior light source; shares the same structure as LGHT 
+
+###2DMA
+***
+Theoretically related to the Minimap. Some Stages have entries which are all zeros. Looks like a lot of single-byte values. Thoughts: Maybe its minimap offset/rotation? Doesn't seem to be tied to rooms. M_NewD2_Stage has two entries, others tested (Kaze_Stage, Orich_Stage) have one. Maybe it's related to Tingle Tuner and the gameboy? Maybe it's related to the in-game sea-chart map and not the minimap? Either way, looks like you can shove it full of zeros and the game likes that so...
+
+````csharp
+//0x10/16 bytes long
+/*0x0:*/ unknown; //4 bytes 
+/*0x4:*/ unknown; //8 bytes?
+/*0xC:*/ unknown; //4 bytes
+````
+
 
 ###ACTR
 ***
