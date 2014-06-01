@@ -16,7 +16,7 @@ Thereafter are the chunks themselves. The data within them depends on the chunk 
 Chunk List:
 * [2DMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#2dma) - Onscreen Mini-Map Properties
 * [ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
-* AROB - Camera waypoint, like RARO
+* [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob) - Camera waypoint, like RARO
 * CAMR - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
 * Colo - Part of Environment Lighting
 * DMAP - Dungeon Map Properties
@@ -91,6 +91,21 @@ Settings for the minimap.
 ````
 
 Defines the actors that appear within the scene.
+
+
+###AROB
+***
+````csharp
+/*0x00*/ float xCoord;
+/*0x04*/ float yCoord;
+/*0x08*/ float zCoord;
+/*0x0C*/ short xRot;
+/*0x0E*/ short yRot;
+/*0x10*/ short zRot;
+/*0x12*/ short padding;
+````
+Camera waypoints for the RCAM and CAMR chunks.
+
 
 ###FLOR
 ***
