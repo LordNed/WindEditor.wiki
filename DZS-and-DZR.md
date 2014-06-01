@@ -86,10 +86,24 @@ LGTV - Assumed to be an interior light source; shares the same structure as LGHT
 Theoretically related to the Minimap. Some Stages have entries which are all zeros. Looks like a lot of single-byte values. Thoughts: Maybe its minimap offset/rotation? Doesn't seem to be tied to rooms. M_NewD2_Stage has two entries, others tested (Kaze_Stage, Orich_Stage) have one. Maybe it's related to Tingle Tuner and the gameboy? Maybe it's related to the in-game sea-chart map and not the minimap? Either way, looks like you can shove it full of zeros and the game likes that so...
 
 ````csharp
-//0x10/16 bytes long
-/*0x0:*/ unknown; //4 bytes 
-/*0x4:*/ unknown; //8 bytes?
-/*0xC:*/ unknown; //4 bytes
+//0x38/56 bytes long
+/*0x00*/ float fullMapImageScaleX;
+/*0x04*/ float fullMapImageScaleY;
+/*0x08*/ float fullMapSpaceScaleX;
+/*0x0C*/ float fullMapSpaceScaleY;
+/*0x10*/ float fullMapXCoord;
+/*0x14*/ float fullMapYCoord;
+/*0x18*/ float zoomedMapXScrolling1; //Something with scrolling, but that's also defined below?
+/*0x1C*/ float zoomedMapYScrolling1; //Does something like scrolling on y-axis
+/*0x20*/ float zoomedMapXScrolling2;
+/*0x24*/ float zoomedMapYScrolling2;
+/*0x28*/ float zoomedMapXCoord;
+/*0x2C*/ float zoomedMapYCoord;
+/*0x30*/ float zoomedMapScale; //That's what it appeared to affect, anyway
+/*0x34*/ int8 unknown1; //Always 0x80?
+/*0x35*/ int8 mapIndex; //number of the map image to use. For instance, using the first image would be 80, the second 81, and so on.
+/*0x36*/ int8 unknown2; //variable, but changing it has no immediate result
+/*0x37*/ int8 padding;
 ````
 
 
