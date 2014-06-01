@@ -96,6 +96,7 @@ Defines the actors that appear within the scene.
 ###AROB
 ***
 ````csharp
+//0x14/20 bytes long
 /*0x00*/ float xCoord;
 /*0x04*/ float yCoord;
 /*0x08*/ float zCoord;
