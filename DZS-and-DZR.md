@@ -17,7 +17,7 @@ Chunk List:
 
 2DMA - Onscreen Mini-Map Properties
 
-ACTR - Actor Info
+[ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
 
 AROB - Camera waypoint, like RARO
 
