@@ -4,7 +4,7 @@ They both begin with an integer, which represents the number of chunks within th
 
 Chunk headers
 
-`0x0C/12 bytes long`
+`//0x0C/12 bytes long`
 
 `/*0x00*/ string chunkType;`<p>
 `/*0x04*/ int numEntries;`<p>
