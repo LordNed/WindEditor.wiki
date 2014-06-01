@@ -17,7 +17,7 @@ Chunk List:
 * [2DMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#2dma) - Onscreen Mini-Map Properties
 * [ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
 * [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob) - Camera waypoint, like RARO
-* CAMR - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
+* [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr) - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
 * Colo - Part of Environment Lighting
 * DMAP - Dungeon Map Properties
 * EnvR - Part of Environment Lighting
@@ -106,6 +106,19 @@ Defines the actors that appear within the scene.
 /*0x12*/ short padding;
 ````
 Camera waypoints for the RCAM and CAMR chunks.
+
+
+###CAMR
+***
+````csharp
+//0x14/20 bytes long
+/*0x00*/ string cameraType; //String, from a list in the .dol, giving the camera type
+/*0x10*/ raroIndex; //index of the RARO chunk this entry uses
+/*0x11*/ padding;
+/*0x12*/ padding; //to the nearest 4
+/*0x13*/ padding;
+````
+Camera behavior during events.
 
 
 ###FLOR
