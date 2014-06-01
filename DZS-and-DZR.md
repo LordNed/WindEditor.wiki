@@ -17,7 +17,7 @@ Chunk List:
 * [2DMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#2dma) - Onscreen Mini-Map Properties
 * [ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
 * [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob) - Camera waypoint, like RARO
-* [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr) - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
+* [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr) - Sets a camera behavior for certain events; points to a RARO or AROB entry
 * [Colo](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#colo) - Part of Environment Lighting
 * DMAP - Dungeon Map Properties
 * EnvR - Part of Environment Lighting
