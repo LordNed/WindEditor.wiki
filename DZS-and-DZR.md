@@ -99,3 +99,4 @@ Defines the actors within a scene.
 /*0x1C*/ short zRot;
 /*0x1E*/ short enemyNumber; //Enemies are given a number here based on their position in the actor list
 ````
+***
