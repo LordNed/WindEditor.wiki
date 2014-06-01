@@ -83,8 +83,6 @@ LGTV - Assumed to be an interior light source; shares the same structure as LGHT
 
 ###2DMA
 ***
-Theoretically related to the Minimap. Some Stages have entries which are all zeros. Looks like a lot of single-byte values. Thoughts: Maybe its minimap offset/rotation? Doesn't seem to be tied to rooms. M_NewD2_Stage has two entries, others tested (Kaze_Stage, Orich_Stage) have one. Maybe it's related to Tingle Tuner and the gameboy? Maybe it's related to the in-game sea-chart map and not the minimap? Either way, looks like you can shove it full of zeros and the game likes that so...
-
 ````csharp
 //0x38/56 bytes long
 /*0x00*/ float fullMapImageScaleX;
@@ -105,12 +103,10 @@ Theoretically related to the Minimap. Some Stages have entries which are all zer
 /*0x36*/ int8 unknown2; //variable, but changing it has no immediate result
 /*0x37*/ int8 padding;
 ````
-
+Settings for the minimap.
 
 ###ACTR
 ***
-Defines the actors within a scene.
-
 ````csharp
 //0x20/32 bytes long
 /*0x00*/string name; //0x8/8 bytes total space 
@@ -126,4 +122,5 @@ Defines the actors within a scene.
 /*0x1C*/ short zRot;
 /*0x1E*/ short enemyNumber; //Enemies are given a number here based on their position in the actor list
 ````
-***
+
+Defines the actors that appear within the scene.
