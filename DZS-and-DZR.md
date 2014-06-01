@@ -15,71 +15,71 @@ Thereafter are the chunks themselves. The data within them depends on the chunk 
 
 Chunk List:
 
-[2DMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#2dma) - Onscreen Mini-Map Properties
+> [2DMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#2dma) - Onscreen Mini-Map Properties
 
-[ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
+> [ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
 
-AROB - Camera waypoint, like RARO
+> AROB - Camera waypoint, like RARO
 
-CAMR - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
+> CAMR - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
 
-Colo - Part of Environment Lighting
+> Colo - Part of Environment Lighting
 
-DMAP - Dungeon Map Properties
+> DMAP - Dungeon Map Properties
 
-EnvR - Part of Environment Lighting
+> EnvR - Part of Environment Lighting
 
-Evnt - Worldspace Events
+> Evnt - Worldspace Events
 
-FILI - Room Properties
+> FILI - Room Properties
 
-[FLOR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#flor) - Floor definitions for multi-floor worldspaces
+> [FLOR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#flor) - Floor definitions for multi-floor worldspaces
 
-LGHT - Interior Light source
+> LGHT - Interior Light source
 
-LBNK - Padding?
+> LBNK - Padding?
 
-MECO - Assigns rooms to an entry in MEMA
+> MECO - Assigns rooms to an entry in MEMA
 
-MEMA - Gives a room the amount of free memory specified by the entry indexed in MECO
+> MEMA - Gives a room the amount of free memory specified by the entry indexed in MECO
 
-MULT - Room model X/Z translation
+> MULT - Room model X/Z translation
 
-PATH - Waypoint series definition
+> PATH - Waypoint series definition
 
-PLYR - Player Spawn Points
+> PLYR - Player Spawn Points
 
-Pale - Part of Environment Lighting
+> Pale - Part of Environment Lighting
 
-PPNT - Path Waypoint Coordinates
+> PPNT - Path Waypoint Coordinates
 
-RARO - Camera Reference Point for Event_List.dat - Identical in structure to AROB
+> RARO - Camera Reference Point for Event_List.dat - Identical in structure to AROB
 
-RCAM - Sets camera behavior
+> RCAM - Sets camera behavior
 
-RPAT - Waypoint Series Definition
+> RPAT - Waypoint Series Definition
 
-RPPN - Path Waypoint Coordinates
+> RPPN - Path Waypoint Coordinates
 
-RTBL - Defines what rooms are loaded from the room the player is currently in
+> RTBL - Defines what rooms are loaded from the room the player is currently in
 
-SCLS - Exit List 
+> SCLS - Exit List 
 
-SCOB - Environmental Actors (ie: Light)
+> SCOB - Environmental Actors (ie: Light)
 
-SHIP - King of Red Lions spawn points.
+> SHIP - King of Red Lions spawn points.
 
-SOND - Ambient Sound Settings
+> SOND - Ambient Sound Settings
 
-STAG - Worldspace Properties
+> STAG - Worldspace Properties
 
-TGDR - Doors
+> TGDR - Doors
 
-TRES - Treasure Chests
+> TRES - Treasure Chests
 
-Virt - Part of Environment Lighting
+> Virt - Part of Environment Lighting
 
-LGTV - Assumed to be an interior light source; shares the same structure as LGHT 
+> LGTV - Assumed to be an interior light source; shares the same structure as LGHT 
 
 ###2DMA
 ***
