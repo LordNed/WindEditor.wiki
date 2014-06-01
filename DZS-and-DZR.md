@@ -18,7 +18,7 @@ Chunk List:
 * [ACTR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#actr) - Actor Info
 * [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob) - Camera waypoint, like RARO
 * [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr) - Sets a camera behavior for certain events and points to a RARO or AROB entry if needed
-* Colo - Part of Environment Lighting
+* [Colo](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#colo) - Part of Environment Lighting
 * DMAP - Dungeon Map Properties
 * EnvR - Part of Environment Lighting
 * Evnt - Worldspace Events
@@ -119,6 +119,19 @@ Camera waypoints for the RCAM and CAMR chunks.
 /*0x13*/ padding;
 ````
 Camera behavior during events.
+
+
+###colo
+````csharp
+//0x06/6 bytes long
+/*0x00*/ byte dawnPaleIndex; //Index of Pale entry to use for dawn
+/*0x01*/ byte morningPaleIndex; //Index of Pale entry to use for morning
+/*0x02*/ byte noonPaleIndex; //Index of Pale entry to use for noon
+/*0x03*/ byte afternoonPaleIndex; //Index of Pale entry to use for the evening
+/*0x04*/ byte duskPaleIndex; //Index of Pale entry to use for dusk
+/*0x05*/ byte nightPaleIndex; //Index of Pale entry to use for night
+````
+Time branch for environmental lighting.
 
 
 ###FLOR
