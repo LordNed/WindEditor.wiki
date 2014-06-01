@@ -80,9 +80,8 @@ TRES - Treasure Chests
 Virt - Part of Environment Lighting
 
 LGTV - Assumed to be an interior light source; shares the same structure as LGHT 
-
+***
 ###ACTR
-
 Defines the actors within a scene.
 
 ````csharp
