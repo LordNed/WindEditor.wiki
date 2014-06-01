@@ -33,7 +33,7 @@ Evnt - Worldspace Events
 
 FILI - Room Properties
 
-FLOR - Floor definitions for multi-floor worldspaces
+[FLOR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#flor) - Floor definitions for multi-floor worldspaces
 
 LGHT - Interior Light source
 
@@ -124,3 +124,13 @@ Settings for the minimap.
 ````
 
 Defines the actors that appear within the scene.
+
+###FLOR
+***
+````csharp
+//0x14/20 bytes long
+/*0x0*/ float lowerBoundaryYCoord;
+/*0x4*/ byte floorNum; //0x8a, with a starting at 0
+/*0x5*/ includedRooms; //This is a field 0xF/15 dec bytes long. Each byte is a room number, and rooms in sequence are stored together
+````
+Defines different floors for dungeon map purposes.
