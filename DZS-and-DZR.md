@@ -87,16 +87,16 @@ Defines the actors within a scene.
 
 ````csharp
 //0x20/32 bytes long
-/*0x00*/string Name //0x8/8 bytes total space 
+/*0x00*/string name; //0x8/8 bytes total space 
 /*0x08*/ byte unknown1;
-/*0x09*/ byte rpatIndex;
+/*0x09*/ byte rPatIndex;
 /*0x0A*/ byte unknown2;
 /*0x0B*/ byte behaviorType;
-/*0x0C*/ float xPos
-/*0x10*/ float yPos
-/*0x14*/ float zPos
-/*0x18*/ short xRot
-/*0x1A*/ short yRot
-/*0x1C*/ short zRot
+/*0x0C*/ float xPos;
+/*0x10*/ float yPos;
+/*0x14*/ float zPos;
+/*0x18*/ short xRot;
+/*0x1A*/ short yRot;
+/*0x1C*/ short zRot;
 /*0x1E*/ short enemyNumber; //Enemies are given a number here based on their position in the actor list
 ````
