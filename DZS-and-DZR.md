@@ -38,7 +38,7 @@ Chunk List:
 * RPAT - Waypoint Series Definition
 * RPPN - Path Waypoint Coordinates
 * RTBL - Defines what rooms are loaded from the room the player is currently in
-* SCLS - Exit List 
+* [SCLS] (https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scls) - Exit List 
 * SCOB - Environmental Actors (ie: Light)
 * SHIP - King of Red Lions spawn points.
 * SOND - Ambient Sound Settings
@@ -101,3 +101,14 @@ Defines the actors that appear within the scene.
 /*0x5*/ includedRooms; //This is a field 0xF/15 dec bytes long. Each byte is a room number, and rooms in sequence are stored together
 ````
 Defines different floors for dungeon map purposes.
+
+###SCLS
+````csharp
+//0xC/12 bytes long
+/*0x0*/ string destName; //Name of destination worldspace
+/*0x8*/ byte spwnNum; //Spawn index to use to enter the destination map
+/*0x9*/ byte destRoomNum; //Number of destination room
+/*0xA*/ byte unknown1; //The old doc says this is "exitType," but I messed with it and found no changes?
+/*0xB*/ byte padding;
+````
+Defines the exits in a scene.
