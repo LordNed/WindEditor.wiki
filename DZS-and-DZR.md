@@ -19,10 +19,10 @@ Chunk List:
 * [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob) - Camera waypoint, like RARO
 * [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr) - Sets a camera behavior for certain events; points to a RARO or AROB entry
 * [Colo](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#colo) - Part of Environment Lighting
-* DMAP - Dungeon Map Properties
-* EnvR - Part of Environment Lighting
-* Evnt - Worldspace Events
-* FILI - Room Properties
+* [DMAP](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#dmap) - Dungeon Map Properties
+* [EnvR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#envr) - Part of Environment Lighting
+* [EVNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#evnt) - Worldspace Events
+* [FILI](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#fili) - Room Properties
 * [FLOR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#flor) - Floor definitions for multi-floor worldspaces
 * LGHT - Interior Light source
 * LBNK - Padding?
@@ -122,6 +122,7 @@ Camera behavior during events.
 
 
 ###colo
+***
 ````csharp
 //0x06/6 bytes long
 /*0x00*/ byte dawnPaleIndex; //Index of Pale entry to use for dawn
@@ -131,7 +132,66 @@ Camera behavior during events.
 /*0x04*/ byte duskPaleIndex; //Index of Pale entry to use for dusk
 /*0x05*/ byte nightPaleIndex; //Index of Pale entry to use for night
 ````
-Time branch for environmental lighting.
+Second/time branch for environmental lighting.
+
+
+###DMAP
+***
+````csharp
+//0x10/16 bytes long
+/*0x00*/ float mapSpaceX;
+/*0x04*/ float mapSpaceY;
+/*0x08*/ float mapSpaceScale; //Larger values make the scale smaller. Fractional scale?
+/*0x0C*/ float unknown1; //always 00 00 00 00? Could be filler or a terminator
+````
+Settings for the dungeon maps accessed by pressing up on the D-pad.
+
+
+###EnvR
+***
+````csharp
+//0x8/8 bytes long
+/*0x00*/ short firstClearColoIndex; //Colo entry to use for clear weather
+/*0x01*/ short firstRainingColoIndex; //Colo entry to use for rainy weather
+/*0x02*/ short firstSnowingColoIndex; //Colo entry to use for snowy weather
+/*0x03*/ short firstUnknown2ColoIndex; //Colo entry to use for an unknown condition
+/*0x04*/ short secondClearColoIndex;
+/*0x05*/ short secondRainingColoIndex;
+/*0x06*/ short secondSnowingColoIndex;
+/*0x07*/ short secondUnknown2ColoIndex;
+````
+First/weather branch for environmental lighting.
+
+
+###EVNT
+***
+````csharp
+//0x18/24 bytes long
+/*0x00*/ byte unknown1; //0xFF/255 in the majority of the time
+/*0x01*/ string name; //see /stage/dat/event_list.dat
+/*0x10*/ byte unknown2; //Only set when name == "MapToolCamera"
+/*0x11*/ byte unknown3; //Only set when name == "MaptoolCamera"
+/*0x12*/ byte unknown4;
+/*0x13*/ byte unknown5;
+/*0x14*/ byte roomNum; //Not always set
+/*0x15*/ byte padding1;
+/*0x16*/ byte padding2;
+/*0x17*/ byte padding3;
+````
+Definitions for the events within a scene.
+
+
+###FILI
+***
+````csharp
+//0x08/8 bytes long
+/*0x00*/ byte timePassage;
+/*0x01*/ byte wind;
+/*0x02*/ byte unknown1; //Not the Tingle Tuner. Couldn't figure out what it could do
+/*0x03*/ byte lightingType; //value of 04 is normal, value of 05 darkens the room and puts a spotlight on Link, like in some rooms of the Savage Labyrinth or Dragon Roost Cavern
+/*0x04*/ float unknown2; //yet another value that changes nothing apparent...
+````
+Room environment settings.
 
 
 ###FLOR
