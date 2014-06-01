@@ -65,9 +65,9 @@ Chunk List:
 /*0x28*/ float zoomedMapXCoord;
 /*0x2C*/ float zoomedMapYCoord;
 /*0x30*/ float zoomedMapScale; //That's what it appeared to affect, anyway
-/*0x34*/ int8 unknown1; //Always 0x80?
-/*0x35*/ int8 mapIndex; //number of the map image to use. For instance, using the first image would be 80, the second 81, and so on.
-/*0x36*/ int8 unknown2; //variable, but changing it has no immediate result
+/*0x34*/ byte unknown1; //Always 0x80?
+/*0x35*/ byte mapIndex; //number of the map image to use. For instance, using the first image would be 80, the second 81, and so on.
+/*0x36*/ byte unknown2; //variable, but changing it has no immediate result
 /*0x37*/ int8 padding;
 ````
 Settings for the minimap.
@@ -113,10 +113,10 @@ Camera waypoints for the RCAM and CAMR chunks.
 ````csharp
 //0x14/20 bytes long
 /*0x00*/ string cameraType; //String, from a list in the .dol, giving the camera type
-/*0x10*/ raroIndex; //index of the RARO chunk this entry uses
-/*0x11*/ padding;
-/*0x12*/ padding; //to the nearest 4
-/*0x13*/ padding;
+/*0x10*/ byte raroIndex; //index of the RARO chunk this entry uses
+/*0x11*/ byte padding;
+/*0x12*/ byte padding;
+/*0x13*/ byte padding;
 ````
 Camera behavior during events.
 
