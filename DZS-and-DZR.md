@@ -32,12 +32,12 @@ Chunk List:
 * [PATH](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#path) - Waypoint series definition
 * [PLYR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#plyr) - Player Spawn Points
 * [Pale](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#pale) - Part of Environment Lighting
-* PPNT - Path Waypoint Coordinates
-* RARO - Camera Reference Point for Event_List.dat - Identical in structure to AROB
-* RCAM - Sets camera behavior
-* RPAT - Waypoint Series Definition
-* RPPN - Path Waypoint Coordinates
-* RTBL - Defines what rooms are loaded from the room the player is currently in
+* [PPNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ppnt) - Path Waypoint Coordinates
+* [RARO](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#raro) - Camera Reference Point for Event_List.dat - Identical in structure to AROB
+* [RCAM](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rcam) - Sets camera behavior
+* [RPAT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rpat) - Waypoint Series Definition
+* [RPPN](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rppn) - Path Waypoint Coordinates
+* [RTBL](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rtbl) - Defines what rooms are loaded from the room the player is currently in
 * [SCLS] (https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scls) - Exit List 
 * [SCOB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scob) - Environmental Actors (ie: Light)
 * [SHIP](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ship) - King of Red Lions spawn points.
@@ -363,6 +363,46 @@ Defines spawn points for Link.
 /*0x2B*/ byte shoreFadeIntoUnknown; //Alpha?
 ````
 Main body of environmental lighting.
+
+
+###PPNT
+***
+````csharp
+//0x10/16 bytes long
+/*0x00*/ int unknown1;
+/*0x04*/ float xCoord;
+/*0x08*/ float yCoord;
+/*0x0C*/ float zCoord;
+````
+Defines waypoints.
+
+
+###RARO
+***
+See [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob)
+
+
+###RCAM
+***
+See [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr)
+
+
+###RPAT
+***
+See [PATH](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#path)
+
+
+###RPPN
+***
+See [PPNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ppnt)
+
+
+###RTBL
+***
+````csharp
+//Complex, mehhh
+````
+Defines what other rooms are loaded while in any given room.
 
 
 ###SCLS
