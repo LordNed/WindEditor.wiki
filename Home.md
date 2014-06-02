@@ -13,6 +13,6 @@ Here are the documents we have, but are not on the wiki as of 06/02/14:
 
 Here are the documents we would LIKE to have, but don't:
 
-> * Event_List.dat - Event data (There is existing docs on it, but not by either of us)
+> * Event_List.dat - Event data (There are existing docs on it, but not by us)
 > * BTK - Texture animation
 > * BRK - Alpha animation
