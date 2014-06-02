@@ -433,6 +433,7 @@ Table
 ````
 Defines what other rooms are loaded while in any given room.
 
+The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of these lists the offset (from start of file) to an associated RTBL Entry. The RTBL Entry `numRooms` specifies the number of rooms that are to be co-loaded (currently active room included), while `tableOffset` points to an RTBL entry (from start of file). The RTBL Table entries are set up where they are of n + `numRooms`-1 length. The roomId of the current room is the first byte followed by a byte for the ID of each concurrently loaded room.
 
 ###SCLS
 ***
