@@ -5,4 +5,5 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | PLYR | Yes | Yes| Mostly (no rotation) |
 | SCLS | Yes | Yes | Yes |
 | SCOB | No | No | No |
+| ACTR | No | No | No |
 | LGHT | No | No | No |
