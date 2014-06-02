@@ -39,14 +39,14 @@ Chunk List:
 * RPPN - Path Waypoint Coordinates
 * RTBL - Defines what rooms are loaded from the room the player is currently in
 * [SCLS] (https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scls) - Exit List 
-* SCOB - Environmental Actors (ie: Light)
-* SHIP - King of Red Lions spawn points.
-* SOND - Ambient Sound Settings
-* STAG - Worldspace Properties
-* TGDR - Doors
-* TRES - Treasure Chests
-* Virt - Part of Environment Lighting
-* LGTV - Assumed to be an interior light source; shares the same structure as LGHT 
+* [SCOB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scob) - Environmental Actors (ie: Light)
+* [SHIP](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ship) - King of Red Lions spawn points.
+* [SOND](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#sond] - Ambient Sound Settings
+* [STAG](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#stag) - Worldspace Properties
+* [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr) - Doors
+* [TRES](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tres) - Treasure Chests
+* [Virt](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#virt) - Part of Environment Lighting
+* [LGTV](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lgtv) - Assumed to be an interior light source; shares the same structure as LGHT 
 
 ###2DMA
 ***
@@ -204,6 +204,15 @@ Room environment settings.
 ````
 Defines different floors for dungeon map purposes.
 
+
+###LGTV
+***
+````csharp
+//See LGHT
+````
+Alternate light source?
+
+
 ###SCLS
 ***
 ````csharp
@@ -215,3 +224,139 @@ Defines different floors for dungeon map purposes.
 /*0xB*/ byte padding;
 ````
 Defines the exits in a scene.
+
+
+###SCOB
+****
+````csharp
+//0x24/36 bytes long
+/*0x00*/ string objectName; //8 bytes long
+/*0x08*/ byte param0;
+/*0x09*/ byte param1;
+/*0x0A*/ byte param2;
+/*0x0B*/ byte param3; //These four fields are context-sensitive. They differ between objects
+/*0x0C*/ float xCoord;
+/*0x10*/ float yCoord;
+/*0x14*/ float zCoord;
+/*0x18*/ short auxiliaryParam1; //only objects that call up text use this, and it's for the text ID
+/*0x1A*/ short yRotation;
+/*0x1C*/ short unknown1;
+/*0x1E*/ short unknown2; //Could be padding, seems to always be FF FF
+/*0x20*/ byte scaleX;
+/*0x21*/ byte scaleY;
+/*0x22*/ byte scaleZ;
+/*0x23*/ byte padding;
+````
+Short for SCalable OBject. Deals with objects that require trigger radii or scaling.
+
+
+###SHIP
+***
+````csharp
+//0x10/16 bytes long
+/*0x00*/ float xCoord;
+/*0x04*/ float yCoord;
+/*0x08*/ float zCoord;
+/*0x0C*/ short yRot;
+/*0x0F*/ short unknown1;
+````
+Defines spawn points for the King of Red Lions.
+
+###SOND
+***
+````csharp
+//0x1C/28 bytes long
+/*0x00*/ string "sndpath";
+/*0x08*/ float xCoord;
+/*0x0C*/ float yCoord;
+/*0x10*/ float zCoord;
+/*0x14*/ byte unknown1; //typically 00, but one example had 08
+/*0x15*/ byte padding;
+/*0x16*/ byte unknown2; //typically FF, but Outset's entries have the room number, 0x2C, here
+/*0x17*/ byte soundID;
+/*0x18*/ byte soundRadius;
+/*0x19*/ byte padding;
+/*0x1A*/ byte padding;
+/*0x1B*/ byte padding;
+````
+Defines ambient noises in a scene.
+
+
+###STAG
+***
+````csharp
+//0x14/20 bytes long
+/*0x00*/ float depthMin;
+/*0x04*/ float depthMax;
+/*0x08*/ short keyCounterDisplay; //has different values. For different settings?
+/*0x0A*/ short loadedParticleBank; //particle bank to load for the worldspace. Method of IDing a certain particle bank is currently unknown.
+/*0x0C*/ short itemUsageAndMinimap; //dictates whether Link can use his items, what color fills the background of the minimap display (pre-determined elsewhere), and whether you have access to a map
+/*0x0E*/ byte padding;
+/*0x0F*/ byte unknown1;
+/*0x10*/ byte unknown2; //RGB data? I don't know for what though, nothing changed when I changed this. These three unknowns are usually set to 00 00 FF. That can be the default value to use for file creation, since it works
+/*0x11*/ byte unknown3;
+/*0x12*/ short drawRange;
+````
+Defines settings for worldspaces.
+
+
+###TGDR
+***
+````csharp
+//Not documented
+````
+Defines doors in a scene.
+
+
+###TRES
+***
+````csharp
+//0x1C/28 bytes long
+/*0x00*/ string name;
+/*0x09*/ short chestType;
+/*0x0B*/ float xCoord;
+/*0x0F*/ float yCoord;
+/*0x13*/ float zCoord;
+/*0x17*/ short unknown1;
+/*0x19*/ short yRot;
+/*0x1B*/ byte chestItem;
+````
+Defines treasure chests.
+
+
+###Virt
+***
+````csharp
+//0x24/36 bytes long
+/*0x00*/ int unknown1;
+/*0x04*/ int unknown2;
+/*0x08*/ int unknown3;
+/*0x0C*/ int unknown4;
+
+/*0x10*/ byte horizonCloudRValue;
+/*0x11*/ byte horizonCloudGValue;
+/*0x12*/ byte horizonCloudBValue;
+/*0x13*/ byte horizonCloudUnknown; //Alpha?
+
+/*0x14*/ byte centerCloudRValue;
+/*0x15*/ byte centerCloudGValue;
+/*0x16*/ byte centerCloudBValue;
+/*0x17*/ byte centerCloudUnknown; //Alpha?
+
+/*0x18*/ byte centerSkyRValue;
+/*0x19*/ byte centerSkyGValue;
+/*0x1A*/ byte centerSkyBValue;
+
+/*0x1B*/ byte horizonRValue;
+/*0x1C*/ byte horizonGValue;
+/*0x1D*/ byte horizonBValue;
+
+/*0x1E*/ byte skyFadeToRValue;
+/*0x1F*/ byte skyFadeToGValue; //Color to fade to from centerSky
+/*0x20*/ byte skyFadeToBValue;
+
+/*0x21*/ byte padding;
+/*0x22*/ byte padding; //Entries would be 0x21 bytes long without these. Ick.
+/*0x23*/ byte padding;
+````
+Skybox level of environmental lighting.
