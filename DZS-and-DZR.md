@@ -41,7 +41,7 @@ Chunk List:
 * [SCLS] (https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scls) - Exit List 
 * [SCOB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scob) - Environmental Actors (ie: Light)
 * [SHIP](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ship) - King of Red Lions spawn points.
-* [SOND](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#sond] - Ambient Sound Settings
+* [SOND](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#sond) - Ambient Sound Settings
 * [STAG](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#stag) - Worldspace Properties
 * [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr) - Doors
 * [TRES](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tres) - Treasure Chests
