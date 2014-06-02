@@ -1,4 +1,4 @@
-[Home](https://github.com/LordNed/WindEditor/wiki)
+#[Home](https://github.com/LordNed/WindEditor/wiki)
 ## File Formats
 
 ###Maps
