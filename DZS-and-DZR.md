@@ -321,7 +321,7 @@ Defines doors in a scene.
 /*0x19*/ short yRot;
 /*0x1B*/ byte chestItem;
 ````
-Defines treasure chests.
+Defines treasure chests on land.
 
 
 ###Virt
