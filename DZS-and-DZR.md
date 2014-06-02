@@ -232,9 +232,8 @@ Defines a light source used for casting shadows.
 
 ###LGTV
 ***
-````csharp
-//See [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght)
-````
+See [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght)
+
 Alternate light source?
 
 
