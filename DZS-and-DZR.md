@@ -204,6 +204,23 @@ Room environment settings.
 ````
 Defines different floors for dungeon map purposes.
 
+###LGHT
+***
+````csharp
+//0x1C/28 bytes long
+/*0x00*/ float xCoord;
+/*0x04*/ float yCoord;
+/*0x08*/ float zCoord;
+/*0x0C*/ float xRadius;
+/*0x10*/ float yRadius;
+/*0x14*/ float zRadius;
+/*0x18*/ byte r;
+/*0x19*/ byte g;
+/*0x1A*/ byte b;
+/*0x1B*/ byte padding;
+````
+Defines a light source used for casting shadows.
+
 
 ###LGTV
 ***
@@ -211,6 +228,141 @@ Defines different floors for dungeon map purposes.
 //See LGHT
 ````
 Alternate light source?
+
+
+###LBNK
+***
+````csharp
+//Not documented
+````
+Null space?
+
+
+###MECO
+***
+````csharp
+//0x02/2 bytes long
+/*0x00*/ byte roomNum;
+/*0x01*/ byte memaIndex;
+````
+Assigns rooms to a MEMA entry.
+
+
+###MEMA
+***
+````csharp
+//0x04/4 bytes long
+0x00 int memSize;
+````
+Defines the amount of memory to allocate for a room.
+
+
+###MULT
+***
+````csharp
+//0x0C/12 bytes long
+/*0x0*/ float xTrans;
+/*0x4*/ float yTrans;
+/*0x8*/ short yRot;
+/*0xA*/ byte roomNum;
+/*0xB*/ byte unknown1;
+````
+Translates a room model to fit the collision mesh.
+
+
+###PATH
+***
+````csharp
+0x0C/12 bytes long
+/*0x00*/ short numPoints; //Number of entries in this group
+/*0x02*/ short unknown1; //Can't tell what it does, we'll have to find out later
+/*0x04*/ byte unknown2; //Ditto
+/*0x05*/ byte unknown3; //Usually this is 00, but it can also be 01
+/*0x06*/ short padding;
+/*0x08*/ int firstEntryOffset; //Offset to the first entry of this group
+````
+Groups PPNT entries.
+
+
+###PLYR
+***
+````csharp
+//0x20/32 bytes long
+/*0x00*/ string Link; //Always "Link"
+/*0x08*/ byte evntIndex; //Specifies an event from the DZS file to play upon spawning. FF means no event
+/*0x09*/ byte unknown1; //Padding?
+/*0x0A*/ byte spawnType; //How Link enters the room
+/*0x0B*/ byte roomNum; //room number of the room the spawn is in
+/*0x0C*/ float spawnXCoord;
+/*0x10*/ float spawnYCoord;
+/*0x14*/ float spawnZCoord;
+/*0x18*/ short xRotation;
+/*0x1A*/ short yRotation;
+/*0x1C*/ short zRotation;
+````
+Defines spawn points for Link.
+
+
+###Pale
+***
+````csharp
+//0x2C/44 bytes long
+/*0x00*/ byte actAmbientRValue;
+/*0x01*/ byte actAmbientGValue;
+/*0x02*/ byte actAmbientBValue;
+
+/*0x03*/ byte shadowRValue;
+/*0x04*/ byte shadowGValue;
+/*0x05*/ byte shadowBValue;
+
+/*0x06*/ byte fillLightRValue;
+/*0x07*/ byte fillLightGValue;
+/*0x08*/ byte fillLightBValue;
+
+/*0x09*/ byte roomAmbientRValue;
+/*0x0A*/ byte roomAmbientGValue;
+/*0x0B*/ byte roomAmbientBValue;
+
+/*0x0C*/ byte waveRValue;
+/*0x0D*/ byte waveGValue;
+/*0x0E*/ byte waveBValue;
+
+/*0x0F*/ byte oceanRValue;
+/*0x10*/ byte oceanGValue;
+/*0x11*/ byte oceanBvalue;
+
+/*0x12*/ byte unknownWhite1RValue;
+/*0x13*/ byte unknownWhite1GValue; //Typically this is pure white or just off of it
+/*0x14*/ byte unknownWhite1BValue;
+
+/*0x15*/ byte unknownWhite2RValue;
+/*0x16*/ byte unknownWhite2GValue; //Ditto here
+/*0x17*/ byte unknownWhite2BValue;
+
+/*0x18*/ byte doorwayColorRValue;
+/*0x19*/ byte doorwayColorGValue;
+/*0x1A*/ byte doorwayColorBValue;
+
+/*0x1E*/ byte fogRValue;
+/*0x1F*/ byte fogGValue;
+/*0x20*/ byte fogBValue;
+
+/*0x21*/ byte virtIndex; //Index of Virt entry to use for skybox colors
+
+/*0x22*/ byte padding;
+/*0x23*/ byte padding;
+
+/*0x24*/ byte oceanFadeIntoRValue;
+/*0x25*/ byte oceanFadeIntoGValue;
+/*0x26*/ byte oceanFadeIntoBValue;
+/*0x27*/ byte oceanFadeIntoUnknown; //Alpha?
+
+/*0x28*/ byte shoreFadeIntoRValue;
+/*0x29*/ byte shoreFadeIntoGValue;
+/*0x2A*/ byte shoreFadeIntoBValue;
+/*0x2B*/ byte shoreFadeIntoUnknown; //Alpha?
+````
+Main body of environmental lighting.
 
 
 ###SCLS
