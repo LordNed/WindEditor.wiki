@@ -24,14 +24,14 @@ Chunk List:
 * [EVNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#evnt) - Worldspace Events
 * [FILI](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#fili) - Room Properties
 * [FLOR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#flor) - Floor definitions for multi-floor worldspaces
-* LGHT - Interior Light source
-* LBNK - Padding?
-* MECO - Assigns rooms to an entry in MEMA
-* MEMA - Gives a room the amount of free memory specified by the entry indexed in MECO
-* MULT - Room model X/Z translation
-* PATH - Waypoint series definition
-* PLYR - Player Spawn Points
-* Pale - Part of Environment Lighting
+* [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght) - Interior Light source
+* [LBNK](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lbnk) - Padding?
+* [MECO](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#meco) - Assigns rooms to an entry in MEMA
+* [MEMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#mema) - Gives a room the amount of free memory specified by the entry indexed in MECO
+* [MULT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#mult) - Room model X/Z translation
+* [PATH](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#path) - Waypoint series definition
+* [PLYR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#plyr) - Player Spawn Points
+* [Pale](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#pale) - Part of Environment Lighting
 * PPNT - Path Waypoint Coordinates
 * RARO - Camera Reference Point for Event_List.dat - Identical in structure to AROB
 * RCAM - Sets camera behavior
