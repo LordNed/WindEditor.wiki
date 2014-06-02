@@ -233,7 +233,7 @@ Defines a light source used for casting shadows.
 ###LGTV
 ***
 ````csharp
-//See LGHT
+//See [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght)
 ````
 Alternate light source?
 
@@ -281,7 +281,7 @@ Translates a room model to fit the collision mesh.
 ###PATH
 ***
 ````csharp
-0x0C/12 bytes long
+//0x0C/12 bytes long
 /*0x00*/ short numPoints; //Number of entries in this group
 /*0x02*/ short unknown1; //Can't tell what it does, we'll have to find out later
 /*0x04*/ byte unknown2; //Ditto
@@ -307,6 +307,7 @@ Groups PPNT entries.
 /*0x18*/ short xRotation;
 /*0x1A*/ short yRotation;
 /*0x1C*/ short zRotation;
+/*0x1E*/ short unknown1;
 ````
 Defines spawn points for Link.
 
