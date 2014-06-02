@@ -76,7 +76,7 @@ Chunk List:
 /*0x34*/ byte unknown1; //Always 0x80?
 /*0x35*/ byte mapIndex; //number of the map image to use. For instance, using the first image would be 80, the second 81, and so on.
 /*0x36*/ byte unknown2; //variable, but changing it has no immediate result
-/*0x37*/ int8 padding;
+/*0x37*/ byte padding;
 ````
 Settings for the minimap.
 
