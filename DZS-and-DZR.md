@@ -411,6 +411,7 @@ Entry Offsets
 ````csharp
 //0x04/4 bytes long
 /*0x00*/ int entryOffset;
+//There are chunkHeader.numEntries entry offsets.
 ````
 
 Entry
@@ -420,6 +421,7 @@ Entry
 /*0x01*/ byte unknown1;
 /*0x02*/ short unknown2;
 /*0x04*/ int tableOffset;
+//there are chunkHeader.numEntries entries.
 ````
 
 Table
