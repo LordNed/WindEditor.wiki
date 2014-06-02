@@ -208,7 +208,7 @@ Room environment settings.
 //0x14/20 bytes long
 /*0x0*/ float lowerBoundaryYCoord;
 /*0x4*/ byte floorNum; //0x8a, with a starting at 0
-/*0x5*/ includedRooms; //This is a field 0xF/15 dec bytes long. Each byte is a room number, and rooms in sequence are stored together
+/*0x5*/ byte[15] includedRooms; //Each byte is a room number, and rooms in sequence are stored together
 ````
 Defines different floors for dungeon map purposes.
 
