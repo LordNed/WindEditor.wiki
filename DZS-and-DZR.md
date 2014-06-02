@@ -1,6 +1,14 @@
 The DZS and DZR files contain the definitions for various data types within a Worldspace. DZR files are room-specific, while DZS files are global.
 
-They both begin with an integer, which represents the number of chunks within the file. Starting at offset 0x04 are the chunk headers.
+They both begin with an simple file header, which represents the number of chunks within the file. 
+
+File Header
+````csharp
+//0x04/4 bytes long
+/*0x00*/ int chunkCount
+````
+
+Immediately following this are `chunkCount` Chunk headers, specified below.
 
 Chunk headers
 
