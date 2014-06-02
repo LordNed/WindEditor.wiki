@@ -407,8 +407,27 @@ See [PPNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ppnt)
 
 ###RTBL
 ***
+Entry Offsets
 ````csharp
-//Complex, mehhh
+//0x04/4 bytes long
+/*0x00*/ int entryOffset;
+````
+
+Entry
+````csharp
+//0x08*/ bytes long
+/*0x00*/ byte numRooms;
+/*0x01*/ byte unknown1;
+/*0x02*/ short unknown2;
+/*0x04*/ int tableOffset;
+````
+
+Table
+````csharp
+//numRooms bytes long
+/*0x00*/ byte currentRoom;
+/*0x01*/ byte firstLoadedRoom;
+//Copy firstLoadedRoom's structure for numRooms - 1 bytes
 ````
 Defines what other rooms are loaded while in any given room.
 
