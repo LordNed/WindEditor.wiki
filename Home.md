@@ -16,3 +16,6 @@ Here are the documents we would LIKE to have, but don't:
 > * Event_List.dat - Event data (There are existing docs on it, but not by us)
 > * BTK - Texture animation
 > * BRK - Alpha animation
+
+Here's some other bits and pieces:
+> * [BMD](http://llref.emutalk.net/docs/?file=xml/j3d_bmd3.xml) - Older 3d Model Format. Fairly similar to BDL.
