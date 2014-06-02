@@ -2,7 +2,7 @@ Welcome to the WindEditor wiki! This wiki aims to document the file structure of
 
 Here are the documents we currently have:
 
-> * [DZS and DZR](https://github.com/LordNed/WindEditor/wiki/DZS-and_DZR) - Entity settings for maps
+> * [DZS and DZR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) Entity settings for maps
 
 Here are the documents we have, but are not on the wiki as of 06/02/14:
 
