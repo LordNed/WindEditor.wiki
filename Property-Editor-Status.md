@@ -3,4 +3,6 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | Chunk | Has Editor | Plain Save/Load Tested | Editor Save/Load Tested |
 | :--- | :---: | :---: | :---: |
 | PLYR | Yes | Yes| Mostly (no rotation) |
-| SCLS | No | No | No |
+| SCLS | Yes | Yes | Yes |
+| SCOB | No | No | No |
+| LGHT | No | No | No |
