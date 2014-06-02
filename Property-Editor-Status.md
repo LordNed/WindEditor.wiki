@@ -2,4 +2,5 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 
 | Chunk | Has Editor | Plain Save/Load Tested | Editor Save/Load Tested |
 | :--- | :---: | :---: | :---: |
-| PLYR | Yes | Mostly (no rotation) | No |
+| PLYR | Yes | Mostly (no rotation) | Mostly (no rotation) |
+| SCLS | No | No | No |
