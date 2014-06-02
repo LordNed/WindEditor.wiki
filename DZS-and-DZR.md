@@ -35,7 +35,7 @@ Chunk List:
 * [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght) - Interior Light source
 * [LBNK](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lbnk) - Padding?
 * [MECO](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#meco) - Assigns rooms to an entry in MEMA
-* [MEMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#mema) - Gives a room the amount of free memory specified by the entry indexed in MECO
+* [MEMA](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#mema) - Memory allocation size
 * [MULT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#mult) - Room model X/Z translation
 * [PATH](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#path) - Waypoint series definition
 * [PLYR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#plyr) - Player Spawn Points
