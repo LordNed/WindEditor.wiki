@@ -1,0 +1,1 @@
+Background music is assigned to maps using entries and pointers within the executable, Start.dol. The documentation for this structure has yet to be transferred onto this wiki.
