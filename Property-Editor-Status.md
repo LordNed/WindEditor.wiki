@@ -2,15 +2,13 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 
 | Chunk | Has Editor | Plain Save/Load Tested | Editor Save/Load Tested |
 | :--- | :---: | :---: | :---: |
-| SCLS | **Yes** | **Yes** | **Yes** |
-| SCOB | **Yes** | **Yes** | **Yes** |
-| ACTR | No | No | No |
+| 2DMA | **Yes** | No | No |
+| ACTR | **Yes** | No | No |
 | AROB | N/A (See RARO) | -- | -- |
 | CAMR | **Yes** | No | No |
-| ENVR | No | No | No |
-| VIRT | No | No | No |
 | COLO | No | No | No |
-| PALE | No | No | No |
+| DMAP | **Yes** | No | No |
+| ENVR | No | No | No |
 | EVNT | **Yes** | No | No |
 | FILI | **Yes** | No | No |
 | FLOR| **Yes** | No | No |
@@ -20,18 +18,20 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | MECO | **Yes** | No | No |
 | MEMA | **Yes** | No | No |
 | MULT | **Yes** | No | No |
-| PATH | No | No | No |
+| PATH | **Yes** | No | No |
+| PALE | No | No | No |
 | PLYR | **Yes** | **Yes** | Mostly (no rotation) |
-| PPNT | No | No | No |
+| PPNT | **Yes** | No | No |
 | RARO | **Yes** | No | No |
 | RCAM | **N/A (See CAMR)** | -- | -- |
-| RPAT | No | No | No |
-| RPPN | No | No | No |
+| RPAT | **N/A (See PATH)** | -- | -- |
+| RPPN | **Yes** | No | No |
 | RTBL | No | No | No |
-| SCLS | No | No | No |
-| SCOB | No | No | No |
-| SHIP | No | No | No |
-| SOND | No | No | No |
-| STAG | No | No | No |
+| SCLS | **Yes** | **Yes** | **Yes** |
+| SCOB | **Yes** | **Yes** | **Yes** |
+| SHIP | **Yes** | No | No |
+| SOND | **Yes** | No | No |
+| STAG | **Yes** | No | No |
 | TDGR | No | No | No |
-| TRES | No | No | No |
+| TRES | **Yes** | No | No |
+| VIRT | No | No | No |
