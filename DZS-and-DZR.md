@@ -535,8 +535,8 @@ Defines doors in a scene.
 ````csharp
 //0x20/32 bytes long
 /*0x00*/ string name;
-/*0x09*/ short chestType;
-/*0xB*/ byte Unknown1;
+/*0x9*/ byte Unknown1;
+/*0xA*/ short chestType;
 /*0x0C*/ float xCoord;
 /*0x10*/ float yCoord;
 /*0x14*/ float zCoord;
