@@ -546,15 +546,18 @@ Defines doors in a scene.
 ````csharp
 //0x20/32 bytes long
 /*0x00*/ string name;
-/*0x9*/ byte Unknown1;
-/*0xA*/ short chestType;
+/*0x08*/ byte param1; //Always null?
+/*0x09*/ byte param2;
+/*0x0A*/ byte param3;
+/*0x0B*/ byte param4; 
 /*0x0C*/ float xCoord;
 /*0x10*/ float yCoord;
 /*0x14*/ float zCoord;
-/*0x18*/ short unknown2;
+/*0x18*/ short roomNum;
 /*0x1A*/ short yRot;
-/*0x1C*/ short chestItem;
-/*0x1E*/ short Padding;
+/*0x1C*/ byte chestItem;
+/*0x1D*/ byte unknown1;
+/*0x1E*/ short padding;
 ````
 
 Defines treasure chests on land.
