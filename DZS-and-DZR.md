@@ -536,14 +536,16 @@ Defines doors in a scene.
 //0x20/32 bytes long
 /*0x00*/ string name;
 /*0x09*/ short chestType;
-/*0x0B*/ float xCoord;
-/*0x0F*/ float yCoord;
-/*0x13*/ float zCoord;
-/*0x17*/ short unknown1;
-/*0x19*/ short yRot;
-/*0x1B*/ byte chestItem;
-*MISSING BYTES HERE* Purpose Unknown
+/*0xB*/ byte Unknown1;
+/*0x0C*/ float xCoord;
+/*0x10*/ float yCoord;
+/*0x14*/ float zCoord;
+/*0x18*/ short unknown2;
+/*0x1A*/ short yRot;
+/*0x1C*/ short chestItem;
+/*0x1E*/ short Padding;
 ````
+
 Defines treasure chests on land.
 
 
