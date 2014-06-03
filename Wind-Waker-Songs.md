@@ -3,7 +3,7 @@ The inputs that the engine looks for in order to register that a song was played
 Song Format
 
 ````csharp
-//0x08/8 bytes long total
+//0x07/7 bytes long total
 /*0x00*/ byte songLength; //number of notes. Limited to 03, 04, or 06
 /*0x01*/ byte note1;
 /*0x02*/ byte note2;
