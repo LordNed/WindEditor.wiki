@@ -1,0 +1,1 @@
+Collision data is stored in DZB files. The documentation relating to these files has yet to be transferred onto this wiki.
