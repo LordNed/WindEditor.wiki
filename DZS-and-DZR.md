@@ -526,6 +526,17 @@ Defines settings for worldspaces.
 ***
 ````csharp
 //Not documented
+public string Name;
+
+            public ushort Unknown0; //Usually 0F FF?
+            public ushort DoorType; //Unknown how it works.
+            public Vector3 Position;
+            public ushort Unknown1;
+            public ushort yRot;
+            public ushort Unknown2;
+            public ushort Padding;
+            public int Unknown3;
+//Copy of (incorrect?) presumed layout from current chunk loading/saving code as reference.
 ````
 Defines doors in a scene.
 
