@@ -1,0 +1,1 @@
+The data that runs major cutscenes is stored in STB files. The documentation relating to these files has yet to be transferred onto this wiki.
