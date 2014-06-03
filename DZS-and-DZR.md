@@ -533,7 +533,7 @@ Defines doors in a scene.
 ###TRES
 ***
 ````csharp
-//0x1C/28 bytes long
+//0x20/32 bytes long
 /*0x00*/ string name;
 /*0x09*/ short chestType;
 /*0x0B*/ float xCoord;
@@ -542,6 +542,7 @@ Defines doors in a scene.
 /*0x17*/ short unknown1;
 /*0x19*/ short yRot;
 /*0x1B*/ byte chestItem;
+*MISSING BYTES HERE* Purpose Unknown
 ````
 Defines treasure chests on land.
 
