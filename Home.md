@@ -2,12 +2,12 @@ Welcome to the WindEditor wiki! This wiki aims to document the file structure of
 
 Here are the documents we currently have:
 
-> * [DZS and DZR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) Entity settings for maps
-> * [Wind Waker songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs)
+> * [DZB](https://github.com/LordNed/WindEditor/wiki/DZB) - Collision data
+> * [DZS and DZR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) - Entity settings for maps
+> * [Wind Waker songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs) - Inputs for song recognition
 
 Here are the documents we have, but are not on the wiki as of 06/02/14:
 
-> * DZB - Collision
 > * STB - Cutscenes
 > * Background music
 
