@@ -16,8 +16,8 @@ Collision data is stored in DZB files. They begin with a header listing all of t
 /*0x18*/ int FaceGroupDataCount;
 /*0x1C*/ int FaceGroupDataOffset;
 
-/*0x20*/ int TypeCount;
-/*0x24*/ int TypeOffset;
+/*0x20*/ int stringGroupCount;
+/*0x24*/ int stringGroupOffset;
 
 /*0x28*/ int SurfacePropertyCount;
 /*0x2C*/ int SurfacePropertyOffset; 
@@ -74,7 +74,12 @@ Type 256:
 ````
 The face group section forms a tree, with a string group forming the top level. A string group contains the index of a type 256 face group element. That face group element, in turn, contains indices of other face group elements. Type 256 can reference either a type 257 (returning the index of a spatial list element) or another type 256 element, which creates more possible branches on the tree.
 
+###String Groups
+***
 
+````csharp
+//To-Do
+````
 
 ###Surface Property
 ***
