@@ -1,1 +1,74 @@
-Collision data is stored in DZB files. The documentation relating to these files has yet to be transferred onto this wiki.
+Collision data is stored in DZB files. They begin with a header listing all of the sections along with a count of the elements within each section.
+
+Header
+
+````csharp
+//0x2C/44 bytes long
+/*0x00*/ int vertexCount;
+/*0x04*/ int vertexOffset;
+
+/*0x08*/ int triangleCount;
+/*0x0C*/ int triangleOffset;
+
+/*0x10*/ int SpatialListCount;
+/*0x14*/ int SpatialListOffset;
+
+/*0x18*/ int FaceGroupDataCount;
+/*0x1C*/ int FaceGroupDataOffset;
+
+/*0x20*/ int TypeCount;
+/*0x24*/ int TypeOffset;
+
+/*0x28*/ int SurfacePropertyCount;
+/*0x2C*/ int SurfacePropertyOffset; 
+````
+
+Vertices
+
+````csharp
+//0xC/12 bytes long
+/*0x00*/ float xCoord;
+/*0x04*/ float yCoord;
+/*0x08*/ float zCoord;
+````
+
+Faces
+
+````csharp
+//0xC/12 bytes long
+/*0x00*/ short vert1;
+/*0x02*/ short vert2;
+/*0x04*/ short vert3;
+/*0x08*/ short surfacePropIndex;
+/*0x0A*/ short stringGroupIndex;
+````
+
+Spatial List
+
+````csharp
+//0x2/2 bytes long
+/*0x00*/ short faceIndex;
+````
+Spatial list is used by another section in order to link faces into a string group.
+
+Surface Property
+````csharp
+/*This section really needs more investigation. Most (read: all) of the doc here is dubious at best*/
+//0x10/16 bytes long
+/*0x00*/ byte unknown;
+/*0x01*/ byte padding; 
+/*0x02*/ byte hitSound;
+/*0x03*/ byte padding;
+/*0x04*/ byte unknown;
+/*0x05*/ byte colType; //Collision type byte 1
+/*0x06*/ byte colType; //Collision type byte 2
+/*0x07*/ byte unknown;
+/*0x08*/ byte unknown;
+/*0x09*/ byte unknown;
+/*0x0A*/ byte unknown;
+/*0x0B*/ byte unknown;
+/*0x0C*/ byte unknown;
+/*0x0D*/ byte unknown;
+/*0x0E*/ byte unknown;
+/*0x0F*/ byte unknown;
+````
