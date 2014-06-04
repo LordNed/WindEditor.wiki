@@ -49,31 +49,31 @@ Spatial List
 //0x2/2 bytes long
 /*0x00*/ short faceIndex;
 ````
-Spatial list is used by another section in order to link faces into a string group.
+Spatial list is used by the face group section in order to link faces into a string group.
 
 Face Group
+There are two types - 256 and 257, depending on the value of the first short.
 
-Type 256:
+Type 257:
 
 ````csharp
 //0x10/16 bytes long
-/*0x00*/ short elementType; //255 or 256
+/*0x00*/ short elementType; //0x0101/257 in this case
 /*0x02*/ short elementID;
 /*0x04*/ short spatialListIndex;
 /*0x08*/ int padding;
 /*0x0C*/ int padding;
 ````
 
-````csharp
-
-Type 255:
+Type 256:
 
 ````csharp
 //0x10/16 bytes long
-/*0x00*/ short elementType;
+/*0x00*/ short elementType; //0x0100/256 in this case
 /*0x02*/ short elementID:
-/*0x04*/ byte[12] inices
+/*0x04*/ byte[12] faceGroupIndices;
 ````
+The face group section forms a tree, with a string group forming the top level. A string group contains the index of a type 256 face group element. That face group element, in turn, contains indices of other face group elements. Type 256 can reference either a type 257 (returning the index of a spatial list element) or another type 256 element, which creates more possible branches on the tree.
 
 Surface Property
 ````csharp
