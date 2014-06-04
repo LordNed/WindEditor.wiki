@@ -64,9 +64,16 @@ Type 256:
 /*0x0C*/ int padding;
 ````
 
+````csharp
+
 Type 255:
 
-[to-do]
+````csharp
+//0x10/16 bytes long
+/*0x00*/ short elementType;
+/*0x02*/ short elementID:
+/*0x04*/ byte[12] inices
+````
 
 Surface Property
 ````csharp
