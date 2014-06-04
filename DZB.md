@@ -74,7 +74,7 @@ Type 256:
 ````
 The face group section forms a tree, with a string group forming the top level. A string group contains the index of a type 256 face group element. That face group element, in turn, contains indices of other face group elements. Type 256 can reference either a type 257 (returning the index of a spatial list element) or another type 256 element, which creates more possible branches on the tree.
 
-###String Groups
+###String Group
 ***
 
 ````csharp
