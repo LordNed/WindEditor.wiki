@@ -139,6 +139,7 @@ Camera behavior during events.
 /*0x03*/ byte afternoonPaleIndex; //Index of Pale entry to use for the evening
 /*0x04*/ byte duskPaleIndex; //Index of Pale entry to use for dusk
 /*0x05*/ byte nightPaleIndex; //Index of Pale entry to use for night
+//INCORRECT, this one is actually 12 bytes long.
 ````
 Second/time branch for environmental lighting.
 
