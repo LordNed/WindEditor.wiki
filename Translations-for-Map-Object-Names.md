@@ -5,7 +5,7 @@ This is a list to convert from the names written in Romaji (on disk) to English 
 
 | Romaji Name | English Name | Keywords |
 | :---: | :---:| --- |
-| MiniHyo | Ice Ring Isle | Iron Boots, Snow, Slippery Surface | 
+| MiniHyo | Cavern on Ice Ring Isle | Iron Boots, Snow, Slippery Surface | 
 | M_NewD2 | Dragon Roost Cavern | Valoo, Lava |
 | A_Mori | Outset Island Forest | Cutscene |
 | kinBoss | Forbidden Woods Boss | Kalle Demos |
