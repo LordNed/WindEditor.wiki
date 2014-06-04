@@ -18,20 +18,20 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | MECO | **Yes** | **Yes** | No |
 | MEMA | **Yes** | **Yes** | No |
 | MULT | **Yes** | **Yes** | No |
-| PATH | **Yes** | No | No |
+| PATH | **Yes** | **Yes** | No |
 | PALE | No | **Yes** | No |
 | PLYR | **Yes** | **Yes** | Mostly (no rotation) |
-| PPNT | **Yes** | No | No |
+| PPNT | **Yes** | **Yes** | No |
 | RARO | **Yes** | **Yes** | No |
 | RCAM | **N/A (See CAMR)** | -- | -- |
 | RPAT | **N/A (See PATH)** | -- | -- |
-| RPPN | **Yes** | No | No |
+| RPPN | **N/A (See PPNT)** | -- | -- |
 | RTBL | No | **Failed** | No |
 | SCLS | **Yes** | **Yes** | **Yes** |
 | SCOB | **Yes** | **Yes** | **Yes** |
-| SHIP | **Yes** | No | No |
+| SHIP | **Yes** | **Yes** | No |
 | SOND | **Yes** | **Yes** | No |
 | STAG | **Yes** | **Yes** | No |
 | TGDR | No | **Yes** | No |
-| TRES | **Yes** | **Failed** | No |
+| TRES | **Yes** | **Yes** | No |
 | VIRT | No | **Yes** | No |
