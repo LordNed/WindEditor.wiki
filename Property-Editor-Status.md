@@ -3,18 +3,18 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | Chunk | Has Editor | Plain Save/Load Tested | Editor Save/Load Tested |
 | :--- | :---: | :---: | :---: |
 | 2DMA | **Yes** | No | No |
-| ACTR | **Yes** | No | No |
+| ACTR | **Yes** | **Yes** | No |
 | AROB | N/A (See RARO) | -- | -- |
-| CAMR | **Yes** | No | No |
+| CAMR | **Yes** | **Yes** | No |
 | COLO | No | No | No |
 | DMAP | **Yes** | No | No |
 | ENVR | No | No | No |
 | EVNT | **Yes** | No | No |
-| FILI | **Yes** | No | No |
+| FILI | **Yes** | **Yes** | No |
 | FLOR| **Yes** | No | No |
 | LGHT | **Yes** | **Yes** | No |
 | LGTV | **N/A (See LGHT)** | -- | -- |
-| LBNK | **Yes** | No | No |
+| LBNK | **Yes** | **Yes** | No |
 | MECO | **Yes** | No | No |
 | MEMA | **Yes** | No | No |
 | MULT | **Yes** | No | No |
@@ -22,7 +22,7 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | PALE | No | No | No |
 | PLYR | **Yes** | **Yes** | Mostly (no rotation) |
 | PPNT | **Yes** | No | No |
-| RARO | **Yes** | No | No |
+| RARO | **Yes** | **Yes** | No |
 | RCAM | **N/A (See CAMR)** | -- | -- |
 | RPAT | **N/A (See PATH)** | -- | -- |
 | RPPN | **Yes** | No | No |
