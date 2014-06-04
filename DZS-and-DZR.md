@@ -526,18 +526,25 @@ Defines settings for worldspaces.
 ###TGDR
 ***
 ````csharp
-//Not documented
-public string Name;
-
-            public ushort Unknown0; //Usually 0F FF?
-            public ushort DoorType; //Unknown how it works.
-            public Vector3 Position;
-            public ushort Unknown1;
-            public ushort yRot;
-            public ushort Unknown2;
-            public ushort Padding;
-            public int Unknown3;
-//Copy of (incorrect?) presumed layout from current chunk loading/saving code as reference.
+//0x24/36 bytes long
+/*0x00*/ string name;
+/*0x08*/ byte param1;
+/*0x09*/ byte param2;
+/*0x0A*/ byte param3;
+/*0x0B*/ byte param4; 
+/*0x0C*/ float xCoord;
+/*0x10*/ float yCoord;
+/*0x14*/ float zCoord;
+/*0x18*/ short unknown1; //Might be an ID of some sort
+/*0x1A*/ short yRot;
+/*0x1C*/ byte doorModel;
+/*0x1D*/ byte constantthreeF; //0x3F/63
+/*0x1E*/ byte constantZero;
+/*0x1F*/ byte padding;
+/*0x20*/ byte unknown1;
+/*0x21*/ byte unknown2;
+/*0x22*/ byte unknown3; //these three always seem to be 0x0A/10. Changing them has no effect in-game
+/*0x23*/ byte padding;
 ````
 Defines doors in a scene.
 
