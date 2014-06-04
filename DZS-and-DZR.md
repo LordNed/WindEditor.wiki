@@ -85,10 +85,10 @@ Settings for the minimap.
 ````csharp
 //0x20/32 bytes long
 /*0x00*/string name; //0x8/8 bytes total space 
-/*0x08*/ byte unknown1;
-/*0x09*/ byte rPatIndex;
-/*0x0A*/ byte unknown2;
-/*0x0B*/ byte behaviorType;
+/*0x08*/ byte param1;
+/*0x09*/ byte param2;
+/*0x0A*/ byte param3;
+/*0x0B*/ byte param4;
 /*0x0C*/ float xPos;
 /*0x10*/ float yPos;
 /*0x14*/ float zPos;
