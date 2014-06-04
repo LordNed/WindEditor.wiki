@@ -26,7 +26,7 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | RCAM | **N/A (See CAMR)** | -- | -- |
 | RPAT | **N/A (See PATH)** | -- | -- |
 | RPPN | **N/A (See PPNT)** | -- | -- |
-| RTBL | No | **Failed** | No |
+| RTBL | No | **Yes** | No |
 | SCLS | **Yes** | **Yes** | **Yes** |
 | SCOB | **Yes** | **Yes** | **Yes** |
 | SHIP | **Yes** | **Yes** | No |
