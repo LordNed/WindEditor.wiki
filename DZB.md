@@ -51,6 +51,23 @@ Spatial List
 ````
 Spatial list is used by another section in order to link faces into a string group.
 
+Face Group
+
+Type 256:
+
+````csharp
+//0x10/16 bytes long
+/*0x00*/ short elementType; //255 or 256
+/*0x02*/ short elementID;
+/*0x04*/ short spatialListIndex;
+/*0x08*/ int padding;
+/*0x0C*/ int padding;
+````
+
+Type 255:
+
+[to-do]
+
 Surface Property
 ````csharp
 /*This section really needs more investigation. Most (read: all) of the doc here is dubious at best*/
