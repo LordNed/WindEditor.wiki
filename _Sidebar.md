@@ -9,3 +9,7 @@
 
 * [Background Music](https://github.com/LordNed/WindEditor/wiki/Background-Music) [To-Do]
 * [Wind Waker Songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs)
+
+##Editor Status
+* [Room/Stage Editors](https://github.com/LordNed/WindEditor/wiki/Property-Editor-Status)
+* [Essential Chunks](https://github.com/LordNed/WindEditor/wiki/Essential-Chunk-Types)
