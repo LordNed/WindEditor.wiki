@@ -1,4 +1,4 @@
-Welcome to the WindEditor wiki! This wiki aims to document the file structure of the data found in The Legend of Zelda: The Wind Waker.
+Welcome to the WindEditor wiki! Here, we aim to document the structure of the data that runs The Legend of Zelda: The Wind Waker.
 
 Here are the documents we currently have:
 
