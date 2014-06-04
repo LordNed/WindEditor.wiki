@@ -52,7 +52,6 @@ Spatial List
 Spatial list is used by the face group section in order to link faces into a string group.
 
 Face Group
-There are two types - 256 and 257, depending on the value of the first short.
 
 Type 257:
 
