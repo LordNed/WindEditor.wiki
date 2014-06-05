@@ -9,7 +9,7 @@
 
 * [Background Music](https://github.com/LordNed/WindEditor/wiki/Background-Music) [To-Do]
 * [Wind Waker Songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs)
-* [Stage/Object Translations](https://github.com/LordNed/WindEditor/wiki/Translations-for-Map-Object-Names)
+* [Internal Name Guide](https://github.com/LordNed/WindEditor/wiki/Map,-Island,-and-Object-Names)
 
 ##Editor Status
 * [Room/Stage Editors](https://github.com/LordNed/WindEditor/wiki/Property-Editor-Status)
