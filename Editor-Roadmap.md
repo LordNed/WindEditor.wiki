@@ -1,3 +1,5 @@
+Here's a look at the history of what the editor has and what is coming up in the future. We're currently working towards v0.1.0 but we're not quite there yet!
+
 ### v0.1.0 - Pre-Alpha Milestone
 ***
 * Working save/load of Wind Waker Map Entity Files.
