@@ -2,8 +2,9 @@ This is an **incomplete** list of the chunks that are required at bare minimum f
 
 ### Required
 ***
-* PLYR (Presumed)
-* FILI (Presumed)
+* LBNK (1 per room)
+* FILI (1 per room)
+* PLYR (1 per stage)
 
 ### Not Required
 ***
