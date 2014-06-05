@@ -14,3 +14,4 @@
 ##Editor Status
 * [Room/Stage Editors](https://github.com/LordNed/WindEditor/wiki/Property-Editor-Status)
 * [Essential Chunks](https://github.com/LordNed/WindEditor/wiki/Essential-Chunk-Types)
+* [Roadmap](https://github.com/LordNed/WindEditor/wiki/Editor-Roadmap)
