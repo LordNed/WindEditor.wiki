@@ -57,7 +57,7 @@ These object names are for the archives found in res/Object. These may not refle
 | kui | Grappling Hook targets, Tower of the Gods Bell |
 | Logo | Nintendo logo, Dolby logo, progressive scan images |
 | title | Japanese title screen resources |
-| title_e | Multi-regional Title screen resources |
+| title_e | Multi-regional title screen resources |
 | Opening_1 | Legend images/screen layout, part 1 |
 | Opening_2 | Legend images/screen layout, part 2 |
 | Opening_3 | Legend images/screen layout, part 3 |
