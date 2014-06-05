@@ -6,9 +6,9 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | ACTR | **Yes** | **Yes** | No |
 | AROB | N/A (See RARO) | -- | -- |
 | CAMR | **Yes** | **Yes** | No |
-| COLO | No | **Yes** | No |
+| COLO | **Yes** | **Yes** | No |
 | DMAP | **Yes** | **Yes** | No |
-| ENVR | No | **Yes** | No |
+| ENVR | **Yes** | **Yes** | No |
 | EVNT | **Yes** | **Yes** | No |
 | FILI | **Yes** | **Yes** | No |
 | FLOR| **Yes** | **Yes** | No |
@@ -32,6 +32,6 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | SHIP | **Yes** | **Yes** | No |
 | SOND | **Yes** | **Yes** | No |
 | STAG | **Yes** | **Yes** | No |
-| TGDR | No | **Yes** | No |
+| TGDR | **Yes** | **Yes** | No |
 | TRES | **Yes** | **Yes** | No |
 | VIRT | No | **Yes** | No |
