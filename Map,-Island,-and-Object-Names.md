@@ -128,3 +128,5 @@ These object names are for the archives found in res/Object. These may not refle
 | Opening_2 | Legend images/screen layout, part 2 |
 | Opening_3 | Legend images/screen layout, part 3 |
 | Opening | All legend images/screen layout |
+| Rd | Redead |
+| Mo1 | Moblin |
