@@ -20,6 +20,11 @@ The data that runs major cutscenes is stored in STB files.
 ````
 NOTE: If nameSize is not a multiple of 4, there is padding after the null terminator of objectName to make up the extra space.
 
+###JFVB Header
+***
+````csharp
+//It's different from the other objects, but it's still considered an object nonetheless. To-Do
+````
 ###Control Command
 ***
 ````csharp
