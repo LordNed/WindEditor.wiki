@@ -2,7 +2,7 @@
 ## File Formats
 
 * [Collision (DZB)](https://github.com/LordNed/WindEditor/wiki/DZB)
-* [Cutscenes (STB)](https://github.com/LordNed/WindEditor/wiki/STB) [To-Do]
+* [Cutscenes (STB)](https://github.com/LordNed/WindEditor/wiki/STB)
 * [Entity Data (DZS, DZR)](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR)
 
 ##Misc.
