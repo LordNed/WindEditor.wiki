@@ -102,7 +102,7 @@ These are found in res/Stage/Sea.
 | 46 | Two-Eye Reef |
 | 47 | Angular Isles |
 | 48 | Boat Race Island |
-| 49 | Six-Star Isles |
+| 49 | Five-Star Isles |
 
 ###Objects
 ***
