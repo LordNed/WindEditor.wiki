@@ -1,9 +1,9 @@
 Here's a look at the history of what the editor has and what is coming up in the future. We're currently working towards v0.1.0 but we're not quite there yet!
 
-### v0.1.0 - Pre-Alpha Milestone
+### v0.1.0 - Pre-Alpha Milestone [In-Testing]
 ***
 * Working save/load of Wind Waker Map Entity Files. **[Completed]**
-* Editors for all DZS/DZR Chunk Types.
+* Editors for all DZS/DZR Chunk Types. **[Completed]**
 * Creation of WorldspaceProjects from .arc files extracted from ISOs. **[Completed]**
 * Exporting of .arc files. **[Completed]**
 
