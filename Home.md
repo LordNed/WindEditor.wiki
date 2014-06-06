@@ -4,11 +4,11 @@ Here are the documents we currently have:
 
 > * [DZB](https://github.com/LordNed/WindEditor/wiki/DZB) - Collision data
 > * [DZR and DZS](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) - Entity settings for maps
+> * [STB](https://github.com/LordNed/WindEditor/wiki/STB) - Cutscenes
 > * [Wind Waker songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs) - Inputs for song recognition
 
 Here are the documents we have, but are not on the wiki as of 06/04/14:
 
-> * STB - Cutscenes
 > * Background music
 
 Here are the documents we would LIKE to have, but don't:
