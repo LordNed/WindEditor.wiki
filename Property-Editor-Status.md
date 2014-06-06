@@ -26,7 +26,7 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | RCAM | **N/A (See CAMR)** | -- | -- |
 | RPAT | **N/A (See PATH)** | -- | -- |
 | RPPN | **N/A (See PPNT)** | -- | -- |
-| RTBL | No | **Yes** | No |
+| RTBL | No* | **Yes** | No |
 | SCLS | **Yes** | **Yes** | **Yes** |
 | SCOB | **Yes** | **Yes** | **Yes** |
 | SHIP | **Yes** | **Yes** | No |
@@ -34,4 +34,6 @@ This is a table of which Entity table chunks WindViewer has an editor for, and w
 | STAG | **Yes** | **Yes** | No |
 | TGDR | **Yes** | **Yes** | No |
 | TRES | **Yes** | **Yes** | No |
-| VIRT | No | **Yes** | No |
+| VIRT | **Yes** | **Yes** | No |
+
+*Since none of the chunks point to the RTBL chunk and it only deals with which rooms in the stage are co-loaded at the same time as the current room. There is no support in the editor for adding/removing rooms at this point, there's no point in an RTBL editor.
