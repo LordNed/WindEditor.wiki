@@ -17,6 +17,6 @@ Here are the documents we would LIKE to have, but don't:
 > * BTK - Texture animation
 > * BRK - Alpha animation
 
-Here's some other bits and pieces:
+Here're some other bits and pieces:
 > * [DZR/DZS editor status](https://github.com/LordNed/WindEditor/wiki/Property-Editor-Status)
 > * [BMD](http://llref.emutalk.net/docs/?file=xml/j3d_bmd3.xml) - Older 3d Model Format. [Fairly similar to BDL](https://twitter.com/xdanieldzd/status/473546525667495936). Code for MDL3 tag [may exist in bmdview2's source](https://twitter.com/xdanieldzd/status/473546525667495936) and the MDL3 tag [may be the difference between a BMD and BDL file](https://twitter.com/xdanieldzd/status/473548243524386817). MAT3 in BMD [may be identical to MDL3 in BDL](https://twitter.com/xdanieldzd/status/473549843169021952).
