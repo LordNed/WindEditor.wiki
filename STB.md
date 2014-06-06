@@ -25,18 +25,33 @@ NOTE: If nameSize is not a multiple of 4, there is padding after the null termin
 ````csharp
 //It's different from the other objects, but it's still considered an object nonetheless. To-Do
 ````
-###Control Command
+
+###Commands
+***
+####Control Command
 ***
 ````csharp
 /*0x00*/ short cmdType; //Control commands: 0x8000, 0x0200, 0x0400
 /*0x02*/ short cmdLoad;
 ````
-There are only three control commands: paragraph (0x8000), wait (0x0200), and halt (0x0400).
+There are only three control commands: paragraph declaration (0x8000), wait (0x0200), and halt (0x0400).
 
-###Data Command
+####Data Command
 ***
 ````csharp
 /*0x00*/ short loadSize;
 /*0x02*/ short cmdType;
-/*0x04*/ byte[loadSize] cmdLoad;
+/*0x04*/ byte[loadSize] cmdLoad; //Data types held in this array depends on cmdType
 ````
+
+####Structure
+***
+Commands are organized into blocks called "paragraphs," with the structure
+
+[Paragraph declaration]
+
+[Data commands]
+
+[Wait command]
+
+An object may begin with either the first paragraph or a wait command. There are also rare cases in which two wait commands appear back-to-back.
