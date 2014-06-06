@@ -25,6 +25,27 @@ The Worldspace name is the name of the area's folder in res/Stage.
 | Siren | Tower of the Gods |
 | SirenMB | Tower of the Gods Miniboss |
 | SirenB | Tower of the Gods Boss | 
+| Hyrule | Hyrule |
+| Hyroom | Inside Hyrule Castle |
+| Kenroom | Hyrule Castle Basement |
+| GanonA | Ganon's Castle Entrance and Boss Hub |
+| GanonB | Ganon's Castle - Dragon Roost Cavern |
+| GanonC | Ganon's Castle - Forbidden Woods |
+| GanonD | Ganon's Castle - Earth Temple |
+| GanonE | Ganon's Castle - Wind Temple |
+| Xboss1 | Ganon's Castle - Gohma Rematch |
+| Xboss2 | Ganon's Castle - Kalle Demos Rematch |
+| Xboss3 | Ganon's Castle - Jalhalla Rematch |
+| Xboss4 | Ganon's Castle - Molgera Rematch |
+| Otkura | Waterfall Cave on Forest Haven |
+| LinkRM | Link's House |
+| LinkUG | Link's House Basement |
+| Komori | Prince Komali's Room |
+| tori | Dragon Roost Post Office |
+| Ocmera | Lorenzo's House |
+| Ocafe | Windfall Island Cafe |
+| EKaze | Entrance to Wind Temple |
+| EDai | Entrance to Earth Temple |
 
 ###Islands
 ***
