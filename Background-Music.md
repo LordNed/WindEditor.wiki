@@ -9,7 +9,7 @@ Background music is assigned to maps using entries and pointers within the execu
 /*0x03*/ byte extraSampleBankIndex; //Loads a sample bank in addition to the default ones for the map
 ````
 
-###Pointersa
+###Pointers
 ***
 The pointers are off by 0x80003000 from the offset of the map names within the file. Subtracting that amount from the pointer will give you the correct offset.
 
