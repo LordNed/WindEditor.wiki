@@ -7,7 +7,7 @@
 
 ##Misc.
 
-* [Background Music](https://github.com/LordNed/WindEditor/wiki/Background-Music) [To-Do]
+* [Background Music](https://github.com/LordNed/WindEditor/wiki/Background-Music)
 * [Wind Waker Songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs)
 * [Internal Name Guide](https://github.com/LordNed/WindEditor/wiki/Map,-Island,-and-Object-Names)
 
