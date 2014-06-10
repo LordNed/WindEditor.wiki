@@ -1,6 +1,6 @@
 ###Title Screen Map Name
 ***
-The string that the engine loads for the title screen's map name is stored at `0x34C5A1` in Start.dol. This doesn't do much good, however, since there is only space for the default string, `"sea_T"`. Since the offset to the string is not physically stored in the executable, we must look at the function that creates it.
+The string that the engine loads for the title screen's map name is stored at `0x34C5A1` in Start.dol. This doesn't do much good, however, since there is only space there for the default string, `"sea_T"`. Since the offset to the string in RAM is not physically stored in the executable, we must look at the function that creates it.
 
 The function ``dComIfG_changeOpeningScene__FP11scene_classs`` begins at `0x500E8` in Start.dol. At offset `0x2C` into the function (`0x50114` in the entire file), we find these three instructions:
 
