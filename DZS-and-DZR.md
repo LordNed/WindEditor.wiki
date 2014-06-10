@@ -441,8 +441,8 @@ The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of t
 ````csharp
 //0xC/12 bytes long
 /*0x0*/ string destName; //Name of destination worldspace
-/*0x8*/ byte spwnNum; //Spawn index to use to enter the destination map
-/*0x9*/ byte destRoomNum; //Number of destination room
+/*0x8*/ byte destRoomNum; //Number of destination room 
+/*0x9*/ byte spawnNum; //Spawn index to use to enter the destination map
 /*0xA*/ byte unknown1; //The old doc says this is "exitType," but I messed with it and found no changes?
 /*0xB*/ byte padding;
 ````
