@@ -10,4 +10,4 @@ subi	r3, r3, 2768 //Subtract 0xAD0 from value in register 3 and place result bac
 addi	r3, r3, 113 //Add 0x71 to value in register 3
 ````
 
-At the end of these instructions, the offset in RAM of the title screen name is stored in register 3. By nop-ing the last two instructions (`subi` and `addi`, by replacing their instructions in the executable with 0 bytes), we can force the engine to read from `0x80350000`, which in the executable is at `0x34D000`. The area seems to consist of blank data, so it is a good place to insert the worldspace name of a custom title screen map.
+At the end of these instructions, the offset in RAM of the title screen name ('0x8034F5A1') is stored in register 3. By nop-ing the last two instructions (`subi` and `addi`, by replacing their instructions in the executable with 0 bytes), we can force the engine to read from `0x80350000`, which in the executable is at `0x34D000`. The area seems to consist of blank data, so it is a good place to insert the worldspace name of a custom title screen map.
