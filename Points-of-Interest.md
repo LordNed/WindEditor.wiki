@@ -16,6 +16,6 @@ Pasting the following bytes over the three instructions at `0x50114` will move t
 
 ```csharp
 3C 60 80 35
-00 00 00 00
-00 00 00 00
+60 00 00 00
+60 00 00 00
 ```
