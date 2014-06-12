@@ -555,8 +555,8 @@ Defines doors in a scene.
 //0x20/32 bytes long
 /*0x00*/ string name;
 /*0x08*/ byte param1; //Always null?
-/*0x09*/ byte chestType;
-/*0x0A*/ byte param3;
+/*0x09*/ byte chestTypeAndFlagNum;
+/*0x0A*/ byte switchFlag;
 /*0x0B*/ byte appearCondition;
 /*0x0C*/ float xCoord;
 /*0x10*/ float yCoord;
@@ -570,14 +570,18 @@ Defines doors in a scene.
 
 Defines treasure chests on land.
 
-####chestType
+####chestTypeAndFlagNum
 
-It seems that only the high nybble of the byte means anything.
+The high nybble controls the chest type, while the low nybble gives the index of a flag to check for chests with an appearCondition of 01 or 03.
 
-> * 00 - Normal wooden
-> * 10 - Dark wooden
-> * 20 - Dungeon metal
-> * 30 - Boss key
+> * 0x - Normal wooden
+> * 1x - Dark wooden
+> * 2x - Dungeon metal
+> * 3x - Boss key
+
+####switchFlag
+
+Changing this on chests with an appearCondition value of 01 or 03 causes the switch to not trigger the chest.
 
 ####appearCondition
 
