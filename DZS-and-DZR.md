@@ -555,9 +555,9 @@ Defines doors in a scene.
 //0x20/32 bytes long
 /*0x00*/ string name;
 /*0x08*/ byte param1; //Always null?
-/*0x09*/ byte param2;
+/*0x09*/ byte chestType;
 /*0x0A*/ byte param3;
-/*0x0B*/ byte param4; 
+/*0x0B*/ byte appearCondition;
 /*0x0C*/ float xCoord;
 /*0x10*/ float yCoord;
 /*0x14*/ float zCoord;
@@ -569,6 +569,25 @@ Defines doors in a scene.
 ````
 
 Defines treasure chests on land.
+
+####chestType
+
+It seems that only the high nybble of the byte means anything.
+
+> * 00 - Normal wooden
+> * 10 - Dark wooden
+> * 20 - Dungeon metal
+> * 30 - Boss key
+
+####appearCondition
+
+It seems that only the low nybble of the byte means anything, since the high nybble has been observed to be both 0 and 8, with no unique behavior.
+
+> * 00 - None
+> * 01 - Trigger switch 1 (Chest appears when switch is triggered)
+> * 02 - Defeat all enemies
+> * 03 - Trigger switch 2 (Chest is visible but can't be opened until switch is triggered)
+> * 04 - Hit chest with light beam
 
 
 ###Virt
