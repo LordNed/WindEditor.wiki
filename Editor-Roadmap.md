@@ -1,6 +1,6 @@
 Here's a look at the history of what the editor has and what is coming up in the future. We're currently working towards v0.1.0 but we're not quite there yet!
 
-### v0.1.0 - Pre-Alpha Milestone [In-Testing]
+### v0.1.0 - Pre-Alpha Milestone [Released]
 ***
 * Working save/load of Wind Waker Map Entity Files. **[Completed]**
 * Editors for all DZS/DZR Chunk Types. **[Completed]**
@@ -9,7 +9,9 @@ Here's a look at the history of what the editor has and what is coming up in the
 
 ### v0.1.1
 ***
-* Improved rendering and debug object drawing support.
+* Rendering of BDL/BMD files (textured geometry)
+* Improved debug object drawing support (Colors, based on Attributes?)
+* Editable camera speed
 
 ## v0.1.2
 ***
