@@ -7,8 +7,8 @@ This documentation is a combination of personal research/clarifications, [amnoid
 The BDL/BMD file format is used in several Nintendo games (Wind Waker, Double Dash, Sunshine, etc.) to store model data. The file itself consists of a header and then various "Chunks", each of which start with a 4 byte string ('Tag') and the size of the chunk itself. The end of a chunk is padded to 32 byte alignment and filled with the following text: "This is padding data to align [...]". This padding is accounted for in the ChunkHeader's `ChunkSize` variable.
 
 The known chunk types are as follows:
-* INF1 - "Info" - Overall vertex count, defines joint hierarchy
-* VTX1 - "Vertex" - Stores vertex arrays for positions, normals, colors, tex coords, etc. Also stores how these data types are stored ("Vertex Formats")
+* [INF1](https://github.com/LordNed/WindEditor/wiki/J3D2-BDL4-Documentation#inf1-chunk) - "Info" - Overall vertex count, defines joint hierarchy
+* [VTX1](https://github.com/LordNed/WindEditor/wiki/J3D2-BDL4-Documentation#vtx1-chunk) - "Vertex" - Stores vertex arrays for positions, normals, colors, tex coords, etc. Also stores how these data types are stored ("Vertex Formats")
 * EVP1 - "Envelopes" - Vertex weights for skinning
 * DRW1 - "Draw" - Stores which matrices are weighted, and which are used directory. (Skeletal Animation data)
 * JNT1 - "Joints" - Stores the models joints (position, scale, rotation, etc.)
@@ -67,30 +67,29 @@ public enum HierarchyDataTypes : ushort
     Shape = 0x12, //ie Batch
 }
 ```
-
-So there's an unfortunate issue with how Nintendo designed this structure. There doesn't seem to be anything that defines how many of these HierarchyData's that follow (unless it's some combination of Unknown2?), so the only way to find the last one is to read them until you find a HierarchyDataTypes.Finish (0x00). An accurate approximation cannot be made based on the ChunkSize due to the padding that may or may not exist at the end of a struct. One could potentially 'trim' the ChunkSize by seeing if it's aligned to a 32 byte boundary, and if not, search for "This  is padding..." to find out how much to trim it by. Then the following calculation would accurately get the number of data types:
-int numHierarchyData = (TrimmedChunkSize - 24)/4; //24 bytes for header.
-
 ##VTX1 Chunk
 ---
+####VTX1Header
 ```csharp
-//Total Size: 64 Bytes
-//Offset, Size, Variable Name, Comment
-0x0 0x4 Type //VTX1
+//Total Size: 0x40/64 Bytes
+0x0 0x4 Type //'VTX1'
 0x4 0x4 ChunkSize //Total bytes of chunk
 0x8 0x4 VertexFormatOffset //Offset to VertexFormats from VTX1 chunk start.
-0xC-0x34 * VertexDataOffsets //13 offsets to Vertex data. 0 if no data.
+0xC-0x34 * VertexDataOffsets //13 offsets to Vertex data. 0 if no data. Relative to VTX1Header start.
 ```
+Positioned at the VertexFormatOffset is an array of `VertexFormatOffset`s. The count of these is not specified in the file (and determination via ChunkSize is not possible). Instead, load `VertexFormat`s until one with an ArrayType of NullAttr (0xFF) is found.
 
-The VertexFormat structure is as follows:
+####VertexFormat
 ```csharp
-//Offset, Size, Variable Name, Comment
-0x0 0x4 ArrayType //Defines what type of VertexFormat this is
-0x4 0x4 ArrayCount //How many?
-0x8 0x4 DataType //What type of data is stored
-0xC 0x1 DecimalPoint //Uhhhh?
+//Total Size: 0x10/16 Bytes
+0x0 0x4 ArrayType //Defines what type of VertexFormat this is (See below)
+0x4 0x4 ComponentCount //Meaning depends on DataType (see gx.h: "CompCount")
+0x8 0x4 DataType //What type of data is stored (See below)
+0xC 0x1 DecimalPoint //Number of mantissa bits for fixed point numbers (position of decimal point)
 0xD 0x3 Padding
 ```
+
+Below are possible values for the `ArrayType` variable.
 
 ```csharp
 public enum ArrayTypes
@@ -102,7 +101,7 @@ public enum ArrayTypes
     MaxAttr, NullAttr = 0xFF,
 }
 ```
-
+Below are possible values for the `DataType` variable. Depending on the `ArrayType` value it can mean either a datatype from one or the other enums below. Example: Color types use 0x5 from DataTypesAlt (RGBA8) while Position can use Float32 from DataTypes.
 ```csharp
 public enum DataTypes
 {
@@ -111,15 +110,26 @@ public enum DataTypes
     Unsigned16 = 0x2,
     Signed16 = 0x3,
     Float32 = 0x4,
-    RGBA8 = 0x5,
+}
+public enum DataTypesAlt
+{
+    RGB565 = 0x0,
+    RGB8 = 0x1,
+    RGBX8 = 0x2
+    RGBA4 = 0x3
+    RGBA6 = 0x4
+    RGBA8 = 0x5
 }
 ```
+
+For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexDataOffsets` offset. You don't need to know how many coords/normals/colors/texCoords are stored because these arrays are indexed by tristrips in the `SHP1Header` section.
+
 ###EVP1 Chunk
 ---
+####EVP1Header
 ```csharp
 //Total Size: 0x1C/28 bytes
-//Offset, Size, Variable Name, Comment
-0x0 0x4 Type //EVP1
+0x0 0x4 Type //'EVP1'
 0x4 0x4 ChunkSize //Total bytes of chunk
 0x8 0x2 SectionCount //?
 0xA 0x2 Padding
@@ -128,7 +138,35 @@ public enum DataTypes
 0x14 0x4 WeightsOffset
 0x18 0x4 MatrixDataOffset
 ```
+The `EVP1Header` has four sets of offsets, each one storing `ChunkSize` entries. CountsArrayOffset points to a `CountArray` array, IndicesOffset points to an `IndicesArray` array, WeightsOffset points to an `WeightsArray` array and MatrixDataOffset points to an `MatrixArray` array.
 
+####CountArray
+```csharp
+//Total Size 0x1 / 1 Byte
+0x0 0x1 Data
+```
+Purpose: Defines how many IndicesArray entries there should be for the section you're currently working on.
+
+####IndicesArray
+```csharp
+//Total Size 0x6/6 Bytes
+0x0 0x2 Index //ushort
+0x2 0x4 Weight //float
+```
+
+The IndiciesArray stores `CountArray.Data` amount of indexes and weights for each `SectionCount`. **ToDo:** This is not clear from any of the documentation whether all Indicies are stored first, and then all Weights or if it's pairs of them together? The file header seems to indicate that they're separate. 
+
+####MatrixArray
+```csharp
+//Total Size 0x30/48 Bytes
+0x0 0xC Vector1
+0xC 0xC Vector2
+0x18 0xC Vector3
+0x24 0xC Vector4
+```
+Scale, Rotation, Translation? Unknown
+
+###
 ###DRW1 Chunk
 ---
 ```csharp
