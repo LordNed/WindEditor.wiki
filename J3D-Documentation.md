@@ -124,7 +124,7 @@ public enum DataTypesAlt
 
 For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexDataOffsets` offset. You don't need to know how many coords/normals/colors/texCoords are stored because these arrays are indexed by tristrips in the `SHP1Header` section.
 
-###EVP1 Chunk
+##EVP1 Chunk
 ---
 ####EVP1Header
 ```csharp
@@ -166,7 +166,7 @@ The IndiciesArray stores `CountArray.Data` amount of indexes and weights for eac
 ```
 Scale, Rotation, Translation? Unknown
 
-###DRW1 Chunk
+##DRW1 Chunk
 ---
 ####DRW1Header
 ```csharp
@@ -197,7 +197,7 @@ Following this is an array of data (unconfirmed: "indexed by the SHP1 section") 
 ```
 For normal (ie: IsWeighted[i] == false) matrices, this is an index into the Global matrix table (which stores a matrix for every joint). However, for skinned matrices (ie: IsWeighted[i] == true) it may have an offset into the EVP1 array. **ToDo: This needs to be confirmed.**
 
-###JNT1 Chunk
+##JNT1 Chunk
 ---
 ####JNT1Header
 ```csharp
@@ -228,7 +228,7 @@ The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. 
 0x18 0x4 TranslationX
 0x1C 0x4 TranslationY
 0x20 0x4 TranslationZ
-0x24 0x4 Unknown2 //Float, purpose
+0x24 0x4 Unknown2 //Float, purpose unknown
 0x28 0x4 BBoxMinX //Bounding Box Min
 0x2C 0x4 BBoxMinY
 0x30 0x4 BBoxMinZ
@@ -262,3 +262,140 @@ Immediately following the `StringTableHeader` is `NumEntries` count of `StringTa
 ```
 
 Finally, following the StringTableData is `NumEntries` number of null-terminated strings.
+
+##SHP1 Chunk
+---
+####SHP1Header
+```csharp
+//Total Size 0x2C/44 Bytes
+0x0 0x4 Type //'SHP1'
+0x4 0x4 ChunkSize //Total bytes of chunk
+0x8 0x2 SectionCount //How many batches there are
+0xA 0x2 Padding
+0xC 0x4 BatchDataOffset //Offset to Batch's  (Relative to SHP1Header start)
+0x10 0x4 UnknownOffset //Offset into who knows!
+0x14 0x4 //Seems to usually be zero
+0x18 0x4 BatchAttribsOffset //Offset to BatchAttribs
+0x1C 0x4 MatrixTableOffset //Offset to MatrixTable
+0x20 0x4 PrimitiveDataOffset //Offset to the actual primitive data
+0x24 0x4 MatrixDataOffset //Offset to MatrixData
+0x28 0x4 PacketLocationOffset
+```
+
+The SHP1 Chunk stores shapes in batches, and these batches store one or more packets. Each packet then stores a collection of primitives. Because primitives can have different attributes for rendering (ie: pos coordinate, normals, texcoords, etc.) they are broken into multiple batches by vertex attributes. Each batch can then have several "Packets" which are used for animation.
+
+The MatrixTableOffset stores **ToDo: SectionCount amount?** an array of ushorts which map from the MatrixData indexes to the DRW1Data array indexes. If a batch contains multiple packets, the 2nd/3rd/etc. may contain 0xFFFF values which means that the corresponding index from the previous packet should be used.
+
+####Batch
+```csharp
+//Total Size 0x28/40 Bytes
+0x0 0x2 Unknown //Seems to always be 0x00FF
+0x2 0x2 PacketCount //How many packets to this Batch
+0x4 0x2 AttribsOffset //Relative to SHP1Header.BatchAttribsOffset
+0x6 0x2 MatrixDataOffset //Index to 'PacketCount' consecutive indexes
+0x8 0x2 PacketDataOffset //Index to first packet ('PacketCount' consecutive Indexes)
+0xA 0x2 Padding
+0xC 0x4 Unknown2 //Float, purpose unknown
+0x10 0x4 BBoxMinX //Bounding Box Min
+0x14 0x4 BBoxMinY
+0x18 0x4 BBoxMinZ
+0x1C 0x4 BBoxMaxX //Bounding Box Max (?)
+0x20 0x4 BBoxMaxY
+0x24 0x4 BBoxMaxZ
+```
+
+There are `SHP1Header.SectionCount` Batch entries stored at `SHP1Header.BatchDataOffset`.
+
+####BatchAttrib
+```csharp
+//Total Size 0x8/8 Bytes
+0x0 0x4 AttribType //See [ArrayTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
+0x4 0x4 DataType //See [DataTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
+```
+
+####PacketLocation
+```csharp
+//Total Size 0x4/4 Bytes
+0x0 0x4 Size //Size in bytes of the packet
+0x4 0x4 Offset //Offset relative to `SHP1Header.PacketDataOffset`
+```
+
+####Primitive
+```csharp
+//Total Size 0x3 / 3 Bytes
+0x0 0x1 PrimitiveType //See below
+0x0 0x2 VertexCount //There are VertexCount amount of vertexes in this primitive.
+```
+
+Below are the possible values for PrimitiveType. In most cases, primitives are stored as TriangleStrips which eliminates the need for a traditional "Face" that specifies vertex indexes. On rare occasion the primitives are stored as trifans, but traditional triangles and quads have not been seen in BMD/BDL formats. (These primitive types come from ogc/gx.h so they're what the GX is capable of which doesn't necessarily imply usage.)
+
+```csharp
+public enum PrimitiveTypes
+{
+    Points = 0xB8,
+    Lines = 0xA8,
+    LineStrip = 0xB0,
+    Triangles = 0x80,
+    TriangleStrip = 0x98,
+    TriangleFan = 0xA0,
+    Quads = 0x80,
+}
+```
+
+####MatrixData
+//Total Size 0x8/8 Bytes
+```csharp
+0x0 0x2 Unknown
+0x2 0x2 Count //`Count` many consecutive indexes into MatrixTable
+0x4 0x4 Indexoffset //Relative to ??
+```
+
+##MAT3 Chunk
+---
+###ToDo: Copy this over from amnoid.de/gc/bmd.txt
+
+
+##TEX1 Chunk
+---
+####TEX1Header
+```csharp
+//Total Size 0x14/20 Bytes
+0x0 0x4 Type //'TEX1'
+0x4 0x4 ChunkSize //Total bytes of chunk
+0x8 0x2 TextureCount; //Number of textures
+0xA 0x2 Padding? (Usually 0xFFFF)
+0xC 0x4 TextureHeaderOffset //TextureCount bti image headers are stored here. Relative to TEX1Header start.
+0x10 0x4 StringTableOffset //Stores one filename for each texture. Relative to TEX1Header start.
+```
+**ToDo: Put the BTI Image format into its own Wiki article.**
+
+####BTITextureHeader
+```csharp
+//Total Size 
+0x0 0x1 Format //Data Format, seems to match tpl's format (see yagcd)?
+0x1 0x1 Unknown1
+0x2 0x2 Width //Width of texture
+0x4 0x2 Height //Height of texture
+0x6 0x1 WrapS //0 = clamp to edge, 1 = repeat, 2 = mirror
+0x7 0x1 WrapT //Above
+0x8 0x1 Unknown2
+0x9 0x1 PaletteFormat //Matches TPL palette format (see yagcd)?
+0xA 0x2 PaletteEntryCount //Number of Palettes
+0xC 0x2 PaletteOffset //Offsets relative to start of BTITextureHeader
+0xE 0x4 Unknown3
+0x12 0x2 Unknown4 //Probably two U8s, first is 5 or 1, second 1 most of the time
+0x14 0x2 Unknown5 //0 most of the time, sometimes 0x10, 0x18, 0x20, 0x28
+0x16 0x1 MipmapCount //How many mipmaps
+0x17 0x1 Unknown6
+0x18 0x2 Unknown7
+0x1A 0x4 DataOffset //Relative to BTITextureHeader. Image Data
+//Some of the unknown data may be related to render state (lod bias, min/mag filter, etc.?)
+```
+Some .bti files are Yaz0-compressed, they will need to be uncompressed before usage. A BTI file stores a single image and zero or more mipmaps. The file starts with a BTITextureHeader (used in the TEX1 section of BMD/BDL/JPA)
+
+**ToDo:** These BTI images look like the same thing as every other nintendo game (yay!). There's a btidump.exe written by thakis which can dump bti, but looks like creation of BTI may be possible through [CTools](https://code.google.com/p/ctoolswii/source/browse/#svn%2Ftrunk%2FImageTool). BTIs are parsed in ImageTool/Bti/BtiImage.cs, and they're spawned from a copy of ImageTool/Resources/FormatNewBti.bti
+
+This should probably get scraped for Wiki knowledge + tool inclusion in WE.
+
+**ToDo:** Palette data can come from here: http://wiki.tockdom.com/wiki/BTI_%28File_Format%29
+**ToDo:** Image format data (layout of ImageData) can come from here: http://wiki.tockdom.com/wiki/Image_Formats
