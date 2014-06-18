@@ -237,4 +237,22 @@ The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. 
 0x3C 0x4 BBoxMaxZ
 ```
 
-//ToDo: UnknownOffset and StringTableOffset
+//ToDo: UnknownOffset
+
+####String Table Header
+```csharp
+//Total Size 0x4/4 Bytes
+0x0 0x2 NumEntries //Number of strings in table
+0x2 0x2 Padding
+```
+
+Immediately following the `StringTableHeader` is `NumEntries` count of `StringTableData`'s.
+
+####StringTableData
+```csharp
+//Total Size 0x4/4 Bytes
+0x0 0x2 Unknown //Fiddling with values doesn't seem to change anything.
+0x1 0x1 StringOffset //Offset from StringTableHeader to string.
+```
+
+Finally, following the StringTableData is `NumEntries` number of null-terminated strings.
