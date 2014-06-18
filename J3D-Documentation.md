@@ -12,10 +12,10 @@ The known chunk types are as follows:
 * [EVP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk) - "Envelopes" - Vertex weights for skinning
 * [DRW1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#drw1-chunk) - "Draw" - Stores which matrices are weighted, and which are used directory. (Skeletal Animation data)
 * [JNT1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#jnt1-chunk) - "Joints" - Stores the models joints (position, scale, rotation, etc.)
-* SHP1 - "Shape" - Stores face information for the model.
-* MAT3 - "Material" - Stores materials (Render settings)
-* TEX1 - "Texture" - Stores texture images.
-* MDL3 - "???" - Uninvestigated. May be related to MAT3.
+* [SHP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk) - "Shape" - Stores face information for the model.
+* [MAT3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk) - "Material" - Stores materials (Render settings)
+* [TEX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk) - "Texture" - Stores texture images.
+* [MDL3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk) - "???" - Uninvestigated. May be related to MAT3.
 
 ## Header
 ---
@@ -354,6 +354,41 @@ public enum PrimitiveTypes
 ---
 ###ToDo: Copy this over from amnoid.de/gc/bmd.txt
 
+**Resource Dump:**
+https://dl.dropboxusercontent.com/u/813382/WindEditor/bmd2bdl.py
+https://dl.dropboxusercontent.com/u/813382/WindEditor/gx.py
+https://dl.dropboxusercontent.com/u/813382/WindEditor/mat3.py
+https://dl.dropboxusercontent.com/u/813382/WindEditor/mdl3.py
+http://www.amnoid.de/gc/bmd.txt
+http://kuribo64.net/?page=thread&id=532
+http://kuribo64.net/?page=post&id=19231
+http://kuribo64.net/?page=post&id=19907 
+https://github.com/lesterwm/WindWaker/blob/master/BMDRead/mat3.cpp 
+
+/* Game Cube Rendering Info */
+http://hitmen.c02.at/files/yagcd/yagcd/chap5.html#sec5.11
+https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPMemory.h
+https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPStructs.cpp
+
+##MDL3 Chunk
+---
+####MDL3Header
+```csharp
+//Total Size 0x40/64 Bytes
+0x0 0x4 Type //'MDL3'
+0x4 0x4 ChunkSize //Total bytes of chunk
+0x8 0x2 MDL3Count; //Number ??
+0xA 0x2 Padding
+0xC 0x4 UnknownOffset1 //All relative to MDL3Header start
+0x10 0x4 UnknownOffset2
+0x14 0x4 UnknownOffset3
+0x18 0x4 UnknownOffset4
+0x1C 0x4 UnknownOffset5
+0x20 0x4 UnknownOffset6
+0x24 0x4 UnknownOffset7
+0x28 0x1C Padding //Padding text to align to 32 byte boundary
+```
+//ToDo: Finish (see MAT3 chunk)
 
 ##TEX1 Chunk
 ---
