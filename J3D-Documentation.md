@@ -10,8 +10,8 @@ The known chunk types are as follows:
 * [INF1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#inf1-chunk) - "Info" - Overall vertex count, defines joint hierarchy
 * [VTX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vtx1-chunk) - "Vertex" - Stores vertex arrays for positions, normals, colors, tex coords, etc. Also stores how these data types are stored ("Vertex Formats")
 * [EVP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk) - "Envelopes" - Vertex weights for skinning
-* DRW1 - "Draw" - Stores which matrices are weighted, and which are used directory. (Skeletal Animation data)
-* JNT1 - "Joints" - Stores the models joints (position, scale, rotation, etc.)
+* [DRW1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#drw1-chunk) - "Draw" - Stores which matrices are weighted, and which are used directory. (Skeletal Animation data)
+* [JNT1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#jnt1-chunk) - "Joints" - Stores the models joints (position, scale, rotation, etc.)
 * SHP1 - "Shape" - Stores face information for the model.
 * MAT3 - "Material" - Stores materials (Render settings)
 * TEX1 - "Texture" - Stores texture images.
@@ -207,7 +207,7 @@ For normal (ie: IsWeighted[i] == false) matrices, this is an index into the Glob
 0x8 0x2 SectionCount //How many joints there are
 0xA 0x2 Padding
 0xC 0x4 JointEntryOffset //Relative to JNT1Header start
-0x10 0x4 UnknownOffset //There are ChunkSize ushorts at this point.
+0x10 0x4 StringIdTable //There are SectionCount ushorts at this point.
 0x14 0x4 StringTableOffset //Names of Joints
 ```
 
@@ -237,7 +237,13 @@ The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. 
 0x3C 0x4 BBoxMaxZ
 ```
 
-//ToDo: UnknownOffset
+####StringIdTable
+```csharp
+//Total Size 0x2/2 Bytes
+0x0 0x2 StringIndex //Index into a string
+```
+
+This one is rather curious too. There's as many entries in the table as there are number of strings in the string table (which also matches the `SectionCount` of how many joints there are). They seem to increment from 0 to SectionCount-1 in order, without fail.
 
 ####String Table Header
 ```csharp
