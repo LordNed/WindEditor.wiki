@@ -9,7 +9,7 @@ The BDL/BMD file format is used in several Nintendo games (Wind Waker, Double Da
 The known chunk types are as follows:
 * [INF1](https://github.com/LordNed/WindEditor/wiki/J3D2-BDL4-Documentation#inf1-chunk) - "Info" - Overall vertex count, defines joint hierarchy
 * [VTX1](https://github.com/LordNed/WindEditor/wiki/J3D2-BDL4-Documentation#vtx1-chunk) - "Vertex" - Stores vertex arrays for positions, normals, colors, tex coords, etc. Also stores how these data types are stored ("Vertex Formats")
-* EVP1 - "Envelopes" - Vertex weights for skinning
+* [EVP1](https://github.com/LordNed/WindEditor/wiki/J3D2-BDL4-Documentation#evp1-chunk) - "Envelopes" - Vertex weights for skinning
 * DRW1 - "Draw" - Stores which matrices are weighted, and which are used directory. (Skeletal Animation data)
 * JNT1 - "Joints" - Stores the models joints (position, scale, rotation, etc.)
 * SHP1 - "Shape" - Stores face information for the model.
@@ -166,29 +166,75 @@ The IndiciesArray stores `CountArray.Data` amount of indexes and weights for eac
 ```
 Scale, Rotation, Translation? Unknown
 
-###
 ###DRW1 Chunk
 ---
+####DRW1Header
 ```csharp
 //Total Size: 0x14/20 bytes
-//Offset, Size, Variable Name, Comment
-0x0 0x4 Type //DRW1
+0x0 0x4 Type //'DRW1'
 0x4 0x4 ChunkSize //Total bytes of chunk
 0x8 0x2 SectionCount //How many IsWeighted and Data entries there are
 0xA 0x2 Padding
 0xC 0x4 IsWeightedOffset //Offset relative to start of DRW1 chunk
 0x10 0x4 DataOffset //Offset relative to start of DRW1 chunk
 ```
+The DRW1 section is a little complicated. If a packet (see SHP1) uses more than one matrix, each vertex stores a position matrix index. This index is divided by 3 (no one knows why) and use it as an index into the packet's matrix table. This gives you an index into the DRW1 matrix table, which stores if the matrix is weighted or not, and if it is *not* weighted, the index into the global matrix table (which has to be created as specified in the scene graph). (This information is lifted from amonoid.de) If it **is** weighted, it's more complicated and you need the EVP1 section as well.
 
-Immediately following the DRW1 Chunk Header is an array of bytes of length SectionCount.
+
+Immediately following the DRW1 Chunk Header is a `SectionCount` long array of `IsWeighted`. 
+
+####IsWeighted
 ```csharp
 //Total Size: 0x1/1 byte
-0x0 0x1 IsWeighted //True, False
+0x0 0x1 IsWeighted //boolean
 ```
+Following this is an array of data (unconfirmed: "indexed by the SHP1 section") that's uh... complicated. 
 
-Following this is an array of data (unconfirmed: "indexed by the SHP1 section") that's uh... complicated. ToDo: Get this from www.amnoid.de/gc/bmd.txt
+####DRW1Data
 ```csharp
 //Total Size: 0x2/2 bytes
-0x0 0x2 Data
+0x0 0x2 Data //ushort
+```
+For normal (ie: IsWeighted[i] == false) matrices, this is an index into the Global matrix table (which stores a matrix for every joint). However, for skinned matrices (ie: IsWeighted[i] == true) it may have an offset into the EVP1 array. **ToDo: This needs to be confirmed.**
+
+###JNT1 Chunk
+---
+####JNT1Header
+```csharp
+//Total Size 0x18/24 Bytes
+0x0 0x4 Type //'JNT1'
+0x4 0x4 ChunkSize //Total bytes of chunk
+0x8 0x2 SectionCount //How many joints there are
+0xA 0x2 Padding
+0xC 0x4 JointEntryOffset //Relative to JNT1Header start
+0x10 0x4 UnknownOffset //There are ChunkSize ushorts at this point.
+0x14 0x4 StringTableOffset //Names of Joints
 ```
 
+The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. This is followed by an the UnknownOffset data which is always the numbers 0 to (count -1) (in that order). It may be a index-to-stringtable-index map, or it may be something [similar to DZB's strange section](https://github.com/LordNed/WindEditor/wiki/DZB#spatial-list).
+
+####JointEntry
+```csharp
+//Total Size 0x40/64 Bytes
+0x0 0x2 Unknown1 //Always 0, 1 or 2
+0x2 0x2 Padding //0x00FF in Mario, not always in Zelda
+0x4 0x4 ScaleX
+0x8 0x4 ScaleY
+0xC 0x4 ScaleZ
+0x10 0x2 RotationX //-32768 = -180 deg, 32767 = 180 deg.
+0x12 0x2 RotationY
+0x14 0x2 RotationZ
+0x16 0x2 Padding
+0x18 0x4 TranslationX
+0x1C 0x4 TranslationY
+0x20 0x4 TranslationZ
+0x24 0x4 Unknown2 //Float, purpose
+0x28 0x4 BBoxMinX //Bounding Box Min
+0x2C 0x4 BBoxMinY
+0x30 0x4 BBoxMinZ
+0x34 0x4 BBoxMaxX //Bounding Box Max (?)
+0x38 0x4 BBoxMaxY
+0x3C 0x4 BBoxMaxZ
+```
+
+//ToDo: UnknownOffset and StringTableOffset
