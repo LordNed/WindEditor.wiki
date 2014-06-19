@@ -372,6 +372,7 @@ https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPStr
 
 ##MDL3 Chunk
 ---
+###This information came from a forum post but doesn't seem to be correct. Wuh?
 ####MDL3Header
 ```csharp
 //Total Size 0x40/64 Bytes
