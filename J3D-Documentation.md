@@ -273,7 +273,7 @@ Finally, following the StringTableData is `NumEntries` number of null-terminated
 0x8 0x2 SectionCount //How many batches there are
 0xA 0x2 Padding
 0xC 0x4 BatchDataOffset //Offset to Batch's  (Relative to SHP1Header start)
-0x10 0x4 UnknownOffset //Offset into who knows!
+0x10 0x4 IndexTableOffset //Offset into IndexTable... seen in other things here too.
 0x14 0x4 //Seems to usually be zero
 0x18 0x4 BatchAttribsOffset //Offset to BatchAttribs
 0x1C 0x4 MatrixTableOffset //Offset to MatrixTable
@@ -305,6 +305,14 @@ The MatrixTableOffset stores **ToDo: SectionCount amount?** an array of ushorts 
 ```
 
 There are `SHP1Header.SectionCount` Batch entries stored at `SHP1Header.BatchDataOffset`.
+
+####IndexTable
+```csharp
+//Total Size 0x2 / 2 Bytes
+0x0 ushort Index;
+```
+
+There are `SHP1Header.SectionCount` entries stored at `SHPHeader.IndexTableOffset`. They are a ushort long and count from 0 to `SHP1Header.SectionCount-1`.
 
 ####BatchAttrib
 ```csharp
