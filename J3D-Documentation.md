@@ -414,7 +414,7 @@ MDL3 is found only in BDL files. Among the data stored here are Bypass commands 
 In the header of the entries subsection, there is an offset to an entry followed by its size for each entry. NOTE: Each offset starts from the beginning of the offset itself, NOT the start of the header.
 
 ####Entries
-Entries are made up of at least two components: BP Commands and an unknown section.
+Entries are made up of two components: BP commands and XF commands.
 
 #####BP Commands
 ````csharp
