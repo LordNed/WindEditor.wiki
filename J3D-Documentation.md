@@ -331,9 +331,11 @@ There are `SHP1Header.SectionCount` entries stored at `SHPHeader.MatrixTableOffs
 ####PacketLocation
 ```csharp
 //Total Size 0x4/4 Bytes
-0x0 0x4 Size //Size in bytes of the packet
+0x0 0x4 Size //Size in bytes of the packet 
 0x4 0x4 Offset //Offset relative to `SHP1Header.PacketDataOffset`
 ```
+
+The Size refers to the total size of all Primitives in the packet + their data. Offset refers to the offset relative to SHP1Header.PacketDataOffset (ie: The start of the packet data). Packets seem to end with an empty Primitive + Primitive Data, or are padded to the nearest 32 byte alignment(?).
 
 ####Primitive
 ```csharp
