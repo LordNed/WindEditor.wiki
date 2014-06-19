@@ -389,6 +389,11 @@ MDL3 is found only in BDL files. Among the data stored here are Bypass commands 
 ````
 
 ####Entries Header
+````csharp
+//One set is 0x08/8 bytes long
+/*0x00*/ int entryOffset;
+/*0x04*/ int entrySize;
+````
 In the header of the entries subsection, there is an offset to an entry followed by its size for each entry. NOTE: Each offset starts from the beginning of the offset itself, NOT the start of the header.
 
 ####Entries
@@ -419,12 +424,12 @@ XF commands are denoted by a starting byte of 0x10. This is followed by multipli
 ####Unknown1
 ````csharp
 //0x10/16 bytes long
-/*0x00*/ short unknwn1;
-/*0x02*/ short unknwn2;
-/*0x04*/ short unknwn3;
-/*0x06*/ short unknwn4;
-/*0x08*/ short unknwn5;
-/*0x0A*/ short unknwn6;
+/*0x00*/ short channelColorOffset;
+/*0x02*/ short channelControlOffset;
+/*0x04*/ short textureGenOffset;
+/*0x06*/ short textureOffset;
+/*0x08*/ short tevOffset;
+/*0x0A*/ short pixelOffset;
 /*0x0C*/ int padding1;
 ````
 
