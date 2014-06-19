@@ -15,7 +15,7 @@ The known chunk types are as follows:
 * [SHP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk) - "Shape" - Stores face information for the model.
 * [MAT3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk) - "Material" - Stores materials (Render settings)
 * [TEX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk) - "Texture" - Stores texture images.
-* [MDL3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk) - "Model" - BackPatch commands and other to-be-identified data.
+* [MDL3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk) - "Model" - Bypass commands and other to-be-identified data.
 
 ## Header
 ---
@@ -372,7 +372,7 @@ https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPStr
 
 ##MDL3 Chunk
 ---
-MDL3 is found only in BDL files. Among the data stored here are BackPatch commands that directly edit the TEV registers.
+MDL3 is found only in BDL files. Among the data stored here are Bypass commands that directly edit the TEV registers.
 ####MDL3 Header
 ````csharp
 //0x24/36 bytes long
