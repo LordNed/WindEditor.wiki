@@ -398,7 +398,7 @@ Entries are made up of at least two components: BP Commands and an unknown secti
 ````csharp
 //0x05/5 bytes long
 /*0x00*/ byte 0x61;
-/*0x01*/ byte registerID;
+/*0x01*/ byte tevRegisterID;
 /*0x02*/ byte value1;
 /*0x03*/ byte value2;
 /*0x04*/ byte value3;
@@ -406,8 +406,15 @@ Entries are made up of at least two components: BP Commands and an unknown secti
 
 Each command begins with the identifier 0x61. This is followed by the TEV register ID. The data stored in value1, value2, and value3 is put into the specified TEV register. Depending on the nature of the register, the values will cause different things to happen.
 
-#####Unknown Section
-There are floats here, as well as some other data. Needs investigated.
+#####XF Commands
+````csharp
+//Headers are 0x05/5 bytes long, data length is variable
+/*0x00*/ byte 0x10;
+/*0x01*/ short dataLengthMultiplier - 1;
+/*0x03*/ short xfRegisterID; //Not always valid?
+/*0x05*/ byte[] data; //dataLength = 4 * dataLengthMultiplier
+````
+XF commands are denoted by a starting byte of 0x10. This is followed by multiplier for data size - 1, the XF register ID, and the data to store there. Multiplying 4 by dataLengthMultiplier will give the size of the actual data.
 
 ####Unknown1
 To-do
