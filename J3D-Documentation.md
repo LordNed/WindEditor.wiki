@@ -417,13 +417,36 @@ Each command begins with the identifier 0x61. This is followed by the TEV regist
 XF commands are denoted by a starting byte of 0x10. This is followed by multiplier for data size - 1, the XF register ID, and the data to store there. Multiplying 4 by dataLengthMultiplier will give the size of the actual data.
 
 ####Unknown1
-To-do
+````csharp
+//0x10/16 bytes long
+/*0x00*/ short unknwn1;
+/*0x02*/ short unknwn2;
+/*0x04*/ short unknwn3;
+/*0x06*/ short unknwn4;
+/*0x08*/ short unknwn5;
+/*0x0A*/ short unknwn6;
+/*0x0C*/ int padding1;
+````
+
+There is one of these for each entry. They appear to affect color and alpha, but how is not understood as of yet.
 
 ####Unknown2
-To-do
+````csharp
+//0x08/8 bytes long
+/*0x00*/ float f1;
+/*0x04*/ short unknwn1;
+/*0x06*/ short unknwn2;
+````
+
+There is one of these for each entry. The first four bytes appear to be a float, but it is so small that it may not be. The shorts may also be other data types.
 
 ####Unknown3
-To-do
+````csharp
+//0x01/1 byte long
+/*0x00*/ byte unknwn1;
+````
+
+There is a byte per entry here. The byte is typically 01 or 04.
 
 ##TEX1 Chunk
 ---
