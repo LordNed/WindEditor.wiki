@@ -15,7 +15,7 @@ The known chunk types are as follows:
 * [SHP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk) - "Shape" - Stores face information for the model.
 * [MAT3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk) - "Material" - Stores materials (Render settings)
 * [TEX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk) - "Texture" - Stores texture images.
-* [MDL3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk) - "???" - Uninvestigated. May be related to MAT3.
+* [MDL3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk) - "Model" - BackPatch commands and other to-be-identified data.
 
 ## Header
 ---
