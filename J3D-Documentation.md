@@ -372,7 +372,51 @@ https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPStr
 
 ##MDL3 Chunk
 ---
+MDL3 is found only in BDL files. Among the data stored here are BackPatch commands that directly edit the TEV registers.
+####MDL3 Header
+````csharp
+//0x24/36 bytes long
+/*0x00*/ string "MDL3";
+/*0x04*/ int chunkSize;
+/*0x08*/ short numEntries;
+/*0x0A*/ short padding1;
+/*0x0C*/ int entriesOffset;
+/*0x10*/ int unknown1Offset;
+/*0x14*/ int unknown2Offset;
+/*0x18*/ int unknown3Offset;
+/*0x1C*/ int indicesOffset; //See JNT1
+/*0x20*/ int stringTableOffset; //See JNT1
+````
 
+####Entries Header
+In the header of the entries subsection, there is an offset to an entry followed by its size for each entry. NOTE: Each offset starts from the beginning of the offset itself, NOT the start of the header.
+
+####Entries
+Entries are made up of at least two components: BP Commands and an unknown section.
+
+#####BP Commands
+````csharp
+//0x05/5 bytes long
+/*0x00*/ byte 0x61;
+/*0x01*/ byte registerID;
+/*0x02*/ byte value1;
+/*0x03*/ byte value2;
+/*0x04*/ byte value3;
+````
+
+Each command begins with the identifier 0x61. This is followed by the TEV register ID. The data stored in value1, value2, and value3 is put into the specified TEV register. Depending on the nature of the register, the values will cause different things to happen.
+
+#####Unknown Section
+There are floats here, as well as some other data. Needs investigated.
+
+####Unknown1
+To-do
+
+####Unknown2
+To-do
+
+####Unknown3
+To-do
 
 ##TEX1 Chunk
 ---
