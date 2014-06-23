@@ -1,5 +1,7 @@
 Every worldspace contains one event_list.dat file, located in ```Stage.arc```. It holds virtually all of the events that can occur in the world, including basic ones such as opening a door, using the Wind Waker, or being frozen by a Redead's scream. These are examples of standard inclusions in the file, but there are often unique events for specific worlds. Major cutscenes governed by STB files are instigated by such events. While most events are utilized by actors through their code, the unique events must be defined in the EVNT chunk of the DZS or DZR file to be used.
 
+Hat tip to J.H. Work, who got to event_list before us and documented some important aspects.
+
 ###Header
 ***
 ````csharp
@@ -32,3 +34,32 @@ Every worldspace contains one event_list.dat file, located in ```Stage.arc```. I
 The header of an event_list file contains the offsets and counts of every element inside the file.
 
 Each element contains indexes into the next level, until the lowest level of either a float, integer, or string is reached. The order of this progression is reflected in the order of the elements in the header.
+
+###Events
+****
+````csharp
+//0xB0/176 bytes long
+/*0x00*/ string eventName; //Total space of 0x20/32 bytes
+/*0x20*/ int eventIndex; //Index of this event. Eg. event 1 will be 0, 2 will be 1, etc.
+/*0x24*/ int unknown1; //Always 1?
+/*0x28*/ int eventPriority; //Not sure what this means. Observed values: 0, 0x64/100
+/*0x2C*/ int[actorNum] actorIndices; //This will be followed by null ints until 0x7C/124
+/*0x7C*/ int actorNum;
+/*0x80*/ int unknown2;
+/*0x84*/ int unknown3;
+/*0x88*/ int eventFlag; //Value to check against set flags. If the flag is not set, event will play. If it is, event is not played.
+/*0x8C*/ int unknown4; //Often 0xFFFFFFFF/4294967295, but sometimes not
+/*0x90*/ int unknown5; //Always 0xFFFFFFFF/4294967295?
+/*0x94*/ byte eventSound; //Sound to play when event finishes? Used for things that play the "puzzle solved" sound
+/*0x95*/ byte unknownb1; //Always 0?
+/*0x96*/ byte unknownb2; //Always 0? 
+/*0x97*/ byte unknownb3; //Always 0? These three could be padding for eventSound
+
+//These might be reserved for run-time settings
+/*0x98*/ int unknown6; //Always 0?
+/*0x9C*/ int unknown7; //Always 0?
+/*0xA0*/ int unknown8; //Always 0?
+/*0xA4*/ int eventState; //0 means off, 2 means running, 4 means done(?)
+/*0xA8*/ int unknown9; //Always 0?
+/*0xAC*/ int unknown10; //Always 0?
+````
