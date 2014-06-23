@@ -41,11 +41,11 @@ The Worldspace name is the name of the area's folder in res/Stage.
 | LinkRM | Link's House |
 | LinkUG | Link's House Basement |
 | Komori | Prince Komali's Room |
-| tori | Dragon Roost Post Office |
+| Atorizk | Dragon Roost Post Office |
 | Ocmera | Lorenzo's House |
-| Ocafe | Windfall Island Cafe |
-| EKaze | Entrance to Wind Temple |
-| EDai | Entrance to Earth Temple |
+| Opub | Windfall Island Cafe |
+| Ekaze | Entrance to Wind Temple |
+| Edaichi | Entrance to Earth Temple |
 
 ###Islands
 ***
