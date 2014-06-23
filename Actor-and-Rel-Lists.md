@@ -1,4 +1,4 @@
-The actor list is a region of the executable that matches the names of objects found in DZR and DZS files with the index of a string in the rel list, in addition to other properties. The actor list begins at ```0x36F818/3602456``` dec in ```Start.dol```, and the rel list begins at ```0x3368D8/3369176``` dec.
+The actor list is a region of the executable that matches the names of objects found in DZR and DZS files with the address of a string in the rel list, in addition to other properties. The actor list begins at ```0x36F818/3602456``` dec in ```Start.dol```, and the rel list begins at ```0x3368D8/3369176``` dec.
 
 ###List Entry Formats
 ***
