@@ -9,6 +9,7 @@
 
 * [Background Music](https://github.com/LordNed/WindEditor/wiki/Background-Music)
 * [Wind Waker Songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs)
+* [Object/Rel Lists](https://github.com/LordNed/WindEditor/wiki/Actor-Rel-Lists)
 * [Internal Name Guide](https://github.com/LordNed/WindEditor/wiki/Map,-Island,-and-Object-Names)
 
 ##Editor Status
