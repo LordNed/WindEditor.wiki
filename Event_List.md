@@ -50,7 +50,7 @@ Each element contains indexes into the next level, until the lowest level of eit
 /*0x88*/ int eventFlag; //Value to check against set flags. If the flag is not set, event will play. If it is, event is not played.
 /*0x8C*/ int unknown4; //Often 0xFFFFFFFF/4294967295, but sometimes not
 /*0x90*/ int unknown5; //Always 0xFFFFFFFF/4294967295?
-/*0x94*/ byte eventSound; //Sound to play when event finishes? Used for things that play the "puzzle solved" sound
+/*0x94*/ byte eventSound; //Sound to play when event finishes. Used for things that play the "puzzle solved" sound
 /*0x95*/ byte unknownb1; //Always 0?
 /*0x96*/ byte unknownb2; //Always 0? 
 /*0x97*/ byte unknownb3; //Always 0? These three could be padding for eventSound
@@ -59,7 +59,7 @@ Each element contains indexes into the next level, until the lowest level of eit
 /*0x98*/ int unknown6; //Always 0?
 /*0x9C*/ int unknown7; //Always 0?
 /*0xA0*/ int unknown8; //Always 0?
-/*0xA4*/ int eventState; //0 means off, 2 means running, 4 means done(?)
+/*0xA4*/ int eventState; //0 means off, 2 means running, 4 means done
 /*0xA8*/ int unknown9; //Always 0?
 /*0xAC*/ int unknown10; //Always 0?
 ````
