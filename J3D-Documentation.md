@@ -380,7 +380,7 @@ public enum PrimitiveTypes
 /*0x0C*/ int materialsOffset; //MaterialInitData
 /*0x10*/ int indexOffset; //Us
 /*0x14*/ int stringTableOffset; //No name
-/*0x18*/ int indirectTexturing //IndIntData
+/*0x18*/ int indirectTexturingOffset; //IndIntData
 /*0x1C*/ int gxCullModeOffset;
 /*0x20*/ int gxColorOffset;
 /*0x24*/ int ucOffset;
