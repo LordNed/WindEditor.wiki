@@ -370,8 +370,7 @@ public enum PrimitiveTypes
 ##MAT3 Chunk
 ---
 
-###Header
-****
+####Header
 ````chsarp
 //0x84/132 bytes long
 /*0x00*/ string "MAT3";
