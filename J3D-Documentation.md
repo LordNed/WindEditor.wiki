@@ -371,7 +371,7 @@ public enum PrimitiveTypes
 ---
 
 ####Header
-````chsarp
+````csharp
 //0x84/132 bytes long
 /*0x00*/ string "MAT3";
 /*0x04*/ int sectionSize;
