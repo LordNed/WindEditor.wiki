@@ -378,7 +378,7 @@ public enum PrimitiveTypes
 /*0x08*/ short numMaterials;
 /*0x0A*/ short padding1;
 /*0x0C*/ int materialsOffset; //MaterialInitData
-/*0x10*/ int indexOffset; //Us
+/*0x10*/ int materialIndexOffset;
 /*0x14*/ int stringTableOffset; //No name
 /*0x18*/ int indirectTexturingOffset; //IndIntData
 /*0x1C*/ int gxCullModeOffset;
@@ -392,7 +392,7 @@ public enum PrimitiveTypes
 /*0x3C*/ int texCoordInfo2Offset; //Not always set?
 /*0x40*/ int texMatrixInfoOffset;
 /*0x44*/ int texMatrix2InfoOffset; //Not always set?
-/*0x48*/ int us2Offset;
+/*0x48*/ int texCoordOrMatrixIndexOffset;
 /*0x4C*/ int tevOrderInfoOffset;
 /*0x50*/ int gxColorS10Offset;
 /*0x54*/ int gxColor3Offset;
