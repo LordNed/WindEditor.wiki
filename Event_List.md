@@ -70,7 +70,7 @@ Each element contains indexes into the next level, until the lowest level of eit
 //0x50/80 bytes long
 /*0x00*/ string name; //0x20/32 byte-space
 /*0x20*/ staffIdentifer; //Don't know what this is, J.H. wasn't sure either
-/*0x24*/ int actorIndex; //Index of this actor
+/*0x24*/ int curActorIndex; //Index of this actor
 /*0x28*/ int unknown1; //Changes by actor, generally increasing as it goes
 /*0x2C*/ int staffType; //0 is a special case, 02 is another special case...
 /*0x30*/ int initialActionIndex; //First action the actor performs
@@ -85,3 +85,23 @@ Each element contains indexes into the next level, until the lowest level of eit
 /*0x48*/ int unknown4; //Always 0?
 /*0x4C*/ int  unknown 5; //Always 0?
 ````
+
+###Actions
+***
+````csharp
+//0x50/80 bytes long
+/*0x00*/ string name; //0x20/32 byte-space...
+/*0x20*/ int unknown1; //Sometimes 0, sometimes 1, sometimes 2
+/*0x24*/ int curCtionIndex; //Index of this action
+/*0x28*/ int unknown2; //Different in each action. Not always set
+/*0x2C*/ int unknown3; //Different in each action. Not always set
+/*0x30*/ int unknown4; //Different in each action. Not always set
+/*0x34*/ int unknown5; //Different in each action. Not always set
+/*0x38*/ int propertyIndex; //Index of a property
+/*0x3C*/ int nextActionIndex; //Next action to perform. If it's 0xFFFFFFFF/4294967295 dec, then there is no next action
+/*0x40*/ int unknown6; //Always 0?
+/*0x44*/ int unknown7; //Always 0?
+/*0x48*/ int unknown8; //Always 0?
+/*0x4C*/ int unknown9; //Always 0?
+````
+
