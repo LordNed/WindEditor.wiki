@@ -69,7 +69,7 @@ Each element contains indexes into the next level, until the lowest level of eit
 ````csharp
 //0x50/80 bytes long
 /*0x00*/ string name; //0x20/32 byte-space
-/*0x20*/ staffIdentifer; //Don't know what this is, J.H. wasn't sure either
+/*0x20*/ int staffIdentifer; //Don't know what this is, J.H. wasn't sure either
 /*0x24*/ int curActorIndex; //Index of this actor
 /*0x28*/ int unknown1; //Changes by actor, generally increasing as it goes
 /*0x2C*/ int staffType; //0 is a special case, 02 is another special case...
@@ -92,7 +92,7 @@ Each element contains indexes into the next level, until the lowest level of eit
 //0x50/80 bytes long
 /*0x00*/ string name; //0x20/32 byte-space...
 /*0x20*/ int unknown1; //Sometimes 0, sometimes 1, sometimes 2
-/*0x24*/ int curCtionIndex; //Index of this action
+/*0x24*/ int curActionIndex; //Index of this action
 /*0x28*/ int unknown2; //Different in each action. Not always set
 /*0x2C*/ int unknown3; //Different in each action. Not always set
 /*0x30*/ int unknown4; //Different in each action. Not always set
