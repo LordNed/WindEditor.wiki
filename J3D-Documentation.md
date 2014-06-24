@@ -383,11 +383,11 @@ public enum PrimitiveTypes
 /*0x18*/ int indirectTexturingOffset; //IndIntData
 /*0x1C*/ int gxCullModeOffset;
 /*0x20*/ int gxColorOffset;
-/*0x24*/ int ucOffset;
+/*0x24*/ int colorChanNum; //Presumed (UC)
 /*0x28*/ int colorChanInfoOffset;
 /*0x2C*/ int gxColor2Offset;
 /*0x30*/ int lightInfoOffset;
-/*0x34*/ int uc2Offset;
+/*0x34*/ int texGenNumber; //Presumed (UC)
 /*0x38*/ int texCoordInfoOffset;
 /*0x3C*/ int texCoordInfo2Offset; //Not always set?
 /*0x40*/ int texMatrixInfoOffset;
@@ -395,17 +395,17 @@ public enum PrimitiveTypes
 /*0x48*/ int texCoordOrMatrixIndexOffset;
 /*0x4C*/ int tevOrderInfoOffset;
 /*0x50*/ int gxColorS10Offset;
-/*0x54*/ int gxColor3Offset;
-/*0x58*/ int uc3Offset;
+/*0x54*/ int gxColor3Offset; 
+/*0x58*/ int tevStageNumInfoOffset; //Presumed (UC)
 /*0x5C*/ int tevStageInfoOffset;
-/*0x60*/ int tevSwapModeInfoOffset;
+/*0x60*/ int tevSwapModeInfoOffset; 
 /*0x64*/ int tevSwapModeTableInfoOffset;
 /*0x68*/ int fogInfoOffset;
 /*0x6C*/ int alphaCompInfoOffset;
 /*0x70*/ int blendInfoOffset;
 /*0x74*/ int zModeInfoOffset;
-/*0x78*/ int uc4Offset;
-/*0x7C*/ int uc5Offset;
+/*0x78*/ int zCompareInfoOffset; //Presumed (UC)
+/*0x7C*/ int ditherInfoOffset; //Presumed (UC)
 /*0x80*/ int nbtScaleInfoOffset;
 ````
 
