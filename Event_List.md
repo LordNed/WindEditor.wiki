@@ -63,3 +63,25 @@ Each element contains indexes into the next level, until the lowest level of eit
 /*0xA8*/ int unknown9; //Always 0?
 /*0xAC*/ int unknown10; //Always 0?
 ````
+
+###Actors
+***
+````csharp
+//0x50/80 bytes long
+/*0x00*/ string name; //0x20/32 byte-space
+/*0x20*/ staffIdentifer; //Don't know what this is, J.H. wasn't sure either
+/*0x24*/ int actorIndex; //Index of this actor
+/*0x28*/ int unknown1; //Changes by actor, generally increasing as it goes
+/*0x2C*/ int staffType; //0 is a special case, 02 is another special case...
+/*0x30*/ int initialActionIndex; //First action the actor performs
+/*0x34*/ int unknown2; //Always 0?
+/*0x38*/ int currentActionIndex; //Probably used while the event is running
+/*0x3C*/ int actIndex; //Apparently stores the string length of the current action?
+/*0x40*/ int unknown3; //Always 0?
+/*0x44*/ byte unknownb1; //Always 0?
+/*0x45*/ byte unknownb2; //Always 0?
+/*0x46*/ byte isAdvance; //Engine might set this when the actor is moving onto its next action
+/*0x47*/ byte unknownb3; //Always 0?
+/*0x48*/ int unknown4; //Always 0?
+/*0x4C*/ int  unknown 5; //Always 0?
+````
