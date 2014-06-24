@@ -369,7 +369,46 @@ public enum PrimitiveTypes
 
 ##MAT3 Chunk
 ---
-###ToDo: Copy this over from amnoid.de/gc/bmd.txt
+
+###Header
+****
+````chsarp
+//0x84/132 bytes long
+/*0x00*/ string "MAT3";
+/*0x04*/ int sectionSize;
+/*0x08*/ short numMaterials;
+/*0x0A*/ short padding1;
+/*0x0C*/ int materialsOffset; //MaterialInitData
+/*0x10*/ int indexOffset; //Us
+/*0x14*/ int stringTableOffset; //No name
+/*0x18*/ int indirectTexturing //IndIntData
+/*0x1C*/ int gxCullModeOffset;
+/*0x20*/ int gxColorOffset;
+/*0x24*/ int ucOffset;
+/*0x28*/ int colorChanInfoOffset;
+/*0x2C*/ int gxColor2Offset;
+/*0x30*/ int lightInfoOffset;
+/*0x34*/ int uc2Offset;
+/*0x38*/ int texCoordInfoOffset;
+/*0x3C*/ int texCoordInfo2Offset; //Not always set?
+/*0x40*/ int texMatrixInfoOffset;
+/*0x44*/ int texMatrix2InfoOffset; //Not always set?
+/*0x48*/ int us2Offset;
+/*0x4C*/ int tevOrderInfoOffset;
+/*0x50*/ int gxColorS10Offset;
+/*0x54*/ int gxColor3Offset;
+/*0x58*/ int uc3Offset;
+/*0x5C*/ int tevStageInfoOffset;
+/*0x60*/ int tevSwapModeInfoOffset;
+/*0x64*/ int tevSwapModeTableInfoOffset;
+/*0x68*/ int fogInfoOffset;
+/*0x6C*/ int alphaCompInfoOffset;
+/*0x70*/ int blendInfoOffset;
+/*0x74*/ int zModeInfoOffset;
+/*0x78*/ int uc4Offset;
+/*0x7C*/ int uc5Offset;
+/*0x80*/ int nbtScaleInfoOffset;
+````
 
 **Resource Dump:**
 https://dl.dropboxusercontent.com/u/813382/WindEditor/bmd2bdl.py
