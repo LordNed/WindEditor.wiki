@@ -105,3 +105,17 @@ Each element contains indexes into the next level, until the lowest level of eit
 /*0x4C*/ int unknown9; //Always 0?
 ````
 
+###Properties
+***
+````csharp
+//0x40/64 bytes long
+/*0x00*/ string name; //0x20/32 byte-space!
+/*0x20*/ int curPropertyIndex; //Index of this property
+/*0x24*/ int dataType;
+/*0x28*/ int dataIndex;
+/*0x2C*/ int stringLength;
+/*0x30*/ int nextPropertyIndex;
+/*0x34*/ int unknown1; //Always 0?
+/*0x38*/ int unknown2; //Always 0?
+/*0x3C*/ int unknown3; //Always 0?
+````
