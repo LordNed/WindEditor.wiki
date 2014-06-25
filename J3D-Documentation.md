@@ -409,6 +409,34 @@ public enum PrimitiveTypes
 /*0x80*/ int nbtScaleInfoOffset;
 ````
 
+####Material Entry
+````csharp
+/*0x000*/ byte unknown1; //Read by patched material, always 1?
+/*0x001*/ byte unknown2; //Mostly 0, sometimes 2
+/*0x002*/ short padding1; //Always 0?
+/*0x004*/ short indirectTexturingIndex;
+/*0x006*/ short cullModeIndex;
+/*0x008*/ short[2] ambColorIndex;
+/*0x00C*/ short[4] chanControlIndex;
+/*0x014*/ short[2] matColorIndex;
+/*0x018*/ short[8] lightingIndex;
+/*0x028*/ short[8] texCoordIndex;
+/*0x038*/ short[8] texCoord2Index;
+/*0x048*/ short[8] texMatrixIndex;
+/*0x058*/ short[8] texMatrix2Index;
+/*0x084*/ short[8] texIndex;
+/*0x094*/ short[4] tevConstantColorIndex;
+/*0x09C*/ byte[16] constColorSel;
+/*0x0AC*/ byte[16] constAlphaSel;
+/*0x0BC*/ short[16] tevOrderIndex;
+/*0x0DC*/ short[4] tevColorIndex;
+/*0x0E4*/ short[16] tevStageInfoIndex;
+/*0x104*/ short[16] tevSwapModeInfoIndex;
+/*0x124*/ short[4] tevSwapModeTableInfoIndex;
+
+/*0x12C*/ short[16] unverifiedIndices;
+````
+
 **Resource Dump:**
 https://dl.dropboxusercontent.com/u/813382/WindEditor/bmd2bdl.py
 https://dl.dropboxusercontent.com/u/813382/WindEditor/gx.py
