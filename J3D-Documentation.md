@@ -423,7 +423,7 @@ public enum PrimitiveTypes
 /*0x028*/ short[8] texCoordIndex;
 /*0x038*/ short[8] texCoord2Index;
 /*0x048*/ short[8] texMatrixIndex;
-/*0x058*/ short[8] texMatrix2Index;
+/*0x058*/ short[16] texMatrix2Index;
 /*0x084*/ short[8] texIndex;
 /*0x094*/ short[4] tevConstantColorIndex;
 /*0x09C*/ byte[16] constColorSel;
