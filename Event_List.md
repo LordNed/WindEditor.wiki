@@ -43,8 +43,8 @@ Each element contains indexes into the next level, until the lowest level of eit
 /*0x20*/ int eventIndex; //Index of this event. Eg. event 1 will be 0, 2 will be 1, etc.
 /*0x24*/ int unknown1; //Always 1?
 /*0x28*/ int eventPriority; //Not sure what this means. Observed values: 0, 0x64/100
-/*0x2C*/ int[0x50] actorIndices; //Only the first [actorNum] ints are used, otherwise it's 0xFFFFFFFF/4294967295
-/*0x7C*/ int actorNum;
+/*0x2C*/ int[20] actorIndices; //Only the first [actorNum] ints are used, otherwise it's 0xFFFFFFFF/4294967295
+/*0x7C*/ int actorCount;
 /*0x80*/ int unknown2;
 /*0x84*/ int unknown3;
 /*0x88*/ int eventFlag; //Value to check against set flags. If the flag is not set, event will play. If it is, event is not played.
