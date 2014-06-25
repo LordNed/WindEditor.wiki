@@ -392,7 +392,7 @@ public enum PrimitiveTypes
 /*0x3C*/ int texCoordInfo2Offset; //Not always set?
 /*0x40*/ int texMatrixInfoOffset;
 /*0x44*/ int texMatrix2InfoOffset; //Not always set?
-/*0x48*/ int texCoordOrMatrixIndexOffset;
+/*0x48*/ int texTableOffset;
 /*0x4C*/ int tevOrderInfoOffset;
 /*0x50*/ int gxColorS10Offset;
 /*0x54*/ int gxColor3Offset; 
