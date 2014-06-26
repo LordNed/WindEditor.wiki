@@ -24,7 +24,7 @@ Key frame entries in BCKs are made up of 9 six-byte subentries. They correlate t
 
 ````csharp
 //0x6/6 bytes long
-/*0x00*/ short readCount; //How many data types to read
+/*0x00*/ short readCount; //How many floats or shorts, depending on the subentry's purpose, to read
 /*0x02*/ short startingOffset;
 /*0x04*/ short unknownShort;
 ````
