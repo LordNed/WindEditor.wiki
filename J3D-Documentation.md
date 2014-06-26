@@ -258,7 +258,7 @@ Immediately following the `StringTableHeader` is `NumEntries` count of `StringTa
 ```csharp
 //Total Size 0x4/4 Bytes
 0x0 0x2 Unknown //Fiddling with values doesn't seem to change anything.
-0x1 0x1 StringOffset //Offset from StringTableHeader to string.
+0x2 0x2 StringOffset //Offset from StringTableHeader to string.
 ```
 
 Finally, following the StringTableData is `NumEntries` number of null-terminated strings.
