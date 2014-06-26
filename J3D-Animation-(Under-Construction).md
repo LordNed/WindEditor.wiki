@@ -14,8 +14,8 @@
 /*0x12*/ short floatBank2EntryCount;
 /*0x14*/ int keyframeEntriesOffset;
 /*0x18*/ int scaleFloatBankOffset;
-/*0x1C*/ int shortBankOffset; //Rotation?
-/*0x20*/ int floatBank2Offset; //Transformation?
+/*0x1C*/ int rotationShortBankOffset;
+/*0x20*/ int transformFloatBankOffset;
 ````
 
 ####Keyframe Entry
@@ -24,5 +24,6 @@
 //This needs investigated
 ````
 
-The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank is very likely for joint rotation, though that has not been noted in the struct above since that has yet to be tested. The second float bank is likely for joint transformation, but again, that isn't noted above since it hasn't been tested.
+The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for transforming joints.
 
+The floats in the transformation bank are counted individually. It is unknown if that means they are referenced in the keyframe entries alone, or as vector3s, starting with the float indexed by the entry.
