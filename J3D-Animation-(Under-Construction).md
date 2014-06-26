@@ -20,7 +20,7 @@
 
 ####Keyframe Entry
 
-Key frame entries in BCKs are made up of 9 six-byte subentries. They correlate to the X, Y, and Z components of scaling, rotation, and transformation, respectively. One subentry reads reads like this:
+Key frame entries in BCKs are made up of 9 six-byte subentries. They correlate to the X, Y, and Z components of scaling, rotation, and transformation, respectively. One subentry reads like this:
 
 ````csharp
 //0x6/6 bytes long
