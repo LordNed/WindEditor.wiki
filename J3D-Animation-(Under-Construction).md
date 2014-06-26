@@ -10,8 +10,8 @@
 /*0x0A*/ short unknown2;
 /*0x0C*/ short keyframeEntryCount; //One for each bone in the model; also, just assuming this is keyframe info
 /*0x0E*/ short scaleFloatBankEntryCount;
-/*0x10*/ short shortBankEntryCount;
-/*0x12*/ short floatBank2EntryCount;
+/*0x10*/ short rotationShortBankEntryCount;
+/*0x12*/ short transformFloatBankEntryCount;
 /*0x14*/ int keyframeEntriesOffset;
 /*0x18*/ int scaleFloatBankOffset;
 /*0x1C*/ int rotationShortBankOffset;
