@@ -24,6 +24,7 @@
 //This needs investigated
 ````
 
+####Data banks
 The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for transforming joints.
 
 The floats in the transformation bank are counted individually. It is unknown if that means they are referenced in the keyframe entries alone, or as vector3s, starting with the float indexed by the entry.
