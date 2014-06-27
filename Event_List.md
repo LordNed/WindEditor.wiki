@@ -91,7 +91,7 @@ Each element contains indexes into the next level, until the lowest level of eit
 ````csharp
 //0x50/80 bytes long
 /*0x00*/ string name; //0x20/32 byte-space...
-/*0x20*/ int unknown1; //Sometimes 0, sometimes 1, sometimes 2
+/*0x20*/ int uniqueActID; //For when there are multiple actions with the same name
 /*0x24*/ int curActionIndex; //Index of this action
 /*0x28*/ int unknown2; //Different in each action. Not always set
 /*0x2C*/ int unknown3; //Different in each action. Not always set
