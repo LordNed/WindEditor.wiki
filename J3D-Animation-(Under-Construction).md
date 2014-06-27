@@ -6,7 +6,7 @@
 //0x24/36 bytes long, padded out to 0x40/64 bytes
 /*0x00*/ string "ANK1";
 /*0x04*/ int ank1Size;
-/*0x08*/ short unknown1;
+/*0x08*/ short angleMultiplier;
 /*0x0A*/ short animLength;
 /*0x0C*/ short keyframeEntryCount; //One for each bone in the model; also, just assuming this is keyframe info
 /*0x0E*/ short scaleFloatBankEntryCount;
