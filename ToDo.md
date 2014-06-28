@@ -8,6 +8,8 @@ Could one of the 3 unknown colors in the Pale chunk be a skylight color? Are the
 
 Is "HorizonColor" in VIRT the color the horizon glows? How is it different than SkyFadeTo?
 
+**Yes, that's the color that the horizon glows. It's different from SkyFadeTo because the that's what the sky fades to towards the horizon from its apex. The horizon itself has a unique color.**
+
 In the SondChunk, what is the SoundId - what is it an Id into? Where is the list of sounds? Etc. Is it really only one byte long? There's an unknown before it, could it be a ushort?
 
 Same with the SoundRadius - 0-255 is a miniscule distance in the game. Are they pre-set settings? Or is a ushort again? etc.
