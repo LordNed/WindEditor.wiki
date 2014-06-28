@@ -352,6 +352,10 @@ Defines spawn points for Link.
 /*0x19*/ byte doorwayColorGValue;
 /*0x1A*/ byte doorwayColorBValue;
 
+/*0x1B*/ byte unknownColor3R;
+/*0x1C*/ byte unknownColor3G;
+/*0x1D*/ byte unknownColor3B;
+
 /*0x1E*/ byte fogRValue;
 /*0x1F*/ byte fogGValue;
 /*0x20*/ byte fogBValue;
