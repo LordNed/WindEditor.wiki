@@ -1,5 +1,7 @@
 Did we ever decide what the difference between A and B lighting was in the Colo Chunk? Same goes for A and B index inside the EnvR chunk.
 
+**They're for special lighting circumstances. You use A for normal purposes, and B for special things. For instance, in the auction house on Windfall, normally A is used, but the engine switches to B when an auction begins.**
+
 Fill out all of the XML summary tags for everything in the DZS/DZR code. (Visual Studio thing)
 
 Could one of the 3 unknown colors in the Pale chunk be a skylight color? Are there any skylights in the game? Would they not match the back color?
@@ -20,4 +22,8 @@ Do the Unknowns in the Event chunk have anything to do with the EVENT_LIST?
 
 Are we sure SCOB's don't extend Actors? Most of the two headers are the same, but the last couple of bytes don't match. Are we sure we didn't just fuck something up there? It'd be great if SCOB's were juts an extra scale parameter on the end of an ACTR.
 
-I wonder if TGOB is a Goblin... 
+**There are some differences, like the x rotation param in ACTR being used as textIDParam in SCOB. Other than that, ACTR appears to be SCOB without scaling parameters.**
+
+I wonder if TGOB is a Goblin...
+
+**No.**
