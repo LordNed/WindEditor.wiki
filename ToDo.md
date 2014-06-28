@@ -1,6 +1,6 @@
 Did we ever decide what the difference between A and B lighting was in the Colo Chunk? Same goes for A and B index inside the EnvR chunk.
 
-Fill out all of the XML summary tags for everything in the DZS/DZR code.
+Fill out all of the XML summary tags for everything in the DZS/DZR code. (Visual Studio thing)
 
 Could one of the 3 unknown colors in the Pale chunk be a skylight color? Are there any skylights in the game? Would they not match the back color?
 
