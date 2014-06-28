@@ -29,3 +29,5 @@ Are we sure SCOB's don't extend Actors? Most of the two headers are the same, bu
 I wonder if TGOB is a Goblin...
 
 **No.**
+
+How are extra BDL's stored in the room/stage archives referenced by the map, and how are they positioned? Are doors the only ones referenced? 
