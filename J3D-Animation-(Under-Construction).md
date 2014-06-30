@@ -6,7 +6,8 @@
 //0x24/36 bytes long, padded out to 0x40/64 bytes
 /*0x00*/ string "ANK1";
 /*0x04*/ int ank1Size;
-/*0x08*/ short angleMultiplier;
+/*0x08*/ byte flag;
+/*0x09*/ byte angleMultiplier;
 /*0x0A*/ short animLength;
 /*0x0C*/ short keyframeEntryCount; //One for each bone in the model; also, just assuming this is keyframe info
 /*0x0E*/ short scaleFloatBankEntryCount;
@@ -20,19 +21,17 @@
 
 ####Keyframe Entry
 
-Key frame entries in BCKs are made up of 9 six-byte subentries. They correlate to the X, Y, and Z components of scaling, rotation, and transformation, respectively. One subentry reads like this:
+Key frame entries in BCKs are made up of nine subentries. Each subentry handles the X, Y, or Z component of scaling, rotation, or transformation. The data is stored in the order of scale X, rotation X, transform X; scale Y, rotation Y, transform Y; scale Z, Rotation Z, transform Z.
 
 ````csharp
 //0x6/6 bytes long
-/*0x00*/ short readCount; //How many floats or shorts, depending on the subentry's purpose, to read
-/*0x02*/ short startingOffset;
-/*0x04*/ short unknownShort;
+/*0x00*/ short keyframeCount; //Number of keyframes in this subentry
+/*0x02*/ short startingIndex; //Starting index of data in relevant bank
+/*0x04*/ short unknownShort; //Either 0 or 1
 ````
 
 ####Data banks
 The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for transforming joints.
-
-The floats in the transformation bank are counted individually. It is unknown if that means they are referenced in the keyframe entries alone, or as vector3s, starting with the float indexed by the entry.
 
 ###BTK (Texture animation)
 ***
