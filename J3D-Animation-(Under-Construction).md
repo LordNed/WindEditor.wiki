@@ -21,9 +21,8 @@
 
 ####Keyframe Entry
 
-Key frame entries in BCKs are made up of nine subentries. Each subentry handles the X, Y, or Z component of scaling, rotation, or transformation.
+Key frame entries in BCKs are made up of nine subentries:
 
-Entry layout:
 ````csharp
 //0x36/54 bytes long
 /*0x00*/ short[3] scaleX;
@@ -39,7 +38,10 @@ Entry layout:
 /*0x30*/ short[3] transZ;
 ````
 
-Subentry layout:
+Each subentry handles the X, Y, or Z component of scaling, rotation, or transformation.
+
+Subentries are layed out thusly:
+
 ````csharp
 //0x6/6 bytes long
 /*0x00*/ short keyframeCount; //Number of keyframes in this subentry
