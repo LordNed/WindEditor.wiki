@@ -9,7 +9,7 @@
 /*0x08*/ byte flag;
 /*0x09*/ byte angleMultiplier;
 /*0x0A*/ short animLength;
-/*0x0C*/ short keyframeEntryCount; //One for each bone in the model; also, just assuming this is keyframe info
+/*0x0C*/ short keyframeEntryCount; //One for each bone in the model
 /*0x0E*/ short scaleFloatBankEntryCount;
 /*0x10*/ short rotationShortBankEntryCount;
 /*0x12*/ short transformFloatBankEntryCount;
@@ -21,8 +21,25 @@
 
 ####Keyframe Entry
 
-Key frame entries in BCKs are made up of nine subentries. Each subentry handles the X, Y, or Z component of scaling, rotation, or transformation. The data is stored in the order of scale X, rotation X, transform X; scale Y, rotation Y, transform Y; scale Z, Rotation Z, transform Z.
+Key frame entries in BCKs are made up of nine subentries. Each subentry handles the X, Y, or Z component of scaling, rotation, or transformation.
 
+Entry layout:
+````csharp
+//0x36/54 bytes long
+/*0x00*/ short[3] scaleX;
+/*0x06*/ short[3] rotX;
+/*0x0C*/ short[3] transX;
+
+/*0x12*/ short[3] scaleY;
+/*0x18*/ short[3] rotY;
+/*0x1E*/ short[3] transY;
+
+/*0x24*/ short[3] scaleZ;
+/*0x2A*/ short[3] rotZ;
+/*0x30*/ short[3] transZ;
+````
+
+Subentry layout:
 ````csharp
 //0x6/6 bytes long
 /*0x00*/ short keyframeCount; //Number of keyframes in this subentry
