@@ -1,3 +1,28 @@
+###Standard Header
+***
+This header is found at the beginning of all animation files.
+````csharp
+//0x20/32 bytes long
+//Note: Strings are not null terminated
+/*0x00*/ string "J3D";
+/*0x03*/ string numberX; //Depends on the file. Could be a version type. BMT has 2, others have 1
+/*0x04*/ string fileType;
+/*0x07*/ string numberY; //Depends on the anim type. BMT has 3, others have 1
+/*0x08*/ int fileSize;
+/*0x0C*/ int numChunks; //If numChunks == 2, then there is an SVR3 chunk before the actual data. See below
+````
+
+####SVR3
+Some animation types have a null chunk called SVR3 before the chunk containing the actual data. It consists of the string ``SVR3`` followed by 0x0C/12 null bytes.
+
+Even if there is no SVR3 chunk, there is still a field of 0x10/16 null bytes between the end of the standard header and the data chunks.
+
+````csharp
+//0x10/16 bytes long
+/*0x00*/ string "SVR3";
+/*0x04*/ byte[12] nullBytes;
+````
+
 ###BCK (Bone animation)
 ***
 
@@ -78,4 +103,4 @@ The float banks and the short banks consist only of floats and shorts. The first
 ###BMT (Alternate Materials)
 ***
 
-BMT files are simply a standard MAT3 chunk from the BMD/BDL model format with the standard header attached to the beginning.
+BMT files are simply a standard MAT3 chunk from the BMD/BDL model format with the standard header attached.
