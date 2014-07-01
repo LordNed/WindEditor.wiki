@@ -23,7 +23,7 @@ Even if there is no SVR3 chunk, there is still a field of 0x10/16 null bytes bet
 /*0x04*/ byte[12] nullBytes;
 ````
 
-###BCK (Bone animation)
+###BCK (Bone Animation)
 ***
 
 ####ANK1 Header
@@ -75,7 +75,7 @@ Each part handles the X, Y, or Z component of scaling, rotation, or transformati
 ####Data banks
 The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for transforming joints.
 
-###BTK (Texture animation)
+###BTK (Texture Animation)
 ***
 
 ####TTK Header
@@ -108,6 +108,11 @@ BTK keyframe entries have three parts:
 /*0x06*/ short[3] rotation;
 /*0x0C*/ short[3] transformation;
 ````
+
+###BRK (TEV Register Animation)
+***
+
+To-Do
 
 ###BMT (Alternate Materials)
 ***
