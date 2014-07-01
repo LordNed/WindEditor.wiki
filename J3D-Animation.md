@@ -103,9 +103,9 @@ The float banks and the short banks consist only of floats and shorts. The first
 ####Keyframe Entry
 ````csharp
 //0x12/18 bytes long
-/*0x00*/ short[3] unknown1;
-/*0x06*/ short[3] unknown2;
-/*0x0C*/ short[3] unknown3;
+/*0x00*/ short[3] scale;
+/*0x06*/ short[3] rotation;
+/*0x0C*/ short[3] transformation;
 ````
 
 ###BMT (Alternate Materials)
