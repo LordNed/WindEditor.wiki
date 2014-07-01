@@ -31,3 +31,7 @@ I wonder if TGOB is a Goblin...
 **No.**
 
 How are extra BDL's stored in the room/stage archives referenced by the map, and how are they positioned? Are doors the only ones referenced? 
+
+Need to do less guessing with loading BDL files. Fixed point numbers use a fixed precision instead of the precision specified in a file.
+
+Add normals to the j3d renderer.
