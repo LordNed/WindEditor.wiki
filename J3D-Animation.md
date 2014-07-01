@@ -102,7 +102,7 @@ The float banks and the short banks consist only of floats and shorts. The first
 
 ####Keyframe Entry
 ````csharp
-//0x0C/12 bytes long
+//0x12/18 bytes long
 /*0x00*/ short[3] unknown1;
 /*0x06*/ short[3] unknown2;
 /*0x0C*/ short[3] unknown3;
