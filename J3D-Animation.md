@@ -5,9 +5,9 @@ This header is found at the beginning of all animation files.
 //0x20/32 bytes long
 //Note: Strings are not null terminated
 /*0x00*/ string "J3D";
-/*0x03*/ string numberX; //Depends on the file. Could be a version type. BMT has 2, others have 1
+/*0x03*/ string number1; //Depends on the file. Could be a version type. BMT has 2, others have 1
 /*0x04*/ string fileType;
-/*0x07*/ string numberY; //Depends on the anim type. BMT has 3, others have 1
+/*0x07*/ string number2; //Depends on the anim type. BMT has 3, others have 1
 /*0x08*/ int fileSize;
 /*0x0C*/ int numChunks; //If numChunks == 2, then there is an SVR3 chunk before the actual data. See below
 ````
@@ -101,6 +101,7 @@ The float banks and the short banks consist only of floats and shorts. The first
 ````
 
 ####Keyframe Entry
+BTK keyframe entries have three parts:
 ````csharp
 //0x12/18 bytes long
 /*0x00*/ short[3] scale;
