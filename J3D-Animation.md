@@ -63,7 +63,7 @@ Key frame entries in BCKs are divided into nine parts:
 /*0x30*/ short[3] transZ;
 ````
 
-Each part handles the X, Y, or Z component of scaling, rotation, or transformation. The parts themselves are layed out like this:
+Each part handles the X, Y, or Z component of scaling, rotation, or transformation. The parts themselves are laid out like this:
 
 ````csharp
 //0x6/6 bytes long
@@ -98,6 +98,14 @@ The float banks and the short banks consist only of floats and shorts. The first
 /*0x28*/ int scaleFloatBankOffset;
 /*0x2C*/ int rotationShortBankOffset;
 /*0x30*/ int transformFloatBankOffset;
+````
+
+####Keyframe Entry
+````csharp
+//0x0C/12 bytes long
+/*0x00*/ short[3] unknown1;
+/*0x06*/ short[3] unknown2;
+/*0x0C*/ short[3] unknown3;
 ````
 
 ###BMT (Alternate Materials)
