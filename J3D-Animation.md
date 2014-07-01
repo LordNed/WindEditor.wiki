@@ -74,3 +74,8 @@ The float banks and the short banks consist only of floats and shorts. The first
 /*0x2C*/ int rotationShortBankOffset;
 /*0x30*/ int transformFloatBankOffset;
 ````
+
+###BMT (Alternate Materials)
+***
+
+BMT files are simply a standard MAT3 chunk from the BMD/BDL model format with the standard header attached to the beginning.
