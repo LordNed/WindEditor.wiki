@@ -170,32 +170,32 @@ These are the bone matrices, and as such, there is always one entry per bone. Th
 ---
 ####DRW1Header
 ```csharp
-//Total Size: 0x14/20 bytes
-0x0 0x4 Type //'DRW1'
-0x4 0x4 ChunkSize //Total bytes of chunk
-0x8 0x2 SectionCount //How many IsWeighted and Data entries there are
-0xA 0x2 Padding
-0xC 0x4 IsWeightedOffset //Offset relative to start of DRW1 chunk
-0x10 0x4 DataOffset //Offset relative to start of DRW1 chunk
+//0x14/20 bytes long
+/*0x00*/ string "DRW1";
+/*0x04*/ int chunkSize;
+/*0x08*/ short numElements;
+/*0x0A*/ short padding1;
+/*0x0C*/ int weightBoolsOffset;
+/*0x10*/ int indexArrayOffset;
 ```
-The DRW1 section is a little complicated. If a packet (see SHP1) uses more than one matrix, each vertex stores a position matrix index. This index is divided by 3 (no one knows why) and use it as an index into the packet's matrix table. This gives you an index into the DRW1 matrix table, which stores if the matrix is weighted or not, and if it is *not* weighted, the index into the global matrix table (which has to be created as specified in the scene graph). (This information is lifted from amonoid.de) If it **is** weighted, it's more complicated and you need the EVP1 section as well.
 
+A vertex references a bool in this chunk. Depending on the value of the bool, something happens.
 
-Immediately following the DRW1 Chunk Header is a `SectionCount` long array of `IsWeighted`. 
-
-####IsWeighted
+####Weight Bools
 ```csharp
-//Total Size: 0x1/1 byte
-0x0 0x1 IsWeighted //boolean
+//0x1/1 byte long
+/*0x00*/ bool isWeighted; //one byte
 ```
-Following this is an array of data (unconfirmed: "indexed by the SHP1 section") that's uh... complicated. 
+If isWeighted == false, the element in the index array that shares its index with the index of this bool is the index of a bone, and the vertex that referenced this bool moves 1:1 with the bone.
 
-####DRW1Data
+If isWeighted == true, the element in the index array that shares its index with the index of this bool is the index of an EVP1 index array element. See the EVP1 chunk documentation for more information.
+
+####Index Array
 ```csharp
-//Total Size: 0x2/2 bytes
-0x0 0x2 Data //ushort
+//0x2/2 bytes long
+/*0x00*/ short index;
 ```
-For normal (ie: IsWeighted[i] == false) matrices, this is an index into the Global matrix table (which stores a matrix for every joint). However, for skinned matrices (ie: IsWeighted[i] == true) it may have an offset into the EVP1 array. **ToDo: This needs to be confirmed.**
+For every bool in the weight bools section above that is false, there is an index to a bone in this section. For every bool in the weight bools section above that is true, there is an index to an EVP1 element. It appears that the isWeighted == true bools and indexes are stored twice. The reason for this is unknown.
 
 ##JNT1 Chunk
 ---
