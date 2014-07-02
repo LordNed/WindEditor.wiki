@@ -160,7 +160,7 @@ This holds the indexes of the bone matrices that the desired vertex belongs to.
 ````
 The entries in this section are the scale values for a bone's influence on the vertex. It appears that each index in the vertex's index array takes a weight based on the index's **own** index. For instance, if a vertex has two bone matrix indexes with indexes into the index data array at 3 and 4, those bone matrices will be scaled by weights 3 and 4.
 
-####MatrixArray
+####Bone Matrices
 ```csharp
 //0x30/48 bytes long
 /*0x00*/ float xTransform;
