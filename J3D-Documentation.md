@@ -163,20 +163,8 @@ The entries in this section are the scale values for a bone's influence on the v
 ####Bone Matrices
 ```csharp
 //0x30/48 bytes long
-/*0x00*/ float xTransform;
-/*0x04*/ float unknown1;
-/*0x08*/ float xScale;
-/*0x0C*/ float unknown2;
-/*0x10*/ float zTransform;
-/*0x14*/ float unknown3;
-/*0x18*/ float zScale;
-/*0x1C*/ float unknown4;
-/*0x20*/ float yTransform;
-/*0x24*/ float unknown5;
-/*0x28*/ float yScale;
-/*0x2C*/ float unknown6;
 ```
-These are the bone matrices, and as such, there is always one entry per bone. They define how each vertex is transformed from its original position in relation to the bone.
+These are the bone matrices, and as such, there is always one entry per bone. They define how each vertex is transformed from its original position in relation to the bone. They are 3x4 matrices.
 
 ##DRW1 Chunk
 ---
