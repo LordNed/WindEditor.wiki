@@ -145,7 +145,7 @@ For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexData
 //0x01/1 bytes long
 /*0x00*/ byte numBones;
 ```
-This gives the number of bones that influence the desired vertex.
+This gives the number of bones that influence the desired vertex. The index of this count is the index of the vertex's data in the index data array. Therefore, to get the offset into the index data array of the indexes for the desired vertex, you must add up all of the previous counts and multiply the result by 2.
 
 ####Index Data Array
 ```csharp
