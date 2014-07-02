@@ -127,44 +127,56 @@ For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexData
 ##EVP1 Chunk
 ---
 ####EVP1Header
-```csharp
-//Total Size: 0x1C/28 bytes
-0x0 0x4 Type //'EVP1'
-0x4 0x4 ChunkSize //Total bytes of chunk
-0x8 0x2 SectionCount //?
-0xA 0x2 Padding
-0xC 0x4 CountsArrayOffset
-0x10 0x4 IndicesOffset
-0x14 0x4 WeightsOffset
-0x18 0x4 MatrixDataOffset
-```
-The `EVP1Header` has four sets of offsets, each one storing `ChunkSize` entries. CountsArrayOffset points to a `CountArray` array, IndicesOffset points to an `IndicesArray` array, WeightsOffset points to an `WeightsArray` array and MatrixDataOffset points to an `MatrixArray` array.
+````csharp
+//0x1C/28 bytes long
+/*0x00*/ string "EVP1";
+/*0x04*/ int chunkSize;
+/*0x08*/ short numIndexes;
+/*0x0A*/ short padding1;
+/*0x0C*/ int indexCountOffset;
+/*0x10*/ int indexDataOffset;
+/*0x14*/ int weightOffset;
+/*0x18*/ int boneMatrixOffset;
+````
 
-####CountArray
-```csharp
-//Total Size 0x1 / 1 Byte
-0x0 0x1 Data
-```
-Purpose: Defines how many IndicesArray entries there should be for the section you're currently working on.
 
-####IndicesArray
+####Index Count Array
 ```csharp
-//Total Size 0x6/6 Bytes
-0x0 0x2 Index //ushort
-0x2 0x4 Weight //float
+//0x01/1 bytes long
+/*0x00*/ byte numBones;
 ```
+This gives the number of bones that influence the desired vertex.
 
-The IndiciesArray stores `CountArray.Data` amount of indexes and weights for each `SectionCount`. **ToDo:** This is not clear from any of the documentation whether all Indicies are stored first, and then all Weights or if it's pairs of them together? The file header seems to indicate that they're separate. 
+####Index Data Array
+```csharp
+//Variable size. Lowest is 2.
+```
+This holds the indexes of the bone matrices that the desired vertex belongs to.
+
+####Weights
+````csharp
+//0x4/4 bytes long
+/*0x00*/ float weight;
+````
+The entries in this section are the scale values for a bone's influence on the vertex. It appears that each index in the vertex's index array takes a weight based on the index's **own** index. For instance, if a vertex has two bone matrix indexes with indexes into the index data array at 3 and 4, those bone matrices will be scaled by weights 3 and 4.
 
 ####MatrixArray
 ```csharp
-//Total Size 0x30/48 Bytes
-0x0 0xC Vector1
-0xC 0xC Vector2
-0x18 0xC Vector3
-0x24 0xC Vector4
+//0x30/48 bytes long
+/*0x00*/ float xTransform;
+/*0x04*/ float unknown1;
+/*0x08*/ float xScale;
+/*0x0C*/ float unknown2;
+/*0x10*/ float zTransform;
+/*0x14*/ float unknown3;
+/*0x18*/ float zScale;
+/*0x1C*/ float unknown4;
+/*0x20*/ float yTransform;
+/*0x24*/ float unknown5;
+/*0x28*/ float yScale;
+/*0x2C*/ float unknown6;
 ```
-Scale, Rotation, Translation? Unknown
+These are the bone matrices, and as such, there is always one entry per bone. They define how each vertex is transformed from its original position in relation to the bone.
 
 ##DRW1 Chunk
 ---
