@@ -7,21 +7,19 @@ Here's a look at the history of what the editor has and what is coming up in the
 * Creation of WorldspaceProjects from .arc files extracted from ISOs. **[Completed]**
 * Exporting of .arc files. **[Completed]**
 
-### v0.1.1
+### v0.1.1 **[In-Progress]**
 ***
-* Rendering of BDL/BMD files (textured geometry)
-* Improved debug object drawing support (Colors, based on Attributes?)
-* Editable camera speed
+* Rendering of BDL/BMD files (textured geometry) **[In-Progress (It's complicated!)]**
+* Improved debug object drawing support (Colors, based on Attributes?) **[Color support added]**
+* Editable camera speed **[Completed]**
+* Stability when loading most maps.
 
 ## v0.1.2
 ***
 * Integration of support for "root dir" editor setting (to draw future content from)
 * Integration of local cache of extracted content outside of WorldspaceProject folder.
+* Integration of Text Editor
 
 ## v0.1.3
-***
-* Integration of Text Editor (based off work of v0.1.2)
-
-## v0.1.4
 ***
 Onwards, to the future!
