@@ -32,6 +32,8 @@ A common crystal switch.
 
 ### MhmrSW0
 
+<img src="http://i.imgur.com/f0ExuVW.png" align="center" height="137" width="125">
+
 A switch that must be whacked with the Skull Hammer to activate.
 
 **Parameters**
@@ -40,6 +42,8 @@ A switch that must be whacked with the Skull Hammer to activate.
 ````
 
 ### Hhbot1N
+
+<img src="http://i.imgur.com/tLDHpdh.png" align="center" height="137" width="125">
 
 A switch that is activated when walked on while wearing the Iron Boots.
 
@@ -108,9 +112,12 @@ Sets a flag when all of the enemies in a room have been killed.
 
 ### SW_C00
 
-Sets a flag when Link walks into its range.
+Sets a flag when Link walks into its range. This switch object is found in the SOBx chunks of a DZS or DZR file.
 
 **Parameters**
 ````csharp
-//To-do
+/*0x08*/ byte unkwn1; //Usually 0x00
+/*0x09*/ byte unkwn2; //Usually 0x03
+/*0x0A*/ byte checkFlag; //Wait to set setFlag until checkFlag has been activated. 0xFF means no waiting
+/*0x0B*/ byte setFlag;
 ````
