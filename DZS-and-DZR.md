@@ -559,8 +559,8 @@ Defines doors in a scene.
 //0x20/32 bytes long
 /*0x00*/ string name;
 /*0x08*/ byte param1; //Always null?
-/*0x09*/ byte chestTypeAndFlagNum;
-/*0x0A*/ byte switchFlag;
+/*0x09*/ byte chestTypeAndFlagNyb1;
+/*0x0A*/ byte flagNyb2AndUnknown;
 /*0x0B*/ byte appearCondition;
 /*0x0C*/ float xCoord;
 /*0x10*/ float yCoord;
@@ -574,27 +574,31 @@ Defines doors in a scene.
 
 Defines treasure chests on land.
 
-####chestTypeAndFlagNum
+####chestTypeAndFlagNyb1
 
-The high nybble controls the chest type, while the low nybble gives the index of a flag to check for chests with an appearCondition of 01 or 03.
+The high nybble controls the chest type:
 
 > * 0x - Normal wooden
 > * 1x - Dark wooden
 > * 2x - Dungeon metal
 > * 3x - Boss key
 
-####switchFlag
+The low nybble is actually the high nybble of the flag to check for before the chest either spawns or is able to be opened.
 
-Changing this on chests with an appearCondition value of 01 or 03 causes the switch to not trigger the chest.
+####flagNyb2AndUnknown
+
+The high nybble of this parameter is actually the low nybble of the flag that is checked before the chest will be accessible.
+
+If there is a chestTypeAndFlagNyb1 of 0x2E, and a flagNyb2AndUnknown of 0x30, making for a sequence of 0x2E30, the flag to check is actually 0xE3.
 
 ####appearCondition
 
 It seems that only the low nybble of the byte means anything, since the high nybble has been observed to be both 0 and 8, with no unique behavior.
 
 > * 00 - None
-> * 01 - Trigger switch 1 (Chest appears when switch is triggered)
+> * 01 - Trigger switch 1 (Chest appears when flag is set)
 > * 02 - Defeat all enemies
-> * 03 - Trigger switch 2 (Chest is visible but can't be opened until switch is triggered)
+> * 03 - Trigger switch 2 (Chest is visible but can't be opened until flag is set)
 > * 04 - Hit chest with light beam
 
 
