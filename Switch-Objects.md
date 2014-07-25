@@ -10,7 +10,7 @@ A common floor switch.
 /*0x08*/ byte switchType; //0x40 means normal/permanent, 0x41 means normal/temporary, 0x42 means inverted
 /*0x09*/ byte unkwn1; //Always 0x00
 /*0x0A*/ byte setFlag; //Any objects that have this flag will be activated when the switch is pressed
-/*0x0B*/ byte eventIndex //Event indexed will play when the switch is pressed. 0xFF means no event
+/*0x0B*/ byte dzsEventIndex //DZS Event indexed will play when the switch is pressed. 0xFF means no event
 ````
 
 **Notes**
@@ -18,14 +18,14 @@ A common floor switch.
 An "inverted" switch acts like a normal switch, except for the fact that it is in a pressed state while its setFlag value is unset. It will become a normal, pressable switch once the flag is set, and pressing it at this point causes the flag to become unset.
 
 ### SW_HIT0
-<img src="http://i.imgur.com/PTbxjnZ.png" align="center" height="125" width="175">
+<img src="http://i.imgur.com/4XOhu1q.png" align="center" height="137" width="125">
 
 A common crystal switch.
 
 **Parameters**
 ````csharp
-/*0x08*/ byte
-/*0x09*/ byte 
-/*0x0A*/ byte
+/*0x08*/ byte unkwn1;
+/*0x09*/ byte hitEvent; //An event to be played when the crystal is hit. Whether it is from the DZS' EVNT chunk is unknown.
+/*0x0A*/ byte unkwn3;
 /*0x0B*/ byte setFlag;
 ````
