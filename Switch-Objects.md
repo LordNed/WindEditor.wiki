@@ -1,7 +1,7 @@
 Switches allow the player to cause things to happen in the environment. Below are the names and parameters of the switch actors and their related objects.
 
 ### Kbota_A
-<a href="url"><img src="http://i.imgur.com/PTbxjnZ.png" align="center" height="125" width="175" ></a>
+<img src="http://i.imgur.com/PTbxjnZ.png" align="center" height="125" width="175" ></a>
 
 A common floor switch.
 
