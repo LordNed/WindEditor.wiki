@@ -1,14 +1,14 @@
 Switches allow the player to cause things to happen in the environment. Below are the names and parameters of the switch actors and their related objects.
 
 ### Kbota_A
-<img src="http://i.imgur.com/PTbxjnZ.png" align="center" height="125" width="175" ></a>
+<img src="http://i.imgur.com/PTbxjnZ.png" align="center" height="125" width="175">
 
 A common floor switch.
 
 **Parameters**
 ````csharp
 /*0x08*/ byte switchType; //0x40 means normal/permanent, 0x41 means normal/temporary, 0x42 means inverted
-/*0x09*/ byte roomProc; //Always 0x00
+/*0x09*/ byte unkwn1; //Always 0x00
 /*0x0A*/ byte setFlag; //Any objects that have this flag will be activated when the switch is pressed
 /*0x0B*/ byte eventIndex //Event indexed will play when the switch is pressed. 0xFF means no event
 ````
@@ -16,3 +16,16 @@ A common floor switch.
 **Notes**
 
 An "inverted" switch acts like a normal switch, except for the fact that it is in a pressed state while its setFlag value is unset. It will become a normal, pressable switch once the flag is set, and pressing it at this point causes the flag to become unset.
+
+### SW_HIT0
+<img src="http://i.imgur.com/PTbxjnZ.png" align="center" height="125" width="175">
+
+A common crystal switch.
+
+**Parameters**
+````csharp
+/*0x08*/ byte
+/*0x09*/ byte 
+/*0x0A*/ byte
+/*0x0B*/ byte setFlag;
+````
