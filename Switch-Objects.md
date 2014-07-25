@@ -30,6 +30,18 @@ A common crystal switch.
 /*0x0B*/ byte setFlag;
 ````
 
+### Hhyu1
+<img src="http://i.imgur.com/03DtQT1.png" align="center" height="125" width="125">
+
+This is a floor panel that can be destroyed by walking over it with the Iron Boots. Doing so sets a flag specified in its parameters.
+
+**Parameters**
+````csharp
+/*0x08*/ byte unkwn1; //Usually 0x00
+/*0x09*/ byte unkwn2; //Usually 0x00
+/*0x0A*/ byte unkwn3; //Usually 0x00
+/*0x0B*/ byte setFlag; //Flag to set when destroyed
+````
 ### AND_SW2
 
 When this object is activated, it waits for a specified number of switches to be activated before setting a flag itself. The switch that activated the AND_SW2 counts as one of these switches.
@@ -38,7 +50,7 @@ When this object is activated, it waits for a specified number of switches to be
 ````csharp
 /*0x08*/ byte activationFlag; //Flag that activates the object
 /*0x09*/ byte setFlag; //Flag that the object sets when numSwitches switches are activated
-/*0x0A*/ byte unkwn1;
+/*0x0A*/ byte unkwn1; //Usually 0x00
 /*0x0B*/ byte numSwitches; //Number of switches to wait for before setting setFlag
 ````
 
@@ -48,8 +60,8 @@ When this object is activated, it begins to count down to zero from a specified 
 
 **Parameters**
 ````csharp
-/*0x08*/ byte unkwn1;
+/*0x08*/ byte unkwn1; //Usually 0x00
 /*0x09*/ byte checkFlag; //When this flag is set, ObjTime is activated. When timerValue reaches 0, this flag is unset.
-/*0x0A*/ byte unkwn3;
+/*0x0A*/ byte unkwn3; //Usually 0x00
 /*0x0B*/ byte timerValue; //Amount of time before the flag is unset. Unit of time measurement unknown
 ````
