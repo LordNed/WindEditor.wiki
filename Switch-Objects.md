@@ -113,7 +113,10 @@ Sets a flag when all of the enemies in a room have been killed.
 
 **Parameters**
 ````csharp
-//To-do
+/*0x08*/ byte unkwn1; //Usually 0xFF
+/*0x09*/ byte unkwn2; //Usually 0xFF
+/*0x0A*/ byte setFlag;
+/*0x0B*/ byte ukwn3; //Usually 0xFF
 ````
 
 ### SW_C00
