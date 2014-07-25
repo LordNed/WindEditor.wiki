@@ -30,6 +30,24 @@ A common crystal switch.
 /*0x0B*/ byte setFlag;
 ````
 
+### MhmrSW0
+
+A switch that must be whacked with the Skull Hammer to activate.
+
+**Parameters**
+````csharp
+//To-do
+````
+
+### Hhbot1N
+
+A switch that is activated when walked on while wearing the Iron Boots.
+
+**Parameters**
+
+````csharp
+//To-do
+````
 ### Hhyu1
 <img src="http://i.imgur.com/03DtQT1.png" align="center" height="125" width="125">
 
