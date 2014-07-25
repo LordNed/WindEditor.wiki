@@ -30,6 +30,18 @@ A common crystal switch.
 /*0x0B*/ byte setFlag;
 ````
 
+### AND_SW2
+
+When this object is activated, it waits for a specified number of switches to be activated before setting a flag itself. The switch that activated the AND_SW2 counts as one of these switches.
+
+**Parameters**
+````csharp
+/*0x08*/ byte activationFlag; //Flag that activates the object
+/*0x09*/ byte setFlag; //Flag that the object sets when numSwitches switches are activated
+/*0x0A*/ byte unkwn1;
+/*0x0B*/ byte numSwitches; //Number of switches to wait for before setting setFlag
+````
+
 ### ObjTime
 
 When this object is activated, it begins to count down to zero from a specified time value. When the timer runs out, the flag that activated the object is unset.
