@@ -29,3 +29,15 @@ A common crystal switch.
 /*0x0A*/ byte unkwn3;
 /*0x0B*/ byte setFlag;
 ````
+
+### ObjTime
+
+When this object is activated, it begins to count down to zero from a specified time value. When the timer runs out, the flag that activated the object is unset.
+
+**Parameters**
+````csharp
+/*0x08*/ byte unkwn1;
+/*0x09*/ byte checkFlag; //When this flag is set, ObjTime is activated. When timerValue reaches 0, this flag is unset.
+/*0x0A*/ byte unkwn3;
+/*0x0B*/ byte timerValue; //Amount of time before the flag is unset. Unit of time measurement unknown
+````
