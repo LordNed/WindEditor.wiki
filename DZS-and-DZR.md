@@ -568,7 +568,7 @@ Defines doors in a scene.
 /*0x18*/ short roomNum;
 /*0x1A*/ short yRot;
 /*0x1C*/ byte chestItem;
-/*0x1D*/ byte unknown1;
+/*0x1D*/ byte setFlag; //Set this flag when chest is opened
 /*0x1E*/ short padding;
 ````
 
