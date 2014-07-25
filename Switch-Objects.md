@@ -38,7 +38,10 @@ A switch that must be whacked with the Skull Hammer to activate.
 
 **Parameters**
 ````csharp
-//To-do
+/*0x08*/ byte unkwn1; //Usually 0x00
+/*0x09*/ byte unkwn2; //Usually 0x03
+/*0x0A*/ byte setFlag;
+/*0x0B*/ byte unkwn3; //Usually 0xFF
 ````
 
 ### Hhbot1N
@@ -50,7 +53,10 @@ A switch that is activated when walked on while wearing the Iron Boots.
 **Parameters**
 
 ````csharp
-//To-do
+/*0x08*/ byte unkwn1; //Usually 0x03
+/*0x09*/ byte unkwn2; //Usually 0x00
+/*0x0A*/ byte setFlag;
+/*0x0B*/ byte unkwn3; //Usually 0xFF
 ````
 ### Hhyu1
 <img src="http://i.imgur.com/03DtQT1.png" align="center" height="125" width="125">
