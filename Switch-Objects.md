@@ -42,6 +42,19 @@ This is a floor panel that can be destroyed by walking over it with the Iron Boo
 /*0x0A*/ byte unkwn3; //Usually 0x00
 /*0x0B*/ byte setFlag; //Flag to set when destroyed
 ````
+
+### AND_SW0
+
+When this object is activated, it waits for a specified number of switches to be activated before setting a flag itself. The switch that activated the AND_SW0 counts as one of these switches.
+
+**Parameters**
+````csharp
+/*0x08*/ byte setFlag; //Flag that the object sets when numSwitches switches are activated
+/*0x09*/ byte activationFlag; //Flag that activates the object
+/*0x0A*/ byte unkwn1; //Usually 0x02
+/*0x0B*/ byte numSwitches; //Number of switches to wait for before setting setFlag
+````
+
 ### AND_SW2
 
 When this object is activated, it waits for a specified number of switches to be activated before setting a flag itself. The switch that activated the AND_SW2 counts as one of these switches.
@@ -64,4 +77,22 @@ When this object is activated, it begins to count down to zero from a specified 
 /*0x09*/ byte checkFlag; //When this flag is set, ObjTime is activated. When timerValue reaches 0, this flag is unset.
 /*0x0A*/ byte unkwn3; //Usually 0x00
 /*0x0B*/ byte timerValue; //Amount of time before the flag is unset. Unit of time measurement unknown
+````
+
+### ALLdie
+
+Sets a flag when all of the enemies in a room have been killed.
+
+**Parameters**
+````csharp
+//To-do
+````
+
+### SW_C00
+
+Sets a flag when Link walks into its range.
+
+**Parameters**
+````csharp
+//To-do
 ````
