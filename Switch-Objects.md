@@ -8,7 +8,7 @@ A common floor switch.
 **Parameters**
 ````csharp
 /*0x08*/ byte switchType; //0x40 means normal/permanent, 0x41 means normal/temporary, 0x42 means inverted
-/*0x09*/ byte unknown1;
+/*0x09*/ byte unknown1; //Always 0x00?
 /*0x0A*/ byte setFlag; //Any objects that have this flag will be activated when the switch is pressed
 /*0x0B*/ byte eventIndex //Event indexed will play when the switch is pressed. 0xFF means no event
 ````
