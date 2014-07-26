@@ -600,6 +600,7 @@ It seems that only the low nybble of the byte means anything, since the high nyb
 > * 02 - Defeat all enemies
 > * 03 - Trigger switch 2 (Chest is visible but can't be opened until flag is set)
 > * 04 - Hit chest with light beam
+> * 05 - Trigger switch 3 (Chest appears with swirling wind particles when flag is set)
 
 
 ###Virt
