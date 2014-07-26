@@ -130,3 +130,15 @@ Sets a flag when Link walks into its range. This switch object is found in the S
 /*0x0A*/ byte checkFlag; //Wait to set setFlag until checkFlag has been activated. 0xFF means no waiting
 /*0x0B*/ byte setFlag;
 ````
+
+### SWtact
+
+This sets a flag when a song is played on the Wind Waker while standing within its range. It is found in the SCOx chunk of the DZS and DZR files.
+
+**Parameters**
+````csharp
+/*0x08*/ byte unkwn1; //Usually 0x00
+/*0x09*/ byte areaMarker; //The model from Itact.arc, scaled to the object's scale params. 0x00 means marker isn't spawned, 0x01 means it is
+/*0x0A*/ byte triggerSong; //Song used to activate the switch. 0x00 is Wind's Requiem, 0x01 is Ballad of Gales, 0x02 is Command Melody, 0x03 is Earth God's Lyric, 0x04 is Wind God's Aria, 0x05 is Song of Passing
+/*0x0B*/ byte setFlag;
+````
