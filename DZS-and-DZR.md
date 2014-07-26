@@ -95,6 +95,7 @@ Settings for the minimap.
 /*0x18*/ short xRot;
 /*0x1A*/ short yRot;
 /*0x1C*/ short zRot;
+/*0x1D*/ byte setFlag; //A flag to set, probably when the object gets despawned. Only for enemies?
 /*0x1E*/ short enemyNumber; //Enemies are given a number here based on their position in the actor list
 ````
 
