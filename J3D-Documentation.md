@@ -549,7 +549,7 @@ There is a byte per entry here. The byte is typically 01 or 04.
 0x10 0x4 StringTableOffset //Stores one filename for each texture. Relative to TEX1Header start.
 ```
 **ToDo: Put the BTI Image format into its own Wiki article.**
-
+Best documentation of this can be found in the source code for "BinaryTextureImage.cs" right now. 
 ####BTITextureHeader
 ```csharp
 //Total Size 
