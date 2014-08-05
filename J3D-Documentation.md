@@ -463,15 +463,15 @@ MDL3 is found only in BDL files. Among the data stored here are Bypass commands 
 /*0x04*/ int chunkSize;
 /*0x08*/ short numEntries;
 /*0x0A*/ short padding1;
-/*0x0C*/ int entriesOffset;
-/*0x10*/ int unknown1Offset;
-/*0x14*/ int unknown2Offset;
-/*0x18*/ int unknown3Offset;
-/*0x1C*/ int indicesOffset; //See JNT1
+/*0x0C*/ int packetOffset; //Packet Location Data
+/*0x10*/ int subPacketOffset; //Sub-packet Location Offset
+/*0x14*/ int matrixIndexOffset; //Matrix Index Offset
+/*0x18*/ int unknown0Offset; //Unknown0 Offset
+/*0x1C*/ int indicesOffset; 
 /*0x20*/ int stringTableOffset; //See JNT1
 ````
 
-####Entries Header
+####Packet Location
 ````csharp
 //One set is 0x08/8 bytes long
 /*0x00*/ int entryOffset;
@@ -504,7 +504,7 @@ Each command begins with the identifier 0x61. This is followed by the TEV regist
 ````
 XF commands are denoted by a starting byte of 0x10. This is followed by multiplier for data size - 1, the XF register ID, and the data to store there. Multiplying 4 by dataLengthMultiplier will give the size of the actual data.
 
-####Unknown1
+####Sub-Packet Location
 ````csharp
 //0x10/16 bytes long
 /*0x00*/ short channelColorOffset;
@@ -518,7 +518,7 @@ XF commands are denoted by a starting byte of 0x10. This is followed by multipli
 
 There is one of these for each entry. They appear to affect color and alpha, but how is not understood as of yet.
 
-####Unknown2
+####matrixIndexOffset
 ````csharp
 //0x08/8 bytes long
 /*0x00*/ float f1;
@@ -528,7 +528,7 @@ There is one of these for each entry. They appear to affect color and alpha, but
 
 There is one of these for each entry. The first four bytes appear to be a float, but it is so small that it may not be. The shorts may also be other data types.
 
-####Unknown3
+####Unknown0
 ````csharp
 //0x01/1 byte long
 /*0x00*/ byte unknwn1;
