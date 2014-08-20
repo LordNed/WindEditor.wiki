@@ -532,15 +532,16 @@ Defines settings for worldspaces.
 ***
 ````csharp
 //0x24/36 bytes long
-/*0x00*/ string name;
-/*0x08*/ byte param1;
-/*0x09*/ byte param2;
-/*0x0A*/ byte param3;
-/*0x0B*/ byte param4; 
+/*0x00*/ string name; //Just an ID. Doesn't affect door type
+/*0x08*/ byte unknownAndUnlockHiNyb; //Hi nybble is typically 0, Lo nybble contains the hi nybble of the unlock flag. It's 0F if there's no flag
+/*0x09*/ byte unlockLoNybAndUnknown; //Hi nybble contains the lo nybble of the unlock flag, lo nybble is typically 0xF/15. It's FF if there's no flag
+/*0x0A*/ byte unknownAndUnlockType; //Hi nybble is typically 0xF/15, lo nybble is unlock type. 0 is none/flag, 1 is boss key lock, 2 is clear all enemies, 3 is unknown, 4 is small key lock
+/*0x0B*/ byte unlockSetFlag; //Set this flag when door is unlocked. If this is set to anything other than 0xFF/255, then the door is barred unless it has a boss key lock or a small key lock
 /*0x0C*/ float xCoord;
 /*0x10*/ float yCoord;
 /*0x14*/ float zCoord;
-/*0x18*/ short unknown1; //Might be an ID of some sort
+/*0x18*/ byte unknown1; //Might be an ID of some sort
+/*0x19*/ byte unknownAndRoomNumLoad; //Hi nybble is unknown, lo nybble is the room to load when the door is opened
 /*0x1A*/ short yRot;
 /*0x1C*/ byte doorModel;
 /*0x1D*/ byte constantthreeF; //0x3F/63
