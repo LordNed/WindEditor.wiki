@@ -91,9 +91,9 @@ The float banks and the short banks consist only of floats and shorts. The first
 /*0x10*/ short rotationShortBankEntryCount;
 /*0x12*/ short transformFloatBankEntryCount;
 /*0x14*/ int keyframeEntriesOffset;
-/*0x18*/ int materialIndexesOffset;
+/*0x18*/ int materialIdsOffset; //Just shorts that count from 0 up to the number of materials - 1
 /*0x1C*/ int materialStringTableOffset;
-/*0x20*/ int texIndexOffset; //The texture in each material that is being animated
+/*0x20*/ int texIndexOffset; //The texture in each material that is being animated. One short for each material
 /*0x24*/ int unknownSection2Offset; //Tex matrix weights?
 /*0x28*/ int scaleFloatBankOffset;
 /*0x2C*/ int rotationShortBankOffset;
