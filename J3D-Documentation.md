@@ -314,13 +314,6 @@ There are `SHP1Header.SectionCount` Batch entries stored at `SHP1Header.BatchDat
 
 There are `SHP1Header.SectionCount` entries stored at `SHPHeader.IndexTableOffset`. They are a ushort long and count from 0 to `SHP1Header.SectionCount-1`.
 
-####MatrixTable
-```csharp
-//Total Size 0x2 / 2 Bytes
-0x0 ushort Index
-
-There are `SHP1Header.SectionCount` entries stored at `SHPHeader.MatrixTableOffset`. They are a ushort long and count from 0 to `SHP1Header.SectionCount-1`.
-
 ####BatchAttrib
 ```csharp
 //Total Size 0x8/8 Bytes
