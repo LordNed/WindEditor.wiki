@@ -17,13 +17,37 @@ public int[] flags = new int[5]; //There are slots for 5 integers in this array,
 public byte eventSound; //A bool value. If it's 1, the "puzzle solved!" jingle will play.
 
 //These fields are always 0. It is assumed that they are used by the engine while the event is running to store various pieces of data. 
-public byte unknownByte1; //Always 0
-public byte unknownByte2; //Always 0
-public byte unknownByte3; //Always 0
-public int unknown6; //Always 0
-public int unknown7; //Always 0
-public int unknown8; //Always 0
-public int eventState; //Always 0-initialized
-public int unknown9; //Always 0
-public int unknown10; //Always 0
+public byte unknownByte1;
+public byte unknownByte2;
+public byte unknownByte3;
+public int unknown6;
+public int unknown7;
+public int unknown8;
+public int eventState; //Always 0-initialized. Determines if the event is playing or has ended
+public int unknown9;
+public int unknown10;
+````
+
+### Actors
+
+````c#
+//0x50/80 bytes long
+/*0x00*/ public string name; //0x20/32 byte-space
+/*0x20*/ public int staffIdentifer; //Don't know what this is, J.H. wasn't sure either
+/*0x24*/ public int actorIndex; //Index of this actor
+/*0x28*/ public int flagID; //The actor sets this flag, but whether it's when it initializes or finishes all of its actions is unknown
+/*0x2C*/ public int staffType; //0 is a special case, 02 is another special case...
+/*0x30*/ public int initialActionIndex; //First action the actor performs
+
+//These fields are always 0. It is assumed that they are used by the engine while the event is running to store various pieces of data. 
+/*0x34*/ public int unknown2;
+/*0x38*/ public int currentActionIndex; //Probably used while the event is running
+/*0x3C*/ public int actIndex; //Apparently stores the string length of the current action?
+/*0x40*/ public int unknown3;
+/*0x44*/ public byte unknownb1;
+/*0x45*/ public byte unknownb2;
+/*0x46*/ public byte isAdvance; //Engine might set this when the actor is moving onto its next action
+/*0x47*/ public byte unknownb3;
+/*0x48*/ public int unknown4;
+/*0x4C*/ public int unknown5;
 ````
