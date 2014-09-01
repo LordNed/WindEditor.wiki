@@ -23,7 +23,7 @@ The header of the file contains the offset and count of all the structs and bank
 
 The meat of the data is stored in structs, which are detailed below. All of the event structs are stored together, followed by all of the actor structs, then all of the action structs, and then all of the property structs.
 
-After the structs are the floating point, integer, and string banks. Floats and ints are stored in their banks with nothing between the individual values, and are are referenced by properties with indices. Strings, however, are padded with 0 to the nearest 8, and are referenced by their offset in the bank.
+After the structs are the floating point, integer, and string banks. Floats and ints are stored in their banks with nothing between the individual values, and are are referenced in properties by their indices. Strings, however, are padded with 0 to the nearest 8, and are referenced by their offset in the bank.
 
 Many thanks to J.H. Work, who documented the basics of the file format.
 
