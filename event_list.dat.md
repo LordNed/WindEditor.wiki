@@ -51,3 +51,21 @@ public int unknown10;
 /*0x48*/ public int unknown4;
 /*0x4C*/ public int unknown5;
 ````
+
+### Actions
+````c#
+//0x50/80 bytes long
+/*0x00*/ public string name; //0x20/32 byte-space.
+/*0x20*/ public int duplicateID; //For when two or more actions in the same actor share the same name.
+/*0x24*/ public int actionIndex; //Index of this action
+/*0x28*/ public int[] flagHaltArray = new int[3]; //The action will not be performed until all of the flags in this array are set. Empty slots are filled with -1.
+/*0x34*/ public int flagID; //The action sets this flag when it finishes executing.
+/*0x38*/ public int propertyIndex; //Index of a property; if there is no property, it's -1.
+/*0x3C*/ public int nextActionIndex; //Next action to perform. If there is no next action, it's -1.
+
+//These fields are always 0. It is assumed that they are used by the engine while the event is running to store various pieces of data. 
+/*0x40*/ public int unknown6;
+/*0x44*/ public int unknown7;
+/*0x48*/ public int unknown8;
+/*0x4C*/ public int unknown9;
+````
