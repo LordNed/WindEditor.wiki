@@ -2,6 +2,8 @@ Anything that interrupts normal gameplay is called an event. The Wind Waker is d
 
 The event lists store data in a cascading fashion. An **event** contains the indices of the **actors** that belong to it. The actors, in turn, contain the index of their first **actions**. Actions hold the indices of their **properties**, and depending on the data type of the property, properties hold either an index or an offset into the **floating point**, **integer**, or **string banks**.
 
+Many thanks to J.H. Work, who documented the basics of the file format.
+
 ### Events
 
 ````c#
