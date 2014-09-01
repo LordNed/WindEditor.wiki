@@ -1,31 +1,54 @@
 Anything that interrupts normal gameplay is called an event. The Wind Waker is driven by them; being frozen by a Redead, opening a door, and even talking to NPCs are all examples of events. They are stored in a file called event_list.dat, located in a worldspace's Stage/dat folder.
 
-The event lists store data in a cascading fashion. An **event** contains the indices of the **actors** that belong to it. The actors, in turn, contain the index of their first **actions**. Actions hold the indices of their **properties**, and depending on the data type of the property, properties hold either an index or an offset into the **floating point**, **integer**, or **string banks**.
+The header of the file contains the offset and count of all the structs and banks within the file. It's padded to 0x40/64.
+
+### Header
+````c#
+//0x40/64 bytes long
+/*0x00*/ int eventStructsOffset;
+/*0x04*/ int eventStructCount;
+/*0x08*/ int actorStructsOffset;
+/*0x0C*/ int actorStructCount;
+/*0x10*/ int actionStructsOffset;
+/*0x14*/ int actionStructCount;
+/*0x18*/ int propertyStructsOffset;
+/*0x1C*/ int propertyStructCount;
+/*0x20*/ int floatBankOffset;
+/*0x24*/ int floatBankCount;
+/*0x28*/ int integerBankOffset;
+/*0x2C*/ int integerBankCount;
+/*0x30*/ int stringBankOffset;
+/*0x34*/ int stringBankCount;
+````
+
+The meat of the data is stored in structs, which are detailed below. All of the event structs are stored together, followed by all of the actor structs, then all of the action structs, and then all of the property structs.
+
+After the structs are the floating point, integer, and string banks. Floats and ints are stored in their banks with nothing between the individual values, and are are referenced by properties with indices. Strings, however, are padded with 0 to the nearest 8, and are referenced by their offset in the bank.
 
 Many thanks to J.H. Work, who documented the basics of the file format.
 
 ### Events
 
 ````c#
-public string eventName;
-public int eventIndex;
-public int unknown1; //0 or 1
-public int eventPriority; //Presumably, an event with a higher priority will override an event with a lower priority if one starts to play at the same time as the other.
-public int[] actorIndexes = new int[20]; //Actor indices are stored in an array of 0x14/20 integers. Unused slots in the array are filled with -1.
-public int actorCount;
-public int[] flags = new int[5]; //There are slots for 5 integers in this array, but typically only the first 3 are used. The last flag that is not -1  is set by the last action performed and signals the end of the event. The functions of the other flags are unknown.
+string eventName;
+int eventIndex;
+int unknown1; //0 or 1
+int eventPriority; //Presumably, an event with a higher priority will override an event with a lower priority if one starts to play at the same time as the other.
+int[] actorIndexes = new int[20]; //Actor indices are stored in an array of 0x14/20 integers. Unused slots in the array are filled with -1.
+int actorCount;
+int[] flags = new int[5]; //There are slots for 5 integers in this array, but typically only the first 3 are used. The last flag that is not -1  is set by the last action performed and signals the end of the event. The functions of the other flags are unknown.
 public byte eventSound; //A bool value. If it's 1, the "puzzle solved!" jingle will play.
 
 //These fields are always 0. It is assumed that they are used by the engine while the event is running to store various pieces of data. 
-public byte unknownByte1;
-public byte unknownByte2;
-public byte unknownByte3;
-public int unknown6;
-public int unknown7;
-public int unknown8;
-public int eventState; //Always 0-initialized. Determines if the event is playing or has ended
-public int unknown9;
-public int unknown10;
+byte unknownByte1;
+byte unknownByte2;
+byte unknownByte3;
+int unknown6;
+int unknown7;
+int unknown8;
+int eventState; //Always 0-initialized. Determines if the event is playing or has ended
+int unknown9;
+int unknown10;
 ````
 
 ### Actors
