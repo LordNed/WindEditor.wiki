@@ -1,6 +1,6 @@
 Anything that interrupts normal gameplay is called an event. The Wind Waker is driven by them; being frozen by a Redead, opening a door, and even talking to NPCs are all examples of events. They are stored in a file called event_list.dat, located in a worldspace's Stage/dat folder.
 
-The header of the file contains the offset and count of all the structs and banks within the file. It's padded to 0x40/64.
+The header of the file contains the offsets and counts of all the structs and banks within the file. It's padded to 0x40/64.
 
 ### Header
 ````c#
