@@ -6,14 +6,13 @@ Here are the documents we currently have:
 > * [Background music](https://github.com/LordNed/WindEditor/wiki/Background-Music)
 > * [DZB](https://github.com/LordNed/WindEditor/wiki/DZB) - Collision data
 > * [DZR and DZS](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) - Entity settings for maps
+> * [event_list](https://github.com/LordNed/WindEditor/wiki/event-list) - Event data
 > * [STB](https://github.com/LordNed/WindEditor/wiki/STB) - Cutscenes
 > * [Wind Waker songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs) - Inputs for song recognition
 
 Here are the documents we would LIKE to have, but don't:
 
-> * Event_List.dat - Event data (There are existing docs on it, but not by us)
 > * BTK - Texture animation
-> * BRK - Alpha animation
 
 Here're some other bits and pieces:
 > * [DZR/DZS editor status](https://github.com/LordNed/WindEditor/wiki/Property-Editor-Status)
