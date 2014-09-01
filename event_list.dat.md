@@ -92,3 +92,19 @@ int unknown10;
 /*0x48*/ int unknown8;
 /*0x4C*/ int unknown9;
 ````
+
+### Properties
+````c#
+//0x40/64 bytes long
+/*0x00*/ string name; //0x20/32 byte-space.
+/*0x20*/ int propertyIndex; //Index of this property.
+/*0x24*/ int dataType; //01 means single float; 02 means vector3; 03 means int; 04 means string.
+/*0x28*/ int dataIndex; //Index of data (for single floats, vector3s, and ints) or offset (for strings) of the data in the relevant bank.
+/*0x2C*/ int dataLength; //Size of the data. Really only useful for strings, since floats, vector3s, and ints all have 1 in this field.
+/*0x30*/ int nextPropertyIndex; //Index of next property. It's -1 if there is none.
+
+//These fields are always 0. It is assumed that they are used by the engine while the event is running to store various pieces of data. 
+/*0x34*/ int unknown1;
+/*0x38*/ int unknown2;
+/*0x3C*/ int unknown3;
+````
