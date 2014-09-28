@@ -516,9 +516,9 @@ Defines ambient noises in a scene.
 //0x14/20 bytes long
 /*0x00*/ float depthMin;
 /*0x04*/ float depthMax;
-/*0x08*/ short keyCounterDisplay; //has different values. For different settings?
+/*0x08*/ short stageID; //Determines if the worldspace is a dungeon, and if so, which one. 0x7 is Dragon Roost Cavern, 0x9 is the Forbidden Woods, 0xB is the Tower of the Gods, 0xD is the Earth Temple, and 0xF is the Wind Temple. The only differences that could be seen between them is that these IDs display the key counter in the UI and write the correct names into the space on the dungeon map screen.
 /*0x0A*/ short loadedParticleBank; //particle bank to load for the worldspace. Method of IDing a certain particle bank is currently unknown.
-/*0x0C*/ short itemUsageAndMinimap; //dictates whether Link can use his items, what color fills the background of the minimap display (pre-determined elsewhere), and whether you have access to a map
+/*0x0C*/ short propertyIndex; //Determines, from what can be seen, the fill color of the mini-map, whether Link can use his items or not, and whether the sun draws in the sky.
 /*0x0E*/ byte padding;
 /*0x0F*/ byte unknown1;
 /*0x10*/ byte unknown2; //RGB data? I don't know for what though, nothing changed when I changed this. These three unknowns are usually set to 00 00 FF. That can be the default value to use for file creation, since it works
