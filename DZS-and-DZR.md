@@ -422,10 +422,10 @@ Entry Offsets
 
 Entry
 ````csharp
-//0x08*/ bytes long
+//0x08 bytes long
 /*0x00*/ byte numRooms;
-/*0x01*/ byte unknown1;
-/*0x02*/ short unknown2;
+/*0x01*/ short timePass; //0 means time is halted, 01 means time flows normally
+/*0x03*/ byte unknown2; //Always 0
 /*0x04*/ int tableOffset;
 //there are chunkHeader.numEntries entries.
 ````
@@ -437,9 +437,9 @@ Table
 /*0x01*/ byte firstLoadedRoom;
 //Copy firstLoadedRoom's structure for numRooms - 1 bytes
 ````
-Defines what other rooms are loaded while in any given room.
+Defines what other rooms are loaded while in any given room, and whether time flows in them.
 
-The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of these lists the offset (from start of file) to an associated RTBL Entry. The RTBL Entry `numRooms` specifies the number of rooms that are to be co-loaded (currently active room included), while `tableOffset` points to an RTBL entry (from start of file). The RTBL Table entries are set up where they are of n + `numRooms`-1 length. The roomId of the current room is the first byte followed by a byte for the ID of each concurrently loaded room.
+The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of these lists the offset (from the start of the DZS file itself) to an associated RTBL Entry. The RTBL Entry `numRooms` specifies the number of rooms that are to be co-loaded (currently active room included), while `tableOffset` points to an RTBL Table element (from the start of the DZS file). The RTBL Table elements are set up where they are of `numRooms` length. The roomId of the current room is the first byte followed by a byte for the ID of each concurrently loaded room.
 
 ###SCLS
 ***
