@@ -199,7 +199,7 @@ Definitions for the events within a scene.
 /*0x01*/ byte wind;
 /*0x02*/ byte unknown1; //Not the Tingle Tuner. Couldn't figure out what it could do
 /*0x03*/ byte lightingType; //value of 04 is normal, value of 05 darkens the room and puts a spotlight on Link, like in some rooms of the Savage Labyrinth or Dragon Roost Cavern
-/*0x04*/ float unknown2; //yet another value that changes nothing apparent...
+/*0x04*/ float skyboxYOrigin; //Transformation of the skybox on the Y-axis compared to the worldspace's origin
 ````
 Room environment settings.
 
