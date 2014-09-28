@@ -195,8 +195,8 @@ Definitions for the events within a scene.
 ***
 ````csharp
 //0x08/8 bytes long
-/*0x00*/ byte timePassage;
-/*0x01*/ byte wind;
+/*0x00*/ byte timeChange; //Determines if the Song of Passing works. Has different values, reason unknown
+/*0x01*/ byte wind; //Determines if the wind is blowing. Has different values, reason unknown
 /*0x02*/ byte unknown1; //Not the Tingle Tuner. Couldn't figure out what it could do
 /*0x03*/ byte lightingType; //value of 04 is normal, value of 05 darkens the room and puts a spotlight on Link, like in some rooms of the Savage Labyrinth or Dragon Roost Cavern
 /*0x04*/ float skyboxYOrigin; //Transformation of the skybox on the Y-axis compared to the worldspace's origin
