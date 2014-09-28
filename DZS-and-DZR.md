@@ -305,10 +305,11 @@ Groups PPNT entries.
 /*0x0C*/ float spawnXCoord;
 /*0x10*/ float spawnYCoord;
 /*0x14*/ float spawnZCoord;
-/*0x18*/ short xRotation;
+/*0x18*/ short unknown2; //Always 0
 /*0x1A*/ short yRotation;
-/*0x1C*/ short zRotation;
-/*0x1E*/ short unknown1;
+/*0x1C*/ byte unknown3; //Always 0xFF
+/*0x1D*/ byte spawnID; //ID used by SCLS entries to enter the map
+/*0x1E*/ short unknown4; //Always 0xFFFF
 ````
 Defines spawn points for Link.
 
