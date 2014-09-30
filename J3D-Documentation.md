@@ -260,6 +260,10 @@ Immediately following the `StringTableHeader` is `NumEntries` count of `StringTa
 0x0 0x2 Hash // Hash of the string at StringOffset, see code below
 0x2 0x2 StringOffset //Offset from StringTableHeader to string.
 ```
+
+###String hash generation
+Nintendo generates the hash referenced above in the following manner: First start with a hash value of zero, then multiply the original value by 3, and add the current character, increment into the string.
+Repeat until all of the characters in the string are consumed.
 ```csharp
 ushort calculateHash(string target)
 {
