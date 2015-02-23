@@ -445,10 +445,10 @@ The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of t
 ***
 ````csharp
 //0xC/12 bytes long
-/*0x0*/ string destName; //Name of destination worldspace
-/*0x8*/ byte destRoomNum; //Number of destination room 
-/*0x9*/ byte spawnNum; //Spawn index to use to enter the destination map
-/*0xA*/ byte unknown1; //The old doc says this is "exitType," but I messed with it and found no changes?
+/*0x0*/ string DestName; //Name of destination worldspace
+/*0x8*/ byte SpawnNum; //Number of destination room 
+/*0x9*/ byte DestRoomNum; //Spawn index to use to enter the destination map
+/*0xA*/ byte FadeType; //How the camera fades from the old room to the new room. Initialized to 0 and filled at runtime?
 /*0xB*/ byte padding;
 ````
 Defines the exits in a scene.
