@@ -5,20 +5,20 @@ The header of the file contains the offsets and counts of all the structs and ba
 ### Header
 ````c#
 //0x40/64 bytes long
-/*0x00*/ int eventStructsOffset;
-/*0x04*/ int eventStructCount;
-/*0x08*/ int actorStructsOffset;
-/*0x0C*/ int actorStructCount;
-/*0x10*/ int actionStructsOffset;
-/*0x14*/ int actionStructCount;
-/*0x18*/ int propertyStructsOffset;
-/*0x1C*/ int propertyStructCount;
-/*0x20*/ int floatBankOffset;
-/*0x24*/ int floatBankCount;
-/*0x28*/ int integerBankOffset;
-/*0x2C*/ int integerBankCount;
-/*0x30*/ int stringBankOffset;
-/*0x34*/ int stringBankCount;
+/*0x00*/ int EventStructsOffset;
+/*0x04*/ int EventStructCount;
+/*0x08*/ int ActorStructsOffset;
+/*0x0C*/ int ActorStructCount;
+/*0x10*/ int ActionStructsOffset;
+/*0x14*/ int ActionStructCount;
+/*0x18*/ int PropertyStructsOffset;
+/*0x1C*/ int PropertyStructCount;
+/*0x20*/ int FloatBankOffset;
+/*0x24*/ int FloatBankCount;
+/*0x28*/ int IntegerBankOffset;
+/*0x2C*/ int IntegerBankCount;
+/*0x30*/ int StringBankOffset;
+/*0x34*/ int StringBankLengthCount;
 ````
 
 The meat of the data is stored in structs, which are detailed below. All of the event structs are stored together, followed by all of the actor structs, then all of the action structs, and then all of the property structs.
