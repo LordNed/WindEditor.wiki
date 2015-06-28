@@ -54,7 +54,7 @@ Chunk List:
 * [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr) - Doors
 * [TRES](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tres) - Treasure Chests
 * [Virt](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#virt) - Part of Environment Lighting
-* [LGTV](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lgtv) - Assumed to be an interior light source; shares the same structure as LGHT 
+* [LGTV](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lgtv) - Light source for shadow behavior
 
 ###2DMA
 ***
@@ -235,7 +235,7 @@ Defines a light source used for casting shadows.
 ***
 See [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght)
 
-Alternate light source?
+Light source used to calculate the size and position of shadows.
 
 
 ###LBNK
