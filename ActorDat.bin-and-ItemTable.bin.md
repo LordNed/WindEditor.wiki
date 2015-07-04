@@ -54,7 +54,7 @@ res/ActorDat/ActorDat.bin and res/ItemTable/ItemTable.bin both contain tables fo
             LoadAcds(reader);
         }
 
-        void LoadAcfn(EndianBinaryReader reader)
+        void LoadActorFieldNames(EndianBinaryReader reader)
         {
             AcfnFieldNames = new List<string>();
             int readerPositionStorage;
@@ -73,7 +73,7 @@ res/ActorDat/ActorDat.bin and res/ItemTable/ItemTable.bin both contain tables fo
             }
         }
 
-        void LoadAcna(EndianBinaryReader reader)
+        void LoadActorNames(EndianBinaryReader reader)
         {
             AcnaEnemyNames = new List<string>();
 
@@ -93,7 +93,7 @@ res/ActorDat/ActorDat.bin and res/ItemTable/ItemTable.bin both contain tables fo
             }
         }
 
-        void LoadAcds(EndianBinaryReader reader)
+        void LoadActorData(EndianBinaryReader reader)
         {
             AcdsEntries = new List<ActorDatEntry>();
 
