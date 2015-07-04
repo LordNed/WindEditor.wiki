@@ -45,7 +45,11 @@ res/ActorDat/ActorDat.bin and res/ItemTable/ItemTable.bin both contain tables fo
 
             LoadAcfn(reader);
 
+            reader.BaseStream.Position += 2; //There are 2 padding bytes at the end
+
             LoadAcna(reader);
+
+            reader.BaseStream.Position += 2; //There are 2 padding bytes at the end
 
             LoadAcds(reader);
         }
@@ -91,7 +95,9 @@ res/ActorDat/ActorDat.bin and res/ItemTable/ItemTable.bin both contain tables fo
 
         void LoadAcds(EndianBinaryReader reader)
         {
-            
+            AcdsEntries = new List<ActorDatEntry>();
+
+            //To do
         }
     }
 ##ItemTable.bin
