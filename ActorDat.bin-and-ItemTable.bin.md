@@ -7,13 +7,13 @@ To do
 ##ItemTable.bin
 
     //General file layout
-    /*0x00*/ string Magic; //"ITEM_TABLE"
-    /*0x0A*/ short EntryCount;
-    /*0x0C*/ int Padding; //It's 0, so I'm not sure what it could be used for
-    /*0x10*/ ItemTableEntry[EntryCount] TableEntries;
+    /*0x00/00*/ string Magic; //"ITEM_TABLE"
+    /*0x0A/10*/ short EntryCount;
+    /*0x0C/12*/ int Padding; //It's 0, so I'm not sure what it could be used for
+    /*0x10/16*/ ItemTableEntry[EntryCount] TableEntries;
 
     //ItemTableEntry
-    Class ItemTableEntry
+    class ItemTableEntry
     {
         byte[] ItemIDs = new byte[16];
 
