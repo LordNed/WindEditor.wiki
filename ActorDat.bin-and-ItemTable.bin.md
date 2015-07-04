@@ -43,15 +43,15 @@ res/ActorDat/ActorDat.bin and res/ItemTable/ItemTable.bin both contain tables fo
             AcdsEntryCount = reader.ReadInt32();
             AcdsEntryOffset = reader.ReadInt32();
 
-            LoadAcfn(reader);
+            LoadActorFieldNames(reader);
 
             reader.BaseStream.Position = AcnaEntryOffset;
 
-            LoadAcna(reader);
+            LoadActorNames(reader);
 
             reader.BaseStream.Position = AcdsEntryOffset;
 
-            LoadAcds(reader);
+            LoadActorData(reader);
         }
 
         void LoadActorFieldNames(EndianBinaryReader reader)
