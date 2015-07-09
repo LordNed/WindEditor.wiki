@@ -536,16 +536,13 @@ This chunk defines the doors in a scene. There are two variations on the layout 
 ####Format 1 (doorx0, keyshut, Zenshut):
 ````csharp
 /*0x00*/ string Name; //door10, door20, keyshut, or Zenshut
-/*0x08*/ byte Unknown1;
-/*0x09*/ byte Unknown2;
-/*0x0A*/ byte UnknownAndDoorType; //Hi nybble is unknown, lo nybble is the door's type.
-/*0x0B*/ byte SwitchID;
+/*0x08*/ int UnlockSwitchEventNoDoorTypeSwitchIDBitField; //A bit field. See below for info and masks.
 /*0x0C*/ Vector3 Position;
-/*0x18*/ byte Unknown3;
-/*0x19*/ short YRotation;
+/*0x18*/ short RoomLoadingParams;
+/*0x1A*/ short YRotation;
 /*0x1B*/ byte Unknown4;
 /*0x1C*/ byte Unknown5;
-/*0x1D*/ byte Unknown6;
+/*0x1D*/ byte ShipID; //0x3F is null
 /*0x1E*/ byte unknown7;
 /*0x1F*/ byte Unknown8;
 /*0x20*/ byte ScaleX; //Not functional?
@@ -553,9 +550,32 @@ This chunk defines the doors in a scene. There are two variations on the layout 
 /*0x22*/ byte ScaleZ; //Not functional?
 /*0x23*/ byte Unknown9;
 ````
+
 ####Notes
 
-#####Door types:
+#####UnlockSwitch:
+
+This holds the ID for a switch. When that switch is activated, the door will be unlocked.
+
+The mask for this field is:
+
+````csharp
+0000 1111 1111 0000 0000 0000 0000 0000	(0x0FF00000)
+````
+
+#####EventNo:
+
+Seems to be the index of an event from the EVNT chunk to play, but it doesn't seem to be used.
+
+The mask for this field is:
+
+````csharp
+0000 0000 0000 1111 1111 0000 0000 0000	(0x000FF000)
+````
+
+#####DoorType:
+
+This value is the door type. The types are defined below.
 
 ````csharp
 0	-	Normal door
@@ -565,10 +585,40 @@ This chunk defines the doors in a scene. There are two variations on the layout 
 4	-	Locked door
 ````
 
-#####Switch ID:
+The mask for this field is:
 
-If SwitchID is 0xFF (-1), the door will act normally. Any other value will cause the door to be barred on the front side 
-(determined by YRotation) until a switch with that value is activated. Note that a door with a SwitchID value can be opened from the back side; a short cutscene where the bars drop over the door will play once Link walks through it. 
+````csharp
+0000 0000 0000 0000 0000 1111 0000 0000	(0x00000F00)
+````
+
+#####SwitchID:
+
+The exact purpose of this field is unknown, but it appears to specify a region of memory that indicates whether the door should be locked or unlocked.
+Hypothetically, this region of memory would be initialized to zero, which indicates a locked door, and is then set to one when the door is unlocked.
+
+The mask for this field is:
+
+````csharp
+0000 0000 0000 0000 0000 0000 1111 1111	(0x000000FF)
+````
+
+#####RoomLoadingParams:
+
+This short is a bit field that indicates what room the door leads to and what room Link is leaving. The masks for these values are as follows:
+
+````csharp
+0000 1111 1100 0000	(0x0FC0)	-	Room to be loaded
+
+0000 0000 0011 1111	(0x003F)	-	Room that Link is leaving
+````
+
+#####ShipID:
+
+The assumption is that this value indicates the ID of a SHIP entry to load the King of Red Lions at.
+
+#####ScaleX, ScaleY, ScaleZ:
+
+SCOB uses these fields to indicate scaling values for objects, but they don't appear to affect the size of the door.
 
 ###TRES
 ***
