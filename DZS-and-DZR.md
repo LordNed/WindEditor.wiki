@@ -540,7 +540,7 @@ This chunk defines the doors in a scene.
 /*0x18*/ short RoomLoadingParams;
 /*0x1A*/ short YRotation;
 /*0x1B*/ byte Unknown4;
-/*0x1C*/ byte Model; //Used for the Earth and Wind Temples since they don't store their door models in their Stage.arcs
+/*0x1C*/ byte Arg1; //This is the name that the game gives it
 /*0x1D*/ byte ShipID; //0x3F is null
 /*0x1E*/ byte unknown7;
 /*0x1F*/ byte Unknown8;
@@ -610,6 +610,10 @@ This short is a bit field that indicates what room the door leads to and what ro
 
 0000 0000 0011 1111	(0x003F)	-	Room that Link is leaving
 ````
+
+#####Arg1:
+
+This appears to specify what model to use for doors in the Earth and Wind Temples, since they don't keep their door models in their Stage.arcs. It's most heavily used in the Wind Temple (kaze) where most have 0x0A/10, while the miniboss door uses 0x0B/11 and the boss door has 0x0C/12. The Earth Temple mostly uses 0xFF/255, but the miniboss door uses 8 and the boss door uses 9.
 
 #####ShipID:
 
