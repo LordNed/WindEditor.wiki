@@ -531,9 +531,8 @@ Defines settings for worldspaces.
 ###TGDR
 ***
 
-This chunk defines the doors in a scene. There are two variations on the layout of this chunk. One is used when the name of the entry is door10, door20, keyshut, or Zenshut. The other is used when the name of the entry is door12, keyS12, or ZenS12. The former is used for Dragon Roost Cavern (M_NewD2), Forbidden Woods (kindan), Tower of the Gods  (siren), and Ganon's Castle (GanonA through GanonN). The latter format is used for the Earth Temple (M_dai), and the Wind Temple (kaze).
+This chunk defines the doors in a scene.
 
-####Format 1 (doorx0, keyshut, Zenshut):
 ````csharp
 /*0x00*/ string Name; //door10, door20, keyshut, or Zenshut
 /*0x08*/ int UnlockSwitchEventNoDoorTypeSwitchIDBitField; //A bit field. See below for info and masks.
@@ -541,7 +540,7 @@ This chunk defines the doors in a scene. There are two variations on the layout 
 /*0x18*/ short RoomLoadingParams;
 /*0x1A*/ short YRotation;
 /*0x1B*/ byte Unknown4;
-/*0x1C*/ byte Unknown5;
+/*0x1C*/ byte Model; //Used for the Earth and Wind Temples since they don't store their door models in their Stage.arcs
 /*0x1D*/ byte ShipID; //0x3F is null
 /*0x1E*/ byte unknown7;
 /*0x1F*/ byte Unknown8;
