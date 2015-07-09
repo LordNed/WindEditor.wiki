@@ -530,30 +530,45 @@ Defines settings for worldspaces.
 
 ###TGDR
 ***
-````csharp
-//0x24/36 bytes long
-/*0x00*/ string name; //Just an ID. Doesn't affect door type
-/*0x08*/ byte unknownAndUnlockHiNyb; //Hi nybble is typically 0, Lo nybble contains the hi nybble of the unlock flag. It's 0F if there's no flag
-/*0x09*/ byte unlockLoNybAndUnknown; //Hi nybble contains the lo nybble of the unlock flag, lo nybble is typically 0xF/15. It's FF if there's no flag
-/*0x0A*/ byte unknownAndUnlockType; //Hi nybble is typically 0xF/15, lo nybble is unlock type. 0 is none/flag, 1 is boss key lock, 2 is clear all enemies, 3 is unknown, 4 is small key lock
-/*0x0B*/ byte unlockSetFlag; //Set this flag when door is unlocked. If this is set to anything other than 0xFF/255, then the door is barred unless it has a boss key lock or a small key lock
-/*0x0C*/ float xCoord;
-/*0x10*/ float yCoord;
-/*0x14*/ float zCoord;
-/*0x18*/ byte unknown1; //Might be an ID of some sort
-/*0x19*/ byte unknownAndRoomNumLoad; //Hi nybble is unknown, lo nybble is the room to load when the door is opened
-/*0x1A*/ short yRot;
-/*0x1C*/ byte doorModel;
-/*0x1D*/ byte constantthreeF; //0x3F/63
-/*0x1E*/ byte constantZero;
-/*0x1F*/ byte padding;
-/*0x20*/ byte unknown1;
-/*0x21*/ byte unknown2;
-/*0x22*/ byte unknown3; //these three always seem to be 0x0A/10. Changing them has no effect in-game
-/*0x23*/ byte padding;
-````
-Defines doors in a scene.
 
+This chunk defines the doors in a scene. There are two variations on the layout of this chunk. One is used when the name of the entry is door10, door20, keyshut, or Zenshut. The other is used when the name of the entry is door12, keyS12, or ZenS12. The former is used for Dragon Roost Cavern (M_NewD2), Forbidden Woods (kindan), Tower of the Gods  (siren), and Ganon's Castle (GanonA through GanonN). The latter format is used for the Earth Temple (M_dai), and the Wind Temple (kaze).
+
+####Format 1 (doorx0, keyshut, Zenshut):
+````csharp
+/*0x00*/ string Name; //door10, door20, keyshut, or Zenshut
+/*0x08*/ byte Unknown1;
+/*0x09*/ byte Unknown2;
+/*0x0A*/ byte UnknownAndDoorType; //Hi nybble is unknown, lo nybble is the door's type.
+/*0x0B*/ byte SwitchID;
+/*0x0C*/ Vector3 Position;
+/*0x18*/ byte Unknown3;
+/*0x19*/ short YRotation;
+/*0x1B*/ byte Unknown4;
+/*0x1C*/ byte Unknown5;
+/*0x1D*/ byte Unknown6;
+/*0x1E*/ byte unknown7;
+/*0x1F*/ byte Unknown8;
+/*0x20*/ byte ScaleX; //Not functional?
+/*0x21*/ byte ScaleY; //Not functional?
+/*0x22*/ byte ScaleZ; //Not functional?
+/*0x23*/ byte Unknown9;
+````
+####Notes
+
+#####Door types:
+
+````csharp
+0	-	Normal door
+1	-	Boss door (Locked by default)
+2	-	Barred door
+3	-	Unknown
+4	-	Locked door
+````
+
+#####Switch ID:
+
+If SwitchID is 0xFF (-1), the door will act normally. Any other value will cause the door to be barred on the front side 
+(determined by YRotation) until a switch with that value is activated. Note that a door with a SwitchID value can be opened from the back side; a short cutscene where the bars drop over the door will play once Link walks through it. 
 
 ###TRES
 ***
