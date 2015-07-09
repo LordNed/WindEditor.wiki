@@ -28,6 +28,7 @@ Chunk List:
 * [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr) - Sets a camera behavior for certain events; points to a RARO or AROB entry
 * [Colo](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#colo) - Part of Environment Lighting
 * [DMAP](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#dmap) - Dungeon Map Properties
+* [DOOR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#door) - Doors
 * [EnvR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#envr) - Part of Environment Lighting
 * [EVNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#evnt) - Worldspace Events
 * [FILI](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#fili) - Room Properties
@@ -155,6 +156,9 @@ Second/time branch for environmental lighting.
 ````
 Settings for the dungeon maps accessed by pressing up on the D-pad.
 
+###DOOR
+***
+See [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr).
 
 ###EnvR
 ***
