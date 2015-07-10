@@ -232,22 +232,22 @@ Defines different floors for dungeon map purposes.
 /*0x1A*/ byte b;
 /*0x1B*/ byte padding;
 ````
-Defines a light source used for casting shadows.
+Defines a dynamic light source in the map. Does not cast shadows, only adds color to nearby objects within the radius.
 
 
 ###LGTV
 ***
 See [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght)
 
-Light source used to calculate the size and position of shadows.
-
+Uses the same structure as LGHT, but has a Radius of 1,1,1 and a color that is transparent white. Used to define where shadows should cast from in the scene.
 
 ###LBNK
 ***
 ````csharp
-//Not documented
+//0x01/1 bytes long
+/*0x00*/ byte Unknown;
 ````
-Null space?
+Only one byte in length, usually 0xFF but some maps have different amounts. May be related to which layer to load, ie: some form of layer remap table to load a different layer (of the 12) than the original layer index.
 
 
 ###MECO
