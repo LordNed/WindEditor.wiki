@@ -643,7 +643,6 @@ SCOB uses these fields to indicate scaling values for objects, but they don't ap
 /*0x1C*/ byte chestItem;
 /*0x1D*/ byte setFlag; //Set this flag when chest is opened
 /*0x1E*/ short padding;
-/*0x20*/ int padding2;
 ````
 
 Defines treasure chests on land.
