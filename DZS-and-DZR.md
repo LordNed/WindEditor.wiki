@@ -490,7 +490,8 @@ Short for SCalable OBject. Deals with objects that require trigger radii or scal
 /*0x04*/ float yCoord;
 /*0x08*/ float zCoord;
 /*0x0C*/ short yRot;
-/*0x0F*/ short unknown1;
+/*0x0E*/ byte ShipID;
+/*0x0F*/ byte Unknown;
 ````
 Defines spawn points for the King of Red Lions.
 
