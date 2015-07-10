@@ -543,7 +543,6 @@ This chunk defines the doors in a scene.
 /*0x0C*/ Vector3 Position;
 /*0x18*/ short RoomLoadingParams;
 /*0x1A*/ short YRotation;
-/*0x1B*/ byte Unknown4;
 /*0x1C*/ byte Arg1; //This is the name that the game gives it
 /*0x1D*/ byte ShipID; //0x3F is null
 /*0x1E*/ byte unknown7;
