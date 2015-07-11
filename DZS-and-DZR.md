@@ -522,7 +522,8 @@ Defines spawn points for the King of Red Lions.
 /*0x1A*/ byte padding;
 /*0x1B*/ byte padding;
 ````
-Defines ambient noises in a scene.
+Defines ambient noises in a scene. SoundID might be relative to the room in some way - code references:
+execute__8dEnvSe_cF, dPath_GetRoomPath__Fii, dEnvSe_getNearPathPos__FP4cXyzP4CxyzP5dPath, dPath_GetNextRoomPath__FP5dPathi. Seems to find the nearest Path.
 
 
 ###STAG
