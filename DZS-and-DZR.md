@@ -541,8 +541,20 @@ Defines ambient noises in a scene.
 /*0x11*/ byte unknown3;
 /*0x12*/ short drawRange;
 ````
-Defines settings for worldspaces.
+Defines settings for stages. Found in stage.dzs, only seen one per file. The various parameters listed above get more complicated (of course), below is a confusing outline of what masks were seen when using Dolphin Debugger, mostly incomplete.
 
+Bit masks for the short at 0xA:
+0000 0111 1111 1000
+
+Bit masks for the field at 0xC:
+0000 0000 0000 0111 1111 1111 0000 0000
+0000 0000 0000 0111 0000 0000 0000 0000 -
+0000 0000 0000 0000 1111 1111 0000 0000 - envcolor_init
+0000 0000 0000 0000 0000 0000 1111 1111 - SetSchBit
+
+Bit masks for the field at 0x10:
+0000 0000 1111 1111 0000 0000 0000 0000 - SetSchBit
+0000 0000 0000 0000 1111 1111 1111 1111 - View_Setup
 
 ###TGDR
 ***
