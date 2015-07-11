@@ -198,14 +198,25 @@ Definitions for the events within a scene.
 ***
 ````csharp
 //0x08/8 bytes long
-/*0x00*/ byte timeChange; //Determines if the Song of Passing works. Has different values, reason unknown
-/*0x01*/ byte wind; //Determines if the wind is blowing. Has different values, reason unknown
-/*0x02*/ byte unknown1; //Not the Tingle Tuner. Couldn't figure out what it could do
-/*0x03*/ byte lightingType; //value of 04 is normal, value of 05 darkens the room and puts a spotlight on Link, like in some rooms of the Savage Labyrinth or Dragon Roost Cavern
+/*0x00*/ int32 Parameters; // See Below
 /*0x04*/ float skyboxYOrigin; //Transformation of the skybox on the Y-axis compared to the worldspace's origin
 ````
-Room environment settings.
+Room environment settings. Game has this marked as "File List Info" for some reason, even though none of the contained things seem to have anything to do with File Lists. Only found in room.dzr, only 1 entry per .dzr seen so far.
 
+Masks for the parameters section were pulled from the Dolphin Debugger. Unknown why some bits are skipped. 
+
+0100 0000 0000 0000 0000 0000 0000 0000 - Mask for Can Play Song of Passing
+0001 1111 1110 0000 0000 0000 0000 0000 - Mask for Unknown 1
+0000 0000 0001 0000 0000 0000 0000 0000 - Mask for IsWeather
+0000 0000 0000 1100 0000 0000 0000 0000 - Mask for Wind Use Check
+0000 0000 0000 0000 0111 1111 1000 0000 - Mask for Draw Depth
+0000 0000 0000 0000 0000 0000 0111 1111 - Mask for Unknown 2
+
+Can play song of passing: AND by 0x40000000 and shift right 30 bits.
+Unknown: AND by 0x1FE00000 and shift right by 21 bits
+IsWeather: AND by 0x100000 and shift right by 20 bits
+Wind use check: AND by 0xC0000 and shift right by 18 bits
+Draw depth: AND by 0x7F80 and shift right by 7 bits
 
 ###FLOR
 ***
