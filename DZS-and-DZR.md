@@ -290,8 +290,7 @@ Defines the amount of memory to allocate for a room.
 /*0xA*/ byte roomNum;
 /*0xB*/ byte unknown1;
 ````
-Translates a room model to fit the collision mesh.
-
+Translates a room model to fit the collision mesh. Unknown1 may be a scalar multiplier for Water Height, as the calling function for dStage_stageDt_c::getMulti(const(void)) calls SetInf__25daSea_WaterHeightInfo, right after accessing it. It seems reasonable, I do think some areas of the sea have naturally higher wave heights all the time than others.
 
 ###PATH
 ***
