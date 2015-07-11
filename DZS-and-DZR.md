@@ -465,7 +465,7 @@ The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of t
 /*0xA*/ byte FadeType; //How the camera fades from the old room to the new room. Initialized to 0 and filled at runtime?
 /*0xB*/ byte padding;
 ````
-Defines the exits in a scene.
+Defines the exits in a scene. byte at 0x8 might be two 4 bit values, overworld has lots of values in the 100-105 range which seems awfully high. If split into two chunks, gives you two indexes in more sane ranges (0-10)
 
 
 ###SCOB
