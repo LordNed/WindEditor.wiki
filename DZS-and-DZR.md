@@ -127,8 +127,45 @@ Camera waypoints for the RCAM and CAMR chunks.
 /*0x12*/ byte padding;
 /*0x13*/ byte padding;
 ````
-Camera behavior during events.
+Camera behavior during events. The raroIndex variable is the "Arrow" in the map that the Camera will be positioned at (a point and rotation in space). cameraType defines the behavior of the camera once at this point. A probably fairly complete list of possible cameraType strings are as follows:
 
+"????"
+"Field"
+"Dungeon"
+"Plain"
+"DungeonDown"
+"DungeonUp"
+"DungeonCorner"
+"Jump"
+"DungeonWide"
+"Room"
+"FieldCushion"
+"OverLook"
+"Corridor"
+"Subject"
+"DungeonPassage"
+"Cliff"
+"Cliff2"
+
+Other types that may or may not be valid (seem to be specific-case use ones)
+"MajTower"
+"Boss01"
+"Boss02"
+"Gamoss"
+"MiniIsland"
+"Amoss"
+"Cafe"
+"P_Ganon1"
+"P_Ganon2"
+"WindBoss"
+"P_Ganon3"
+"G_BedRoom"
+"G_Roof"
+"G_BedRoom2"
+"Boss04"
+"WindHall"
+"BigBird"
+"DStairs"
 
 ###colo
 ***
