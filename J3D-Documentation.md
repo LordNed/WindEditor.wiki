@@ -493,7 +493,7 @@ Entries are made up of two components: BP commands and XF commands.
 #####BP Commands
 ````csharp
 //0x05/5 bytes long
-/*0x00*/ byte 0x61;
+/*0x00*/ byte 0x61; // From Dolphin: GX_LOAD_BP_REG
 /*0x01*/ byte tevRegisterID;
 /*0x02*/ byte value1;
 /*0x03*/ byte value2;
@@ -505,7 +505,7 @@ Each command begins with the identifier 0x61. This is followed by the TEV regist
 #####XF Commands
 ````csharp
 //Headers are 0x05/5 bytes long, data length is variable
-/*0x00*/ byte 0x10;
+/*0x00*/ byte 0x10; // From Dolphin: GX_LOAD_XF_REG
 /*0x01*/ short dataLengthMultiplier - 1;
 /*0x03*/ short xfRegisterID; //Not always valid?
 /*0x05*/ byte[] data; //dataLength = 4 * dataLengthMultiplier
