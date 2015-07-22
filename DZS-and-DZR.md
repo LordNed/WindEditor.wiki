@@ -555,7 +555,7 @@ Defines spawn points for the King of Red Lions.
 /*0x15*/ byte padding;
 /*0x16*/ byte unknown2; //typically FF, but Outset's entries have the room number, 0x2C, here
 /*0x17*/ byte soundID;
-/*0x18*/ byte soundRadius;
+/*0x18*/ byte soundRadius; // Appears to be an index into the RPAT array of path to follow.
 /*0x19*/ byte padding;
 /*0x1A*/ byte padding;
 /*0x1B*/ byte padding;
