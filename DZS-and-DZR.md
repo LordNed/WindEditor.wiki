@@ -334,10 +334,10 @@ Translates a room model to fit the collision mesh. Unknown1 may be a scalar mult
 ***
 ````csharp
 //0x0C/12 bytes long
-/*0x00*/ short numPoints; //Number of entries in this group
-/*0x02*/ short unknown1; //Can't tell what it does, we'll have to find out later
-/*0x04*/ byte unknown2; //Ditto
-/*0x05*/ byte unknown3; //Usually this is 00, but it can also be 01
+/*0x00*/ short NumPoints; //Number of entries in this group
+/*0x02*/ short AssociatedPathIndex;
+/*0x04*/ byte unknown2; //Not sure what it does. Seems to be either 0xFF, 0, or 1
+/*0x05*/ byte IsLoop; //Determines if the path is closed
 /*0x06*/ short padding;
 /*0x08*/ int firstEntryOffset; //Offset to the first entry of this group
 ````
