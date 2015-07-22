@@ -335,7 +335,7 @@ Translates a room model to fit the collision mesh. Unknown1 may be a scalar mult
 ````csharp
 //0x0C/12 bytes long
 /*0x00*/ short NumPoints; //Number of entries in this group
-/*0x02*/ short AssociatedPathIndex;
+/*0x02*/ short AssociatedPathIndex; // Index of the next RPAT in the series, appears paths can be made of severall, nonconsecuitive chunks
 /*0x04*/ byte unknown2; //Not sure what it does. Seems to be either 0xFF, 0, or 1
 /*0x05*/ byte IsLoop; //Determines if the path is closed
 /*0x06*/ short padding;
