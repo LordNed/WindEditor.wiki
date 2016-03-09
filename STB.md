@@ -3,11 +3,15 @@ The data that runs major cutscenes is stored in STB files.
 ###File Header
 ***
 ````csharp
-//Relevant data 0x0C /12 bytes long
-/*0x00*/ string magic; //"STB"
-/*0x04*/ int unknown1; //Always 0xFFFE0000
+//In total 0x20 /32 bytes long
+/*0x00*/ string magic; //"STB\0"
+/*0x02*/ short endianness; // BOM, 0xFEFF unless flipped endianness
+/*0x04*/ short unknown1;
 /*0x08*/ int fileSize;
 /*0x0C*/ int numObjects;
+/*0x10*/ string unknown2; // "jstudio\0", maybe name of program that created the file
+/*0x18*/ int unknown3;
+/*0x1C*/ int unknown4;
 ````
 
 ###Object Header
@@ -21,9 +25,17 @@ The data that runs major cutscenes is stored in STB files.
 NOTE: If nameSize is not a multiple of 4, there is padding after the null terminator of objectName to make up the extra space.
 
 ###JFVB Header
+Considered an object for `numObjects` purposes, the JFVB block differs from the other objects in that it doesn't have the above common object header.  Instead, it uses the following header:
+
 ***
 ````csharp
-//It's different from the other objects, but it's still considered an object nonetheless. To-Do
+/*0x00*/ int objectSize?;
+/*0x04*/ string objectType; // "JFVBFVB\0"
+//------
+/*0x0C*/ short endianness; // BOM
+/*0x0E*/ short unknown1;
+/*0x10*/ int objectSize2; // From `endianness` field to end-of-object
+/*0x14*/ int numBatches;
 ````
 
 ###Commands
