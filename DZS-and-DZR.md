@@ -243,18 +243,18 @@ Room environment settings. Game has this marked as "File List Info" for some rea
 
 Masks for the parameters section were pulled from the Dolphin Debugger. Unknown why some bits are skipped. 
 
-0100 0000 0000 0000 0000 0000 0000 0000 - Mask for Can Play Song of Passing
-0001 1111 1110 0000 0000 0000 0000 0000 - Mask for Unknown 1
-0000 0000 0001 0000 0000 0000 0000 0000 - Mask for IsWeather
-0000 0000 0000 1100 0000 0000 0000 0000 - Mask for Wind Use Check
-0000 0000 0000 0000 0111 1111 1000 0000 - Mask for Draw Depth
-0000 0000 0000 0000 0000 0000 0111 1111 - Mask for Unknown 2
+* 0100 0000 0000 0000 0000 0000 0000 0000 - Mask for Can Play Song of Passing
+* 0001 1111 1110 0000 0000 0000 0000 0000 - Mask for Unknown 1
+* 0000 0000 0001 0000 0000 0000 0000 0000 - Mask for IsWeather
+* 0000 0000 0000 1100 0000 0000 0000 0000 - Mask for Wind Use Check
+* 0000 0000 0000 0000 0111 1111 1000 0000 - Mask for Draw Depth
+* 0000 0000 0000 0000 0000 0000 0111 1111 - Mask for Unknown 2
 
-Can play song of passing: AND by 0x40000000 and shift right 30 bits.
-Unknown: AND by 0x1FE00000 and shift right by 21 bits
-IsWeather: AND by 0x100000 and shift right by 20 bits
-Wind use check: AND by 0xC0000 and shift right by 18 bits
-Draw depth: AND by 0x7F80 and shift right by 7 bits
+* Can play song of passing: AND by 0x40000000 and shift right 30 bits.
+* Unknown: AND by 0x1FE00000 and shift right by 21 bits
+* IsWeather: AND by 0x100000 and shift right by 20 bits
+* Wind use check: AND by 0xC0000 and shift right by 18 bits
+* Draw depth: AND by 0x7F80 and shift right by 7 bits
 
 ###FLOR
 ***
