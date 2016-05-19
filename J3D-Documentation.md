@@ -310,7 +310,7 @@ The MatrixTableOffset stores **ToDo: SectionCount amount?** an array of ushorts 
 0x6 0x2 MatrixDataOffset //Index to 'PacketCount' consecutive indexes
 0x8 0x2 PacketDataOffset //Index to first packet ('PacketCount' consecutive Indexes)
 0xA 0x2 Padding
-0xC 0x4 Unknown2 //Float, purpose unknown
+0xC 0x4 BoundingSphereRadius //Float, purpose unknown
 0x10 0x4 BBoxMinX //Bounding Box Min
 0x14 0x4 BBoxMinY
 0x18 0x4 BBoxMinZ
