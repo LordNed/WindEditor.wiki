@@ -35,11 +35,11 @@ Even if there is no SVR3 chunk, there is still a field of 0x10/16 null bytes bet
 /*0x0C*/ short keyframeEntryCount; //One for each bone in the model
 /*0x0E*/ short scaleFloatBankEntryCount;
 /*0x10*/ short rotationShortBankEntryCount;
-/*0x12*/ short transformFloatBankEntryCount;
+/*0x12*/ short translateFloatBankEntryCount;
 /*0x14*/ int keyframeEntriesOffset;
 /*0x18*/ int scaleFloatBankOffset;
 /*0x1C*/ int rotationShortBankOffset;
-/*0x20*/ int transformFloatBankOffset;
+/*0x20*/ int translateFloatBankOffset;
 ````
 
 ####Keyframe Entry
@@ -61,7 +61,7 @@ Key frame entries in BCKs are divided into nine parts:
 /*0x30*/ short[3] transZ;
 ````
 
-Each part handles the X, Y, or Z component of scaling, rotation, or transformation. The parts themselves are laid out like this:
+Each part handles the X, Y, or Z component of scaling, rotation, or translation. The parts themselves are laid out like this:
 
 ````csharp
 //0x6/6 bytes long
@@ -71,7 +71,7 @@ Each part handles the X, Y, or Z component of scaling, rotation, or transformati
 ````
 
 ####Data banks
-The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for transforming joints.
+The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for translating joints.
 
 ###BTK (Texture Animation)
 ***
