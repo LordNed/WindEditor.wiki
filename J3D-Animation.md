@@ -48,21 +48,22 @@ Key frame entries in BCKs are divided into nine parts:
 
 ````csharp
 //0x36/54 bytes long
-/*0x00*/ short[3] scaleX;
-/*0x06*/ short[3] rotX;
-/*0x0C*/ short[3] transX;
+/*0x00*/ Keyframe scaleX;
+/*0x06*/ Keyframe rotX;
+/*0x0C*/ Keyframe transX;
 
-/*0x12*/ short[3] scaleY;
-/*0x18*/ short[3] rotY;
+/*0x12*/ KeyframeContainer scaleY;
+/*0x18*/ Keyframe rotY;
 /*0x1E*/ short[3] transY;
 
-/*0x24*/ short[3] scaleZ;
-/*0x2A*/ short[3] rotZ;
-/*0x30*/ short[3] transZ;
+/*0x24*/ Keyframe scaleZ;
+/*0x2A*/ Keyframe rotZ;
+/*0x30*/ Keyframe transZ;
 ````
 
 Each part handles the X, Y, or Z component of scaling, rotation, or translation. The parts themselves are laid out like this:
 
+####Keyframe
 ````csharp
 //0x6/6 bytes long
 /*0x00*/ short keyframeCount; //Number of keyframes in this subentry
