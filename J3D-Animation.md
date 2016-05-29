@@ -4,7 +4,8 @@ This header is found at the beginning of all animation files.
 ````csharp
 //0x20/32 bytes long
 //Note: Strings are not null terminated
-/*0x00*/ string Magic; // "J3D" followed by a number, the filetype, and another number
+/*0x00*/ char[4] Magic; // "J3D" followed by a number, usually 1
+/*0x04*/ char[4] StudioType; // File type followed by a number, usually 1
 /*0x08*/ int fileSize;
 /*0x0C*/ int numChunks; //If numChunks == 2, then there is an SVR3 chunk before the actual data. See below
 ````
