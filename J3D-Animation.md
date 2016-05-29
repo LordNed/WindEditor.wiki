@@ -32,19 +32,19 @@ Even if there is no SVR3 chunk, there is still a field of 0x10/16 null bytes bet
 /*0x08*/ byte flag;
 /*0x09*/ byte angleMultiplier;
 /*0x0A*/ short animLength;
-/*0x0C*/ short keyframeEntryCount; //One for each bone in the model
+/*0x0C*/ short jointAnimationEntryCount; //One for each bone in the model
 /*0x0E*/ short scaleFloatBankEntryCount;
 /*0x10*/ short rotationShortBankEntryCount;
 /*0x12*/ short translateFloatBankEntryCount;
-/*0x14*/ int keyframeEntriesOffset;
+/*0x14*/ int jointAnimationEntriesOffset;
 /*0x18*/ int scaleFloatBankOffset;
 /*0x1C*/ int rotationShortBankOffset;
 /*0x20*/ int translateFloatBankOffset;
 ````
 
-####Keyframe Entry
+####Joint Animation
 
-Each bone in the target model has one Keyframe Entry. Keyframe Entries in BCKs are divided into nine parts:
+Each bone in the target model has one JointAnimation entry. JointAnimation entries in BCKs are divided into nine Keyframes:
 
 ````csharp
 //0x36/54 bytes long
@@ -61,7 +61,7 @@ Each bone in the target model has one Keyframe Entry. Keyframe Entries in BCKs a
 /*0x30*/ Keyframe transZ;
 ````
 
-Each part handles the X, Y, or Z component of scaling, rotation, or translation. The parts themselves are laid out like this:
+Each Keyframe handles the X, Y, or Z component of scaling, rotation, or translation. The Keyframes themselves are laid out like this:
 
 ####Keyframe
 ````csharp
