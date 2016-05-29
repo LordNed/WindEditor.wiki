@@ -44,7 +44,7 @@ Even if there is no SVR3 chunk, there is still a field of 0x10/16 null bytes bet
 
 ####Keyframe Entry
 
-Key frame entries in BCKs are divided into nine parts:
+Each bone in the target model has one Keyframe Entry. Keyframe Entries in BCKs are divided into nine parts:
 
 ````csharp
 //0x36/54 bytes long
@@ -52,9 +52,9 @@ Key frame entries in BCKs are divided into nine parts:
 /*0x06*/ Keyframe rotX;
 /*0x0C*/ Keyframe transX;
 
-/*0x12*/ KeyframeContainer scaleY;
+/*0x12*/ Keyframe scaleY;
 /*0x18*/ Keyframe rotY;
-/*0x1E*/ short[3] transY;
+/*0x1E*/ Keyframe transY;
 
 /*0x24*/ Keyframe scaleZ;
 /*0x2A*/ Keyframe rotZ;
