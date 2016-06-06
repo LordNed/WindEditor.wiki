@@ -74,7 +74,7 @@ Each Keyframe handles the X, Y, or Z component of scaling, rotation, or translat
 ####Data banks
 The float and short banks are made up of their respective data types, but they follow a common structure.
 
-Each bank begins with a default value - 1.0f for scale, 0 for rotation, and 0.0f for translation. This value does not have the structure outlined below - it is only the value. After this default value, the entries in the bank follow this format:
+Each bank begins with a default value: 1.0f for scale, 0 for rotation, and 0.0f for translation. This value does not have the structure outlined below - it is only the value. After this default value, the entries in the bank follow this format:
 
 ####Databank
 ````csharp
