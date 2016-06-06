@@ -84,7 +84,7 @@ var Value;
 var Tangent;
 ````
 
-The decision whether to read Time/Value/Tangent instead of just Value can be made by looking at the Keyframe. *If it has a frame count of 1 and an index of 0, then it will use the default value at the beginning of the bank.*
+The decision whether to read Time/Value/Tangent instead of just Value can be made by looking at the Keyframe. **If it has a frame count of 1 and an index of 0, then it will use the default value at the beginning of the bank.**
 
 ###BTK (Texture Animation)
 ***
