@@ -72,7 +72,19 @@ Each Keyframe handles the X, Y, or Z component of scaling, rotation, or translat
 ````
 
 ####Data banks
-The float banks and the short banks consist only of floats and shorts. The first float bank contains scaling values. The short bank stores rotation values, and the second float bank contains coordinates for translating joints.
+The float and short banks are made up of their respective data types, but they follow a common structure.
+
+Each bank begins with a default value - 1.0f for scale, 0 for rotation, and 0.0f for translation. This value does not have the structure outlined below - it is only the value. After this default value, the entries in the bank follow this format:
+
+####Databank
+````csharp
+//DataType.Length * 3 bytes long
+var Time;
+var Value;
+var Tangent;
+````
+
+The decision whether to read Time/Value/Tangent instead of just Value can be made by looking at the Keyframe. *If it has a frame count of 1 and an index of 0, then it will use the default value at the beginning of the bank.*
 
 ###BTK (Texture Animation)
 ***
