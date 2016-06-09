@@ -163,7 +163,7 @@ It is currently unclear as to whether these are actual matrices for indirect tex
 
 The databanks appear very similar to those used in the BCK format. Scaling and translation data use floats, while rotation data uses shorts (int16).
 
-There is an active investigation into BTK's implementation of the databanks to make sure there are no key differences.
+However, unlike the databanks used in BCK, the data stored does not appear to have a specific format - that is, there is no timestamp or tangent data. Each bank stores only the values used for animation.
 
 ###BRK (TEV Register Animation)
 ***
