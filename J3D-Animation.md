@@ -89,7 +89,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 ###BTK (Texture Animation)
 ***
 
-####TTK Header
+####TTK1 Header
 ````csharp
 // 0x60/96 bytes long
 /*0x00*/ char[4] Magic_TTK1;
@@ -164,6 +164,52 @@ It is currently unclear as to whether these are actual matrices for indirect tex
 The databanks appear very similar to those used in the BCK format. Scaling and translation data use floats, while rotation data uses shorts (int16).
 
 However, unlike the databanks used in BCK, the data stored does not appear to have a specific format - that is, there is no timestamp or tangent data. Each bank stores only the values used for animation.
+
+###BTP (Facial Animation/Texture Swap)
+***
+
+####TPT1 Header
+````csharp
+// 0x20/32 bytes long
+/*0x00*/ char[4] Magic_TPT1;
+/*0x04*/ int TPT1Size;
+/*0x08*/ byte Flag; // Assuming from BCK/BTP
+/*0x09*/ byte AngleMultiplier; // Assuming from BCK/BTP. Probably not used
+/*0x0A*/ short AnimationLength; // Can be zero, probably because Facial Animation entries specify their own length
+/*0x0C*/ short FacialAnimationEntryCount;
+/*0x0E*/ short Unknown2;
+/*0x10*/ int FacialAnimationEntriesOffset;
+/*0x14*/ int TextureIndexBankOffset;
+/*0x18*/ int RemapTableOffset; // Possibly? Not sure.
+/*0x1C*/ int StringTableOffset;
+````
+
+#####Facial Animation
+
+Each material specified in the string table has one Facial Animation entry. The entry is laid out like this:
+
+````csharp
+// 8 bytes long
+/*0x00*/ short FrameCount; // Number of frames in the anim
+/*0x02*/ short FirstIndexOffset; // Index of the first texture index in the texture index bank
+/*0x04*/ short Unknown1; // Always 0x00FF?
+/*0x06*/ short Unknown2; // Always 0xFFFF?
+````
+
+#####Texture Index Bank
+
+The texture index bank is a bank of shorts. It appears to specify what texture the material should use for every
+frame in the animation. Althought it is not confirmed, it is assumed that the indexes refer to the texture remap
+table used in the model's material data.
+
+#####Remap Table (?)
+
+A remap table is usually included right before a string table. Whether the data here is a remap table has yet
+to be confirmed.
+
+#####String Table
+
+For information on the string table, see [here](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#string-table-header).
 
 ###BRK (TEV Register Animation)
 ***
