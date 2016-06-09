@@ -90,6 +90,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 ***
 
 ####TTK Header
+````csharp
 // 0x60/96 bytes long
 /*0x00*/ char[4] Magic_TTK1;
 /*0x04*/ int TTK1Size;
@@ -108,6 +109,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 /*0x28*/ int ScaleFloatBankOffset;
 /*0x2C*/ int RotationShortBankOffset;
 /*0x30*/ int TranslationFloatBankOffset;
+````
 
 ####Texture Animation
 
