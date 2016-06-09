@@ -90,35 +90,71 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 ***
 
 ####TTK Header
+// 0x60/96 bytes long
+/*0x00*/ char[4] Magic_TTK1;
+/*0x04*/ int TTK1Size;
+/*0x08*/ byte Flag; // Assuming from ANK1!
+/*0x09*/ byte AngleMultiplier; // Assuming from ANK1!
+/*0x0A*/ short AnimLength;
+/*0x0C*/ short TextureAnimationEntryCount; // 3 for each material???
+/*0x0E*/ short ScaleBankCount;
+/*0x10*/ short RotationBankCount;
+/*0x12*/ short TranslationBankCount;
+/*0x14*/ int TextureAnimationEntriesOffset;
+/*0x18*/ int RemapTableOffset;
+/*0x1C*/ int StringTableOffset;
+/*0x20*/ int TextureIndexTableOffset;
+/*0x24*/ int IndirectTexturingMatrixOffset; // Maybe? It looks very similar.
+/*0x28*/ int ScaleFloatBankOffset;
+/*0x2C*/ int RotationShortBankOffset;
+/*0x30*/ int TranslationFloatBankOffset;
+
+####Texture Animation
+
+Each texture specified in the string table has three Texture Animations associated with it. There are, in turn,
+three Keyframes within each Texture Animation:
+
 ````csharp
-//0x34/52 bytes long, with 0x2C/44 bytes of padding after it
-/*0x00*/ string "TTK1";
-/*0x04*/ int ttk1Size;
-/*0x08*/ byte flag;
-/*0x09*/ byte unknownb1;
-/*0x0A*/ short animLength;
-/*0x0C*/ short keyframeEntryCount;
-/*0x0E*/ short scaleFloatBankEntryCount;
-/*0x10*/ short rotationShortBankEntryCount;
-/*0x12*/ short transformFloatBankEntryCount;
-/*0x14*/ int keyframeEntriesOffset;
-/*0x18*/ int materialIdsOffset; //Just shorts that count from 0 up to the number of materials - 1
-/*0x1C*/ int materialStringTableOffset;
-/*0x20*/ int texIndexOffset; //The texture in each material that is being animated. One short for each material
-/*0x24*/ int unknownSection2Offset; //Tex matrix weights?
-/*0x28*/ int scaleFloatBankOffset;
-/*0x2C*/ int rotationShortBankOffset;
-/*0x30*/ int transformFloatBankOffset;
+// 0x36/54 bytes long
+/*0x00*/ Keyframe ScaleU;
+/*0x06*/ Keyframe RotationU;
+/*0x09*/ Keyframe TransU;
+
+/*0x12*/ Keyframe ScaleV;
+/*0x18*/ Keyframe RotationV;
+/*0x1E*/ Keyframe TransV;
+
+/*0x24*/ Keyframe ScaleW; // Used?
+/*0x2A*/ Keyframe RotationW; // Used??
+/*0x1E*/ Keyframe TransW; // Used?
 ````
 
-####Keyframe Entry
-BTK keyframe entries have three parts:
+Each Keyframe handles the scaling, rotation, or translation of the texture along the U, V, or W axes. Currently,
+it is unknown whether W is actually used or if it is a placeholder for the Z components present in the bone animation
+format, BCK.
+
+In addition, it is likely that only one of these axes provides a rotation component for the whole texture.
+
+Each Keyframe is stored like this:
+
+#####Keyframe
 ````csharp
-//0x12/18 bytes long
-/*0x00*/ short[3] scale;
-/*0x06*/ short[3] rotation;
-/*0x0C*/ short[3] transformation;
+// 6 bytes long
+/*0x00*/ short ComponentCount; // Number of components in this keyframe
+/*0x02*/ short FirstComponentOffset; // Offset of the first component
+/*0x04*/ short UnknownShort; // ¯\_(ツ)_/¯
 ````
+
+####String Table and Texture Index Table
+
+The string table and the texture index table work together to specify what texture in what material to operate on.
+The string table gives the **name of the material**, and the texture index table gives the **index of the texture
+within that material**.
+
+In order to get the texture index for any given material, simply use the material's index when accessing the texture
+index table.
+
+For information on the string table, see [here](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#string-table-header).
 
 ###BRK (TEV Register Animation)
 ***
