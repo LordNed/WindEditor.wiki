@@ -71,7 +71,7 @@ Each Keyframe handles the X, Y, or Z component of scaling, rotation, or translat
 /*0x04*/ short unknownShort; //Either 0 or 1
 ````
 
-####Data banks
+####Databanks
 The float and short banks are made up of their respective data types, but they follow a common structure.
 
 Each bank begins with a default value: 1.0f for scale, 0 for rotation, and 0.0f for translation. This value does not have the structure outlined below - it is only the value. After this default value, the entries in the bank follow this format:
@@ -148,7 +148,20 @@ within that material**.
 In order to get the texture index for any given material, simply use the material's index when accessing the texture
 index table.
 
+#####String Table
 For information on the string table, see [here](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#string-table-header).
+
+#####Texture Index Table
+
+The texture index table is simply an array of bytes, where each byte is the index of a texture. It is padded to the nearest 4 bytes.
+
+####Indirect Texturing Matrices (?)
+
+It is currently unclear as to whether these are actual matrices for indirect texturing. They are very similar to those found in the material data proper. They may override the manipulated texture's indirect matrices when used.
+
+####Databanks
+
+The databanks appear very similar to those used in the BCK format. There is an active investigation into BTK's implementation of the databanks to make sure there are no key differences.
 
 ###BRK (TEV Register Animation)
 ***
