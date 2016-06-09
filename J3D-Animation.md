@@ -117,18 +117,10 @@ Each texture specified in the string table has three Texture Animations associat
 three Keyframes within each Texture Animation:
 
 ````csharp
-// 0x36/54 bytes long
-/*0x00*/ Keyframe ScaleU;
-/*0x06*/ Keyframe RotationU;
-/*0x09*/ Keyframe TransU;
-
-/*0x12*/ Keyframe ScaleV;
-/*0x18*/ Keyframe RotationV;
-/*0x1E*/ Keyframe TransV;
-
-/*0x24*/ Keyframe ScaleW; // Used?
-/*0x2A*/ Keyframe RotationW; // Used??
-/*0x1E*/ Keyframe TransW; // Used?
+// 6 bytes long
+/*0x00*/ Keyframe Scale;
+/*0x06*/ Keyframe Rotation;
+/*0x09*/ Keyframe Translation;
 ````
 
 Each Keyframe handles the scaling, rotation, or translation of the texture along the U, V, or W axes. Currently,
