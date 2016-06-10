@@ -105,7 +105,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 /*0x18*/ int RemapTableOffset;
 /*0x1C*/ int StringTableOffset;
 /*0x20*/ int TextureIndexTableOffset;
-/*0x24*/ int IndirectTexturingMatrixOffset; // Maybe? It looks very similar.
+/*0x24*/ int TextureCenterTableOffset; // Maybe? It looks very similar.
 /*0x28*/ int ScaleFloatBankOffset;
 /*0x2C*/ int RotationShortBankOffset;
 /*0x30*/ int TranslationFloatBankOffset;
@@ -155,9 +155,9 @@ For information on the string table, see [here](https://github.com/LordNed/WindE
 
 The texture index table is simply an array of bytes, where each byte is the index of a texture. It is padded to the nearest 4 bytes.
 
-####Indirect Texturing Matrices (?)
+####Texture Center Table
 
-It is currently unclear as to whether these are actual matrices for indirect texturing. They are very similar to those found in the material data proper. They may override the manipulated texture's indirect matrices when used.
+There is one vector 3 (three floats to represent U, V, and W) for each texture that is manipulated in the animation. This vector represents the center point of the image.
 
 ####Databanks
 
