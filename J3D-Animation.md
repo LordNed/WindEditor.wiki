@@ -1,3 +1,10 @@
+* [Standard Header](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#standard-header)
+* [BCK (Bone Animation)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#BCK-bone-animation)
+* [BTK (Texture Animation)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#btk-texture-animation)
+* [BTP (Facial Animation/Texture Swap)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#btp-facial-animation-texture-swap)
+* [BRK (TEV Register Animation)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#brk-tev-register-animation)
+* [BMT (Alternate Materials)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#bmt-alternate-materials)
+
 ###Standard Header
 ***
 This header is found at the beginning of all animation files.
