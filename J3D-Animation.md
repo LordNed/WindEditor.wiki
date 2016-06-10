@@ -125,6 +125,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 Each texture specified in the string table has **three** Texture Animations associated with it. There are, in turn,
 three Keyframes within each Texture Animation:
 
+#####Texture Animation
 ````csharp
 // 0x12/18 bytes long bytes long
 /*0x00*/ Keyframe Scale;
