@@ -1,3 +1,5 @@
+This page describes some of the animation formats used on the BMD and BDL model files.
+
 * [Standard Header](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#standard-header)
 * [BCK (Bone Animation)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#bck-bone-animation)
 * [BTK (Texture Animation)](https://github.com/LordNed/WindEditor/wiki/J3D-Animation#btk-texture-animation)
