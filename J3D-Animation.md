@@ -97,7 +97,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 /*0x08*/ byte Flag; // Assuming from ANK1!
 /*0x09*/ byte AngleMultiplier; // Assuming from ANK1!
 /*0x0A*/ short AnimLength;
-/*0x0C*/ short TextureAnimationEntryCount; // 3 for each material???
+/*0x0C*/ short TextureAnimationEntryCount; // 3 for each material
 /*0x0E*/ short ScaleBankCount;
 /*0x10*/ short RotationBankCount;
 /*0x12*/ short TranslationBankCount;
@@ -105,7 +105,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 /*0x18*/ int RemapTableOffset;
 /*0x1C*/ int StringTableOffset;
 /*0x20*/ int TextureIndexTableOffset;
-/*0x24*/ int TextureCenterTableOffset; // Maybe? It looks very similar.
+/*0x24*/ int TextureCenterTableOffset;
 /*0x28*/ int ScaleFloatBankOffset;
 /*0x2C*/ int RotationShortBankOffset;
 /*0x30*/ int TranslationFloatBankOffset;
@@ -113,7 +113,7 @@ The decision whether to read Time/Value/Tangent instead of just Value can be mad
 
 ####Texture Animation
 
-Each texture specified in the string table has three Texture Animations associated with it. There are, in turn,
+Each texture specified in the string table has **three** Texture Animations associated with it. There are, in turn,
 three Keyframes within each Texture Animation:
 
 ````csharp
