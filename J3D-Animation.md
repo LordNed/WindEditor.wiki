@@ -165,6 +165,8 @@ For information on the string table, see [here](https://github.com/LordNed/WindE
 
 The texture index table is simply an array of bytes, where each byte is the index of a texture. It is padded to the nearest 4 bytes.
 
+There is one texture for each material in the string table.
+
 ####Texture Center Table
 
 There is one vector 3 (three floats to represent U, V, and W) for each texture that is manipulated in the animation. This vector represents the center point of the image.
