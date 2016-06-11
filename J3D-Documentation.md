@@ -543,13 +543,13 @@ There is a byte per entry here. The byte is typically 01 or 04.
 ---
 ####TEX1Header
 ```csharp
-//Total Size 0x14/20 Bytes
-0x0 0x4 Type //'TEX1'
-0x4 0x4 ChunkSize //Total bytes of chunk
-0x8 0x2 TextureCount; //Number of textures
-0xA 0x2 Padding? (Usually 0xFFFF)
-0xC 0x4 TextureHeaderOffset //TextureCount bti image headers are stored here. Relative to TEX1Header start.
-0x10 0x4 StringTableOffset //Stores one filename for each texture. Relative to TEX1Header start.
+//0x14/20 bytes long
+/*0x00*/ char[4] Magic_TEX1; //'TEX1'
+/*0x04*/ int ChunkSize; //Total bytes of chunk
+/*0x08*/ short TextureCount; //Number of textures
+/*0x0A*/ short Padding; (Usually 0xFFFF)
+/*0x0C*/ int TextureHeaderOffset; //TextureCount bti image headers are stored here. Relative to TEX1Header start.
+/*0x10*/ int StringTableOffset; //Stores one filename for each texture. Relative to TEX1Header start.
 ```
 **ToDo: Put the BTI Image format into its own Wiki article.**
 Best documentation of this can be found in the source code for "BinaryTextureImage.cs" right now. 
