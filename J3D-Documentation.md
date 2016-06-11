@@ -382,39 +382,39 @@ public enum PrimitiveTypes
 ````csharp
 //0x84/132 bytes long
 /*0x00*/ string "MAT3";
-/*0x04*/ int sectionSize;
-/*0x08*/ short numMaterials;
-/*0x0A*/ short padding1;
-/*0x0C*/ int materialsOffset; //MaterialInitData
-/*0x10*/ int materialIndexOffset;
-/*0x14*/ int stringTableOffset; //No name
-/*0x18*/ int indirectTexturingOffset; //IndIntData
-/*0x1C*/ int gxCullModeOffset;
-/*0x20*/ int gxColorOffset;
-/*0x24*/ int colorChanNum; //Presumed (UC)
-/*0x28*/ int colorChanInfoOffset;
-/*0x2C*/ int gxColor2Offset;
-/*0x30*/ int lightInfoOffset;
-/*0x34*/ int texGenNumber; //Presumed (UC)
-/*0x38*/ int texCoordInfoOffset;
-/*0x3C*/ int texCoordInfo2Offset; //Not always set?
-/*0x40*/ int texMatrixInfoOffset;
-/*0x44*/ int texMatrix2InfoOffset; //Not always set?
-/*0x48*/ int texTableOffset;
-/*0x4C*/ int tevOrderInfoOffset;
-/*0x50*/ int gxColorS10Offset;
-/*0x54*/ int gxColor3Offset; 
-/*0x58*/ int tevStageNumInfoOffset; //Presumed (UC)
-/*0x5C*/ int tevStageInfoOffset;
-/*0x60*/ int tevSwapModeInfoOffset; 
-/*0x64*/ int tevSwapModeTableInfoOffset;
-/*0x68*/ int fogInfoOffset;
-/*0x6C*/ int alphaCompInfoOffset;
-/*0x70*/ int blendInfoOffset;
-/*0x74*/ int zModeInfoOffset;
-/*0x78*/ int zCompareInfoOffset; //Presumed (UC)
-/*0x7C*/ int ditherInfoOffset; //Presumed (UC)
-/*0x80*/ int nbtScaleInfoOffset;
+/*0x04*/ int SectionSize;
+/*0x08*/ short NumMaterials;
+/*0x0A*/ short Padding1;
+/*0x0C*/ int MaterialEntryDataOffset;
+/*0x10*/ int MaterialRemapTableOffset;
+/*0x14*/ int StringTableOffset;
+/*0x18*/ int IndirectTexturingInfoOffset;
+/*0x1C*/ int CullModeInfoOffset;
+/*0x20*/ int MaterialColorsOffset;
+/*0x24*/ int NumColorChannelsOffset; //Presumed (UC)
+/*0x28*/ int ColorChannelInfoOffset;
+/*0x2C*/ int AmbientColorsOffset;
+/*0x30*/ int LightInfoOffset;
+/*0x34*/ int NumTexGensOffset; //Presumed (UC)
+/*0x38*/ int TexGenInfoOffset;
+/*0x3C*/ int PostTexGenInfoOffset; //Not always set?
+/*0x40*/ int TexMatrixInfoOffset;
+/*0x44*/ int PostTexMatrixInfoOffset; //Not always set?
+/*0x48*/ int TextureRemapTable;
+/*0x4C*/ int TevOrderInfoOffset;
+/*0x50*/ int TevColorsOffset;
+/*0x54*/ int TevKonstColorsOffset; 
+/*0x58*/ int NumTevStagesOffset; //Presumed (UC)
+/*0x5C*/ int TevStageInfoOffset;
+/*0x60*/ int TevSwapModeInfoOffset; 
+/*0x64*/ int TevSwapModeTableInfoOffset;
+/*0x68*/ int FogInfoOffset;
+/*0x6C*/ int AlphaCompareInfoOffset;
+/*0x70*/ int BlendModeInfoOffset;
+/*0x74*/ int ZModeInfoOffset;
+/*0x78*/ int ZCompareInfoOffset; //Presumed (UC)
+/*0x7C*/ int DitherInfoOffset; //Presumed (UC)
+/*0x80*/ int NBTScaleInfoOffset;
 ````
 
 ####Material Entry
@@ -452,22 +452,6 @@ public enum PrimitiveTypes
 /*0x000*/ short BlendModeIndex;
 /*0x000*/ short Unknown1;
 ````
-
-**Resource Dump:**
-https://dl.dropboxusercontent.com/u/813382/WindEditor/bmd2bdl.py
-https://dl.dropboxusercontent.com/u/813382/WindEditor/gx.py
-https://dl.dropboxusercontent.com/u/813382/WindEditor/mat3.py
-https://dl.dropboxusercontent.com/u/813382/WindEditor/mdl3.py
-http://www.amnoid.de/gc/bmd.txt
-http://kuribo64.net/?page=thread&id=532
-http://kuribo64.net/?page=post&id=19231
-http://kuribo64.net/?page=post&id=19907 
-https://github.com/lesterwm/WindWaker/blob/master/BMDRead/mat3.cpp 
-
-/* Game Cube Rendering Info */
-http://hitmen.c02.at/files/yagcd/yagcd/chap5.html#sec5.11
-https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPMemory.h
-https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/BPStructs.cpp
 
 ##MDL3 Chunk
 ---
