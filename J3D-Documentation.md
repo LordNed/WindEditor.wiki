@@ -551,35 +551,3 @@ There is a byte per entry here. The byte is typically 01 or 04.
 /*0x0C*/ int TextureHeaderOffset; //TextureCount bti image headers are stored here. Relative to TEX1Header start.
 /*0x10*/ int StringTableOffset; //Stores one filename for each texture. Relative to TEX1Header start.
 ```
-**ToDo: Put the BTI Image format into its own Wiki article.**
-Best documentation of this can be found in the source code for "BinaryTextureImage.cs" right now. 
-####BTITextureHeader
-```csharp
-//Total Size 
-0x0 0x1 Format //Data Format, seems to match tpl's format (see yagcd)?
-0x1 0x1 Unknown1
-0x2 0x2 Width //Width of texture
-0x4 0x2 Height //Height of texture
-0x6 0x1 WrapS //0 = clamp to edge, 1 = repeat, 2 = mirror
-0x7 0x1 WrapT //Above
-0x8 0x1 Unknown2
-0x9 0x1 PaletteFormat //Matches TPL palette format (see yagcd)?
-0xA 0x2 PaletteEntryCount //Number of Palettes
-0xC 0x2 PaletteOffset //Offsets relative to start of BTITextureHeader
-0xE 0x4 Unknown3
-0x12 0x2 Unknown4 //Probably two U8s, first is 5 or 1, second 1 most of the time
-0x14 0x2 Unknown5 //0 most of the time, sometimes 0x10, 0x18, 0x20, 0x28
-0x16 0x1 MipmapCount //How many mipmaps
-0x17 0x1 Unknown6
-0x18 0x2 Unknown7
-0x1A 0x4 DataOffset //Relative to BTITextureHeader. Image Data
-//Some of the unknown data may be related to render state (lod bias, min/mag filter, etc.?)
-```
-Some .bti files are Yaz0-compressed, they will need to be uncompressed before usage. A BTI file stores a single image and zero or more mipmaps. The file starts with a BTITextureHeader (used in the TEX1 section of BMD/BDL/JPA)
-
-**ToDo:** These BTI images look like the same thing as every other nintendo game (yay!). There's a btidump.exe written by thakis which can dump bti, but looks like creation of BTI may be possible through [CTools](https://code.google.com/p/ctoolswii/source/browse/#svn%2Ftrunk%2FImageTool). BTIs are parsed in ImageTool/Bti/BtiImage.cs, and they're spawned from a copy of ImageTool/Resources/FormatNewBti.bti
-
-This should probably get scraped for Wiki knowledge + tool inclusion in WE.
-
-**ToDo:** Palette data can come from here: http://wiki.tockdom.com/wiki/BTI_%28File_Format%29
-**ToDo:** Image format data (layout of ImageData) can come from here: http://wiki.tockdom.com/wiki/Image_Formats
