@@ -21,7 +21,7 @@ The known chunk types are as follows:
 ---
 ####FileHeader
 ```csharp
-//Total Size: 0x20 / 32 Bytes 
+// 0x20/32 bytes long 
 /*0x00*/ char[4] Magic_J3Dx;
 /*0x04*/ char[4] ModelType; //'BMD3' (models), 'BDL4' (models), 'jpa1' (particles), 'bck1' (animations), etc.
 /*0x08*/ int FileSize; //Total size of file in bytes
