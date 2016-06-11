@@ -455,7 +455,7 @@ public enum PrimitiveTypes
 
 ##MDL3 Chunk
 ---
-MDL3 is only found in BDL models. It is the only difference between BMD and BDL; without it, a BDL file can function exactly like a BMD file.
+MDL3 is only found in BDL models. It is the only major difference between BMD and BDL; if this chunk is removed, the header of the file is changed from J3D2BDL4 to J3D2BMD3, and the ChunkCount is changed from 9 to 8, a BDL file can function exactly like a BMD file.
 
 MDL3 contains pre-compiled GX commands to speed up rendering time.
 
