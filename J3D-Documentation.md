@@ -22,11 +22,11 @@ The known chunk types are as follows:
 ####FileHeader
 ```csharp
 //Total Size: 0x20 / 32 Bytes 
-0x0 0x4 Magic //'J3D1', 'J3D2', etc.
-0x4 0x4 Type //'BMD3' (models), 'BDL4' (models), 'jpa1' (particles), 'bck1' (animations), etc.
-0x8 0x4 FileSize //Total size of file in bytes
-0xC 0x4 ChunkCount //Number of Chunks that follow
-0x10 0x10 Padding //Unused tag + FF
+/*0x00*/ char[4] Magic_J3Dx;
+/*0x04*/ char[4] ModelType; //'BMD3' (models), 'BDL4' (models), 'jpa1' (particles), 'bck1' (animations), etc.
+/*0x08*/ int FileSize; //Total size of file in bytes
+/*0x0C*/ int ChunkCount; //Number of Chunks that follow
+/*0x10*/ byte[16] Padding; //Unused tag "SVR3" + FF
 ```
 The `FileHeader` specifies the total file size of the BMD/J3D file as well as how many chunks follow the header.
 
