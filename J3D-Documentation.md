@@ -419,30 +419,36 @@ public enum PrimitiveTypes
 
 ####Material Entry
 ````csharp
-/*0x000*/ byte unknown1; //Read by patched material, always 1?
-/*0x001*/ byte unknown2; //Mostly 0, sometimes 2
-/*0x002*/ short padding1; //Always 0?
-/*0x004*/ short indirectTexturingIndex;
-/*0x006*/ short cullModeIndex;
-/*0x008*/ short[2] ambColorIndex;
-/*0x00C*/ short[4] chanControlIndex;
-/*0x014*/ short[2] matColorIndex;
-/*0x018*/ short[8] lightingIndex;
-/*0x028*/ short[8] texCoordIndex;
-/*0x038*/ short[8] texCoord2Index;
-/*0x048*/ short[8] texMatrixIndex;
-/*0x058*/ short[16] texMatrix2Index;
-/*0x084*/ short[8] texIndex;
-/*0x094*/ short[4] tevConstantColorIndex;
-/*0x09C*/ byte[16] constColorSel;
-/*0x0AC*/ byte[16] constAlphaSel;
-/*0x0BC*/ short[16] tevOrderIndex;
-/*0x0DC*/ short[4] tevColorIndex;
-/*0x0E4*/ short[16] tevStageInfoIndex;
-/*0x104*/ short[16] tevSwapModeInfoIndex;
-/*0x124*/ short[4] tevSwapModeTableInfoIndex;
-
-/*0x12C*/ short[16] unverifiedIndices;
+/*0x000*/ byte Flag; //Read by patched material, always 1?
+/*0x001*/ byte CullModeIndex; //Mostly 0, sometimes 2
+/*0x002*/ byte NumChannelControls; //Always 0?
+/*0x004*/ byte NumTexGens;
+/*0x006*/ byte NumTevStages;
+/*0x008*/ byte ZCompLocIndex;
+/*0x00C*/ byte ZModeIndex;
+/*0x014*/ byte DitherIndex;
+/*0x018*/ short[2] MaterialColorIndexes;
+/*0x028*/ short[4] ChannelControlIndexes;
+/*0x038*/ short[2] AmbientColorIndexes;
+/*0x048*/ short[8] LightColorIndexes;
+/*0x058*/ short[8] TexGen1Indexes;
+/*0x084*/ short[8] TexGen2Indexes;
+/*0x094*/ short[10] TexMatrix1Indexes;
+/*0x09C*/ short[20] TexMatrix2Indexes;
+/*0x0AC*/ short[8] TextureIndexes;
+/*0x0BC*/ short[4] TevKonstColorIndexes;
+/*0x0DC*/ byte[16] TevKonstColorSels;
+/*0x0E4*/ byte[16] TevKonstAlphaSels;
+/*0x104*/ short[16] TevOrderInfoIndexes;
+/*0x124*/ short[4] TevColorIndexes;
+/*0x000*/ short[16] TevStageInfoIndexes;
+/*0x000*/ short[16] TevSwapModesInfoIndexes;
+/*0x000*/ short[4] TevSwapModeTablesIndexes;
+/*0x000*/ short[12] UnknownIndexes;
+/*0x000*/ short FogInfoIndex;
+/*0x000*/ short AlphaCompareIndex;
+/*0x000*/ short BlendModeIndex;
+/*0x000*/ short Unknown1;
 ````
 
 **Resource Dump:**
