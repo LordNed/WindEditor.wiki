@@ -419,22 +419,24 @@ public enum PrimitiveTypes
 
 ####Material Entry
 ````csharp
+// 0x14C/332 bytes long
+// These offsets are wrong. They will be fixed at a later date.
 /*0x000*/ byte Flag; //Read by patched material, always 1?
-/*0x001*/ byte CullModeIndex; //Mostly 0, sometimes 2
-/*0x002*/ byte NumChannelControls; //Always 0?
-/*0x004*/ byte NumTexGens;
-/*0x006*/ byte NumTevStages;
-/*0x008*/ byte ZCompLocIndex;
-/*0x00C*/ byte ZModeIndex;
-/*0x014*/ byte DitherIndex;
-/*0x018*/ short[2] MaterialColorIndexes;
-/*0x028*/ short[4] ChannelControlIndexes;
-/*0x038*/ short[2] AmbientColorIndexes;
-/*0x048*/ short[8] LightColorIndexes;
-/*0x058*/ short[8] TexGen1Indexes;
-/*0x084*/ short[8] TexGen2Indexes;
-/*0x094*/ short[10] TexMatrix1Indexes;
-/*0x09C*/ short[20] TexMatrix2Indexes;
+/*0x001*/ byte CullModeIndex;
+/*0x002*/ byte NumColorChannelControlsIndex;
+/*0x003*/ byte NumTexGensIndex;
+/*0x004*/ byte NumTevStagesIndex;
+/*0x005*/ byte ZCompLocIndex;
+/*0x006*/ byte ZModeIndex;
+/*0x007*/ byte DitherIndex;
+/*0x008*/ short[2] MaterialColorIndexes;
+/*0x00C*/ short[4] ColorChannelControlIndexes;
+/*0x014*/ short[2] AmbientColorIndexes;
+/*0x024*/ short[8] LightColorIndexes;
+/*0x034*/ short[8] TexGenInfoIndexes;
+/*0x044*/ short[8] PostTexGenInfoIndexes;
+/*0x058*/ short[10] TexMatrixIndexes;
+/*0x09C*/ short[20] PostTexMatrixIndexes;
 /*0x0AC*/ short[8] TextureIndexes;
 /*0x0BC*/ short[4] TevKonstColorIndexes;
 /*0x0DC*/ byte[16] TevKonstColorSels;
