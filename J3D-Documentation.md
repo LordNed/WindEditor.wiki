@@ -34,14 +34,14 @@ The `FileHeader` specifies the total file size of the BMD/J3D file as well as ho
 ---
 ####INF1Header
 ```csharp
-//Total Size: 0x18/24 Bytes
-0x00 0x4 Type //'INF1'
-0x04 0x4 ChunkSize //Total bytes of chunk
-0x06 0x2 Unknown1 //0 for BDL, 01 for BMD
-0x08 0x2 Padding
-0x0C 0x4 Unknown2 //Values between 0-30 seen. Not always unique
-0x10 0x4 VertexCount //Number of vertexes in VTX1 section
-0x14 0x4 HierarchyDataOffset //Offset from start of INF1 Chunk
+// 0x18/24 bytes long
+/*0x00*/ char[4] Magic_INF1;
+/*0x04*/ int ChunkSize; //Total bytes of chunk
+/*0x06*/ short Unknown1; //0 for BDL, 01 for BMD
+/*0x08*/ short Padding;
+/*0x0C*/ int PacketCount;
+/*0x10*/ int VertexCount; //Number of vertexes in VTX1 section
+/*0x14*/ int HierarchyDataOffset; //Offset from start of INF1 Chunk
 ```
 
 The INF1 Chunk starts out with a `INF1Header` that defines general information about the model and the offset (`DataOffset`) to the `HierarchyData` array (which immediately proceeds the file header in practice).
