@@ -21,9 +21,8 @@ Binary Texture Image, or BTI, is an image format used in many Nintendo games. It
 /*0x16*/ short Unknown2; //0 most of the time, sometimes 0x10, 0x18, 0x20, 0x28
 /*0x18*/ byte MipmapCount; //How many mipmaps
 /*0x19*/ byte unknown3;
-/*0x1A*/ byte LodBias;
-/*0x1B*/ short Unknown7
-/*0x1D*/ int DataOffset //Relative to BTITextureHeader. Image Data
+/*0x1A*/ short LodBias;
+/*0x1C*/ int DataOffset //Relative to BTITextureHeader. Image Data
 //Some of the unknown data may be related to render state (lod bias, min/mag filter, etc.?)
 ```
 Some .bti files are Yaz0-compressed, they will need to be uncompressed before usage. A BTI file stores a single image and zero or more mipmaps. The file starts with a BTITextureHeader (used in the TEX1 section of BMD/BDL/JPA)
