@@ -391,20 +391,20 @@ public enum PrimitiveTypes
 /*0x18*/ int IndirectTexturingInfoOffset;
 /*0x1C*/ int CullModeInfoOffset;
 /*0x20*/ int MaterialColorsOffset;
-/*0x24*/ int NumColorChannelsOffset; //Presumed (UC)
+/*0x24*/ int NumColorChannelsOffset;
 /*0x28*/ int ColorChannelInfoOffset;
 /*0x2C*/ int AmbientColorsOffset;
 /*0x30*/ int LightInfoOffset;
-/*0x34*/ int NumTexGensOffset; //Presumed (UC)
+/*0x34*/ int NumTexGensOffset;
 /*0x38*/ int TexGenInfoOffset;
-/*0x3C*/ int PostTexGenInfoOffset; //Not always set?
+/*0x3C*/ int PostTexGenInfoOffset;
 /*0x40*/ int TexMatrixInfoOffset;
-/*0x44*/ int PostTexMatrixInfoOffset; //Not always set?
-/*0x48*/ int TextureRemapTable;
+/*0x44*/ int PostTexMatrixInfoOffset;
+/*0x48*/ int TextureRemapTableOffset;
 /*0x4C*/ int TevOrderInfoOffset;
 /*0x50*/ int TevColorsOffset;
 /*0x54*/ int TevKonstColorsOffset; 
-/*0x58*/ int NumTevStagesOffset; //Presumed (UC)
+/*0x58*/ int NumTevStagesOffset;
 /*0x5C*/ int TevStageInfoOffset;
 /*0x60*/ int TevSwapModeInfoOffset; 
 /*0x64*/ int TevSwapModeTableInfoOffset;
@@ -412,8 +412,8 @@ public enum PrimitiveTypes
 /*0x6C*/ int AlphaCompareInfoOffset;
 /*0x70*/ int BlendModeInfoOffset;
 /*0x74*/ int ZModeInfoOffset;
-/*0x78*/ int ZCompareInfoOffset; //Presumed (UC)
-/*0x7C*/ int DitherInfoOffset; //Presumed (UC)
+/*0x78*/ int ZCompareInfoOffset;
+/*0x7C*/ int DitherInfoOffset;
 /*0x80*/ int NBTScaleInfoOffset;
 ````
 
@@ -455,7 +455,10 @@ public enum PrimitiveTypes
 
 ##MDL3 Chunk
 ---
-MDL3 is found only in BDL files. Among the data stored here are Bypass commands that directly edit the TEV registers.
+MDL3 is only found in BDL models. It is the only difference between BMD and BDL; without it, a BDL file can function exactly like a BMD file.
+
+MDL3 contains pre-compiled GX commands to speed up rendering time.
+
 ####MDL3 Header
 ````csharp
 //0x24/36 bytes long
