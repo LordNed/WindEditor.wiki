@@ -2,7 +2,7 @@ The BMD and BDL 3D model format is used in several Nintendo games, including *Th
 
 The chunks and many fields within the chunks are padded to a 32-byte boundary with the string *This is padding data to align*.
 
-**Table of Contents**
+##Table of Contents
 * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header)
 * [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#scenegraph-inf1)
  * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-1)
