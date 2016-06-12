@@ -54,28 +54,35 @@ It begins with a header, which includes the chunk's magic, the chunk's size, the
 /*0x14*/ int HierarchyDataOffset; //Offset from start of INF1 Chunk
 ```
 
-Immediately following the header is the hierarchy data, stored in an array of HierarchyData structs. The specific number of structs is not specified in the format. To load the correct number of structs, you will have to load four bytes at a time until you hit one that has a Type value of 0. An accurate approximation of the number of structs in the array cannot be made based on the ChunkSize due to the padding that may or may not exist at the end of a struct.
+Immediately following the header is the hierarchy data, stored in an array of HierarchyData structs.
+
+The specific number of structs is not specified in the format. To load the correct number of structs, you will have to load four bytes at a time until you hit one that has a Type value of 0.
+
+An accurate approximation of the number of structs in the array cannot be made based on the chunk size alone due to the fact that chunks are padded to the nearest 32-bytes. Thus, the chunk size minus the size of the chunk's header does not necessarily reflect the size of the array in bytes.
 
 ###HierarchyData
 ```csharp
 // 0x4/4 bytes long
-/*0x00*/ short Type //See HierarchyDataTypes below
+/*0x00*/ HierarchyDataTypes Type //See HierarchyDataTypes below
 /*0x02*/ short Index //Index into Joint, Material, or Shape table.
 ```
-Possible values for Type have been outlined below.
+
+The enum for HierarchyDataTypes is defined below.
 
 #### Hierarchy Data Types
+
 ```csharp
 public enum HierarchyDataTypes : ushort
 {
     Finish = 0x0, //Terminator
-    NewNode = 0x01, //Hierarchy down (insert node), new child
-    EndNode = 0x02, //Hierarchy up, close child
-    Joint = 0x10, //
+    NewNode = 0x01, // Hierarchy down (insert node), new child
+    EndNode = 0x02, // Hierarchy up, close child
+    Joint = 0x10,
     Material = 0x11,
-    Shape = 0x12, //ie Batch
+    Shape = 0x12, // Batch
 }
 ```
+
 ##VTX1 Chunk
 ---
 ####VTX1Header
