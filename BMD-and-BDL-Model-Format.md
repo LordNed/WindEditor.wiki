@@ -148,7 +148,7 @@ public enum DataTypesAlt
 
 For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexDataOffsets` offset. You don't need to know how many coords/normals/colors/texCoords are stored because these arrays are indexed by tristrips in the `SHP1Header` section.
 
-##EVP1 Chunk
+##Skinning Envelopes (EVP1)
 ---
 ####EVP1Header
 ````csharp
@@ -226,9 +226,10 @@ If IsPartiallyWeighted is true, the element in the index array that shares its i
 // 0x2/2 bytes long
 /*0x00*/ short index;
 ```
-For every bool in the weight bools section above that is false, there is an index to a bone in this section. For every bool in the weight bools section above that is true, there is an index to an EVP1 element. It appears that the isWeighted == true bools and indexes are stored twice. The reason for this is unknown.
 
-##JNT1 Chunk
+For every bool in the weight bools section above that is true, there is an index to an EVP1 element. It appears that the IsPartiallyWeighted == true bools and indexes are stored twice. The reason for this is unknown.
+
+##Joint Data (JNT1)
 ---
 ####JNT1Header
 ```csharp
