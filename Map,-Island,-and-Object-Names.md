@@ -3,9 +3,9 @@ This page converts the internal names of maps, islands, and objects into either 
 ###Levels
 ***
 
-The Worldspace name is the name of the area's folder in res/Stage.
+The scene name is the name of the area's folder in *res/Stage*.
 
-| Worldspace Name | In-Game Name |
+| Scene Name | In-Game Name |
 | :---: | :---:|
 | MiniKaz | Cavern in Fire Mountain |
 | MiniHyo | Cavern on Ice Ring Isle |
@@ -50,7 +50,7 @@ The Worldspace name is the name of the area's folder in res/Stage.
 ###Islands
 ***
 
-These are found in res/Stage/Sea.
+These are found at *res/Stage/Sea*.
 
 | Room Number | In-Game Name |
 | :---: | :---:|
@@ -107,7 +107,7 @@ These are found in res/Stage/Sea.
 ###Objects
 ***
 
-These object names are for the archives found in res/Object. These may not reflect the names used by the DZR/DZS files to spawn them into a map.
+These object names are for the archives found at *res/Object*. These may not reflect the names used by the DZR/DZS files to spawn them into a map.
 
 | Object Name | Description |
 | :---: | :---:|
@@ -118,6 +118,7 @@ These object names are for the archives found in res/Object. These may not refle
 | Gnd | Ganondorf |
 | Bst | Gohdan |
 | Bdk | Helmaroc King |
+| Btk | Gohma |
 | bb | Kargaroc |
 | bk | Bokoblin |
 | kui | Grappling Hook targets, Tower of the Gods Bell |
