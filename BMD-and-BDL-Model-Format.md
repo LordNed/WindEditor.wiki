@@ -10,7 +10,7 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
    * [Hierarchy Data Types](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#hierarchy-data-types)
 * [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#vtx1-chunk)
 * [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#evp1-chunk)
-* [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#drw1-chunk)
+* [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#weight-check-data-drw1)
  * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-4)
  * [Partial Weight Array](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#partial-weight-array)
  * [Index Array](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#index-array)
