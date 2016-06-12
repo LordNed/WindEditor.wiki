@@ -1,18 +1,14 @@
 Welcome to the WindEditor wiki! Here, we aim to document the structure of the data that runs The Legend of Zelda: The Wind Waker.
 
-Here are the documents we currently have:
-
-> * [Actor/Rel Lists](https://github.com/LordNed/WindEditor/wiki/Actor-and-Rel-Lists)
-> * [Background music](https://github.com/LordNed/WindEditor/wiki/Background-Music)
-> * [DZB](https://github.com/LordNed/WindEditor/wiki/DZB) - Collision data
-> * [DZR and DZS](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) - Entity settings for maps
-> * [event_list](https://github.com/LordNed/WindEditor/wiki/event_list.dat) - Event data
-> * [STB](https://github.com/LordNed/WindEditor/wiki/STB) - Cutscenes
-> * [Wind Waker songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs) - Inputs for song recognition
-
-Here are the documents we would LIKE to have, but don't:
-
-> * BTK - Texture animation
+##Table of Contents
+* [Actor/Rel Lists](https://github.com/LordNed/WindEditor/wiki/Actor-and-Rel-Lists)
+* [BMD/BDL Model Format](https://github.com/LordNed/WindEditor/wiki/Actor-and-Rel-Lists)
+* [Background music](https://github.com/LordNed/WindEditor/wiki/Background-Music)
+* [DZB](https://github.com/LordNed/WindEditor/wiki/DZB) - Collision data
+* [DZR and DZS](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR) - Entity settings for maps
+* [event_list](https://github.com/LordNed/WindEditor/wiki/event_list.dat) - Event data
+* [STB](https://github.com/LordNed/WindEditor/wiki/STB) - Cutscenes
+* [Wind Waker songs](https://github.com/LordNed/WindEditor/wiki/Wind-Waker-Songs) - Inputs for song recognition
 
 Here're some other bits and pieces:
 > * [DZR/DZS editor status](https://github.com/LordNed/WindEditor/wiki/Property-Editor-Status)
