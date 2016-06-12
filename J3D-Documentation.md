@@ -1,4 +1,6 @@
-The BDL/BMD file format is used in several Nintendo games (Wind Waker, Double Dash, Sunshine, etc.) to store model data. The file itself consists of a header and then various "Chunks", each of which start with a 4 byte string ('Tag') and the size of the chunk itself. The end of a chunk is padded to 32 byte alignment and filled with the following text: "This is padding data to align [...]". This padding is accounted for in the ChunkHeader's `ChunkSize` variable.
+The BMD and BDL 3D model format is used in several Nintendo games, including *The Legend of Zelda: The Wind Waker*, *Mario Kart: Double Dash!!*, and *Super Mario Sunshine*. The format consists of a header followed by several "chunks." Each chunk is identified by a four-character magic and contributes to one aspect of the model, such as material data or joint data.
+
+The chunks and many fields within the chunks are padded to a 32-byte boundary with the string *This is padding data to align*.
 
 **Table of Contents**
 * [Header](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#header)
