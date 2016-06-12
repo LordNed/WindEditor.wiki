@@ -2,15 +2,15 @@ The BDL/BMD file format is used in several Nintendo games (Wind Waker, Double Da
 
 **Table of Contents**
 * [Header](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#header)
-* [INF1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#inf1-chunk) - "Info" - Overall vertex count, defines joint hierarchy
-* [VTX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vtx1-chunk) - "Vertex" - Stores vertex arrays for positions, normals, colors, tex coords, etc. Also stores how these data types are stored ("Vertex Formats")
-* [EVP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk) - "Envelopes" - Vertex weights for skinning
-* [DRW1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#drw1-chunk) - "Draw" - Stores which matrices are weighted, and which are used directory. (Skeletal Animation data)
-* [JNT1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#jnt1-chunk) - "Joints" - Stores the models joints (position, scale, rotation, etc.)
-* [SHP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk) - "Shape" - Stores face information for the model.
-* [MAT3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk) - "Material" - Stores materials (Render settings)
-* [TEX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk) - "Texture" - Stores texture images.
-* [MDL3](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk) - "Model" - Bypass commands and other to-be-identified data.
+* [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#inf1-chunk)
+* [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vtx1-chunk)
+* [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk)
+* [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#drw1-chunk)
+* [Skeleton Data (JNT1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#jnt1-chunk)
+* [Geometry Data (SHP1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk)
+* [Material Data (MAT3)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk)
+* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk)
+* [Pre-Compiled Material Data (MDL3)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk)
 
 ## Header
 ---
