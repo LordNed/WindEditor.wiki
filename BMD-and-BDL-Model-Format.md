@@ -3,7 +3,7 @@ The BMD and BDL 3D model format is used in several Nintendo games, including *Th
 The chunks and many fields within the chunks are padded to a 32-byte boundary with the string *This is padding data to align*.
 
 **Table of Contents**
-* [Header](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#header)
+* [Header](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#scenegraph-inf1)
 * [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#inf1-chunk)
 * [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vtx1-chunk)
 * [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk)
@@ -32,8 +32,9 @@ The dummy chunk has a magic of 'SVR3' and consists of an array of 12 bytes. Thes
 /*0x10*/ byte[16] Padding; //Unused tag "SVR3" + FF
 ```
 
-##INF1 Chunk
+##Scenegraph (INF1)
 ---
+
 ####INF1Header
 ```csharp
 // 0x18/24 bytes long
