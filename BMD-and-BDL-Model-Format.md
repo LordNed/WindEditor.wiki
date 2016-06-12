@@ -17,6 +17,7 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 * [Pre-Compiled Material Data (MDL3)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#mdl3-chunk)
 * [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#texture-data-tex1)
  * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-9)
+ * [Images](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#images)
 
 ## Header
 ---
@@ -580,4 +581,4 @@ The header consists of the magic, the chunk size, the number of textures, the of
 
 ###Images
 
-The images are stored in the [BTI format](https://github.com/LordNed/WindEditor/wiki/Binary-Texture-Image-BTI), but with a slight quirk. All of the images' headers are stored after the header, one after another. After the last header, the image data that corresponds to each header flows uninterrupted to the end of the chunk.
+The images are stored in the [BTI format](https://github.com/LordNed/WindEditor/wiki/Binary-Texture-Image-(BTI)), but with a slight quirk. All of the images' headers are stored after the header, one after another. After the last header, the image data that corresponds to each header flows uninterrupted to the end of the chunk.
