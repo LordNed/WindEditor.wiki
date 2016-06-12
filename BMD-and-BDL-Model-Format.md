@@ -3,16 +3,16 @@ The BMD and BDL 3D model format is used in several Nintendo games, including *Th
 The chunks and many fields within the chunks are padded to a 32-byte boundary with the string *This is padding data to align*.
 
 **Table of Contents**
-* [Header](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#scenegraph-inf1)
-* [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#inf1-chunk)
-* [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vtx1-chunk)
-* [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk)
-* [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#drw1-chunk)
-* [Skeleton Data (JNT1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#jnt1-chunk)
-* [Geometry Data (SHP1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk)
-* [Material Data (MAT3)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk)
-* [Pre-Compiled Material Data (MDL3)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk)
-* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk)
+* [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header)
+* [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#scenegraph-inf1)
+* [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#vtx1-chunk)
+* [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#evp1-chunk)
+* [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#drw1-chunk)
+* [Skeleton Data (JNT1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#jnt1-chunk)
+* [Geometry Data (SHP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#shp1-chunk)
+* [Material Data (MAT3)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#mat3-chunk)
+* [Pre-Compiled Material Data (MDL3)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#mdl3-chunk)
+* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#tex1-chunk)
 
 ## Header
 ---
