@@ -16,16 +16,23 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 
 ## Header
 ---
-####FileHeader
+
+The format's header consists of a four-character magic, a four-character model type, the file size, the number of chunks within the file, and a 16-byte "dummy" chunk.
+
+The magic for the header in models is 'J3D2', though some animation files use 'J3D1'.
+
+The model type is, in the vast majority of situations, the file type followed by a version number. Because of this, for model files, it is either BMD3 (for BMD files) or BDL4 (for BDL files).
+
+The "dummy" chunk has a magic of 'SVR3', and consists of an array of 12 bytes. These bytes are almost always -1. SVR3 is thought to be a form of padding for the header due to this lack of valid information.
+
 ```csharp
 // 0x20/32 bytes long 
 /*0x00*/ char[4] Magic_J3Dx;
-/*0x04*/ char[4] ModelType; //'BMD3' (models), 'BDL4' (models), 'jpa1' (particles), 'bck1' (animations), etc.
-/*0x08*/ int FileSize; //Total size of file in bytes
-/*0x0C*/ int ChunkCount; //Number of Chunks that follow
+/*0x04*/ char[4] ModelType; // BMD3 for BMD files, BDL4 for BDL files
+/*0x08*/ int FileSize;
+/*0x0C*/ int ChunkCount;
 /*0x10*/ byte[16] Padding; //Unused tag "SVR3" + FF
 ```
-The `FileHeader` specifies the total file size of the BMD/J3D file as well as how many chunks follow the header.
 
 ##INF1 Chunk
 ---
