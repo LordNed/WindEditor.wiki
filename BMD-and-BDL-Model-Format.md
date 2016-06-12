@@ -11,6 +11,9 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 * [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#vtx1-chunk)
 * [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#evp1-chunk)
 * [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#drw1-chunk)
+ * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-4)
+ * [Partial Weight Array](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#partial-weight-array)
+ * [Index Array](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#index-array)
 * [Skeleton Data (JNT1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#jnt1-chunk)
 * [Geometry Data (SHP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#shp1-chunk)
 * [Material Data (MAT3)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#mat3-chunk)
@@ -187,29 +190,36 @@ The entries in this section are the scale values for a bone's influence on the v
 ```
 These are the bone matrices, and as such, there is always one entry per bone. They define how each vertex is transformed from its original position in relation to the bone. They are 3x4 matrices.
 
-##DRW1 Chunk
+##Weight Check Data (DRW1)
 ---
-####DRW1Header
+
+This chunk helps the geometry determine if it is partially weighted or not. It consists of a header followed by the partial weight array and an index array.
+
+###Header
+
+The header is made up of the magic, the chunk size, the number of boolean values in the boolean array, the offset to the partial weight array, and the offset to the index array.
+
 ```csharp
 // 0x14/20 bytes long
 /*0x00*/ char[4] Magic_DRW1; // 'DRW1'
 /*0x04*/ int ChunkSize;
 /*0x08*/ short NumElements;
 /*0x0A*/ short Padding1;
-/*0x0C*/ int WeightBoolsOffset;
+/*0x0C*/ int PartialWeightArrayOffset;
 /*0x10*/ int IndexArrayOffset;
 ```
 
-A vertex references a bool in this chunk. Depending on the value of the bool, something happens.
+###Partial Weight Array
 
-####Weight Bools
+This is an array of boolean values.
+
 ```csharp
 // 0x1/1 byte long
 /*0x00*/ bool IsPartiallyWeighted;
 ```
-If isWeighted == false, the element in the index array that shares its index with the index of this bool is the index of a bone, and the vertex that referenced this bool moves 1:1 with the bone.
+If IsPartiallyWeighted is false, the element in the index array that shares its index with the index of this bool is the index of a bone, and the vertex that referenced this bool moves 1:1 with the bone.
 
-If isWeighted == true, the element in the index array that shares its index with the index of this bool is the index of an EVP1 index array element. See the EVP1 chunk documentation for more information.
+If IsPartiallyWeighted is true, the element in the index array that shares its index with the index of this bool is the index of an [EVP1](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#skinning-envelopes-evp1) index array element.
 
 ####Index Array
 ```csharp
