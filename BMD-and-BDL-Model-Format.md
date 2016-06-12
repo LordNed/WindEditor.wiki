@@ -11,8 +11,8 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 * [Skeleton Data (JNT1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#jnt1-chunk)
 * [Geometry Data (SHP1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#shp1-chunk)
 * [Material Data (MAT3)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mat3-chunk)
-* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk)
 * [Pre-Compiled Material Data (MDL3)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#mdl3-chunk)
+* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#tex1-chunk)
 
 ## Header
 ---
