@@ -50,9 +50,9 @@ Immediately following this is an array of `HierarchyData`'s. The specific number
 
 ####HierarchyData
 ```csharp
-//Total Size: 0x4 / 4 Bytes
-0x0 0x2 Type //See HierarchyDataTypes below
-0x2 0x2 Index //Index into Joint, Material, or Shape table.
+// 0x4/4 bytes long
+/*0x00*/ short Type //See HierarchyDataTypes below
+/*0x02*/ short Index //Index into Joint, Material, or Shape table.
 ```
 Possible values for Type have been outlined below.
 
@@ -71,22 +71,22 @@ public enum HierarchyDataTypes : ushort
 ---
 ####VTX1Header
 ```csharp
-//Total Size: 0x40/64 Bytes
-0x0 0x4 Type //'VTX1'
-0x4 0x4 ChunkSize //Total bytes of chunk
-0x8 0x4 VertexFormatOffset //Offset to VertexFormats from VTX1 chunk start.
-0xC-0x34 * VertexDataOffsets //13 offsets to Vertex data. 0 if no data. Relative to VTX1Header start.
+// 0x40/64 bytes long
+/*0x00*/ char[4] Magic_VTX1; //'VTX1'
+/*0x04*/ int ChunkSize; //Total bytes of chunk
+/*0x08*/ int VertexFormatOffset; //Offset to VertexFormats from VTX1 chunk start.
+/*0x0C*/ int[13] VertexDataOffsets; //13 offsets to Vertex data. 0 if no data. Relative to VTX1Header start.
 ```
 Positioned at the VertexFormatOffset is an array of `VertexFormatOffset`s. The count of these is not specified in the file (and determination via ChunkSize is not possible). Instead, load `VertexFormat`s until one with an ArrayType of NullAttr (0xFF) is found.
 
 ####VertexFormat
 ```csharp
-//Total Size: 0x10/16 Bytes
-0x0 0x4 ArrayType //Defines what type of VertexFormat this is (See below)
-0x4 0x4 ComponentCount //Meaning depends on DataType (see gx.h: "CompCount")
-0x8 0x4 DataType //What type of data is stored (See below)
-0xC 0x1 DecimalPoint //Number of mantissa bits for fixed point numbers (position of decimal point)
-0xD 0x3 Padding
+// 0x10/16 bytes long
+/*0x00*/ int ArrayType; //Defines what type of VertexFormat this is (See below)
+/*0x04*/ int ComponentCount; //Meaning depends on DataType (see gx.h: "CompCount")
+/*0x08*/ int DataType; //What type of data is stored (See below)
+/*0x0C*/ byte DecimalPoint; //Number of mantissa bits for fixed point numbers (position of decimal point)
+/*0x0D*/ byte[3] Padding;
 ```
 
 Below are possible values for the `ArrayType` variable.
@@ -128,7 +128,7 @@ For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexData
 ---
 ####EVP1Header
 ````csharp
-//0x1C/28 bytes long
+// 0x1C/28 bytes long
 /*0x00*/ string "EVP1";
 /*0x04*/ int chunkSize;
 /*0x08*/ short numIndexes;
@@ -142,7 +142,7 @@ For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexData
 
 ####Index Count Array
 ```csharp
-//0x01/1 bytes long
+// 0x01/1 bytes long
 /*0x00*/ byte numBones;
 ```
 This gives the number of bones that influence the desired vertex. The index of this count is the index of the vertex's data in the index data array. Therefore, to get the offset into the index data array of the indexes for the desired vertex, you must add up all of the previous counts and multiply the result by 2.
@@ -155,14 +155,14 @@ This holds the indexes of the bone matrices that the desired vertex belongs to.
 
 ####Weights
 ````csharp
-//0x4/4 bytes long
+// 0x4/4 bytes long
 /*0x00*/ float weight;
 ````
 The entries in this section are the scale values for a bone's influence on the vertex. It appears that each index in the vertex's index array takes a weight based on the index's **own** index. For instance, if a vertex has two bone matrix indexes with indexes into the index data array at 3 and 4, those bone matrices will be scaled by weights 3 and 4.
 
 ####Bone Matrices
 ```csharp
-//0x30/48 bytes long
+// 0x30/48 bytes long
 ```
 These are the bone matrices, and as such, there is always one entry per bone. They define how each vertex is transformed from its original position in relation to the bone. They are 3x4 matrices.
 
@@ -170,7 +170,7 @@ These are the bone matrices, and as such, there is always one entry per bone. Th
 ---
 ####DRW1Header
 ```csharp
-//0x14/20 bytes long
+// 0x14/20 bytes long
 /*0x00*/ string "DRW1";
 /*0x04*/ int chunkSize;
 /*0x08*/ short numElements;
@@ -183,7 +183,7 @@ A vertex references a bool in this chunk. Depending on the value of the bool, so
 
 ####Weight Bools
 ```csharp
-//0x1/1 byte long
+// 0x1/1 byte long
 /*0x00*/ bool isWeighted; //one byte
 ```
 If isWeighted == false, the element in the index array that shares its index with the index of this bool is the index of a bone, and the vertex that referenced this bool moves 1:1 with the bone.
@@ -192,7 +192,7 @@ If isWeighted == true, the element in the index array that shares its index with
 
 ####Index Array
 ```csharp
-//0x2/2 bytes long
+// 0x2/2 bytes long
 /*0x00*/ short index;
 ```
 For every bool in the weight bools section above that is false, there is an index to a bone in this section. For every bool in the weight bools section above that is true, there is an index to an EVP1 element. It appears that the isWeighted == true bools and indexes are stored twice. The reason for this is unknown.
@@ -201,64 +201,64 @@ For every bool in the weight bools section above that is false, there is an inde
 ---
 ####JNT1Header
 ```csharp
-//Total Size 0x18/24 Bytes
-0x0 0x4 Type //'JNT1'
-0x4 0x4 ChunkSize //Total bytes of chunk
-0x8 0x2 SectionCount //How many joints there are
-0xA 0x2 Padding
-0xC 0x4 JointEntryOffset //Relative to JNT1Header start
-0x10 0x4 StringIdTable //There are SectionCount ushorts at this point.
-0x14 0x4 StringTableOffset //Names of Joints
+// 0x18/24 bytes long
+/*0x00*/ char[4] Magic_JNT1; //'JNT1'
+/*0x04*/ int ChunkSize; //Total bytes of chunk
+/*0x08*/ short SectionCount; //How many joints there are
+/*0x0A*/ short Padding;
+/*0x0C*/ int JointEntryOffset; //Relative to JNT1Header start
+/*0x10*/ int StringIdTable; //There are SectionCount ushorts at this point.
+/*0x14*/ int StringTableOffset; //Names of Joints
 ```
 
 The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. This is followed by an the UnknownOffset data which is always the numbers 0 to (count -1) (in that order). It may be a index-to-stringtable-index map, or it may be something [similar to DZB's strange section](https://github.com/LordNed/WindEditor/wiki/DZB#spatial-list).
 
 ####JointEntry
 ```csharp
-//Total Size 0x40/64 Bytes
-0x0 0x2 Unknown1 //Always 0, 1 or 2
-0x2 0x2 Padding //0x00FF in Mario, not always in Zelda
-0x4 0x4 ScaleX
-0x8 0x4 ScaleY
-0xC 0x4 ScaleZ
-0x10 0x2 RotationX //-32768 = -180 deg, 32767 = 180 deg. float degrees = ((float)rotShort * 180.0f) / 32767.0f;
-0x12 0x2 RotationY
-0x14 0x2 RotationZ
-0x16 0x2 Padding
-0x18 0x4 TranslationX
-0x1C 0x4 TranslationY
-0x20 0x4 TranslationZ
-0x24 0x4 Unknown2 // Bounding Sphere Radius
-0x28 0x4 BBoxMinX // Bounding Box Min
-0x2C 0x4 BBoxMinY
-0x30 0x4 BBoxMinZ
-0x34 0x4 BBoxMaxX // Bounding Box Max
-0x38 0x4 BBoxMaxY
-0x3C 0x4 BBoxMaxZ
+// 0x40/64 bytes long
+/*0x00*/ short Unknown1; //Always 0, 1 or 2
+/*0x02*/ short Padding; //0x00FF in Mario, not always in Zelda
+/*0x04*/ float ScaleX;
+/*0x08*/ float ScaleY;
+/*0x0C*/ float ScaleZ;
+/*0x10*/ short RotationX; //-32768 = -180 deg, 32767 = 180 deg. float degrees = ((float)rotShort * 180.0f) / 32767.0f;
+/*0x12*/ short RotationY;
+/*0x14*/ short RotationZ;
+/*0x16*/ short Padding;
+/*0x18*/ float TranslationX;
+/*0x1C*/ float TranslationY;
+/*0x20*/ float TranslationZ;
+/*0x24*/ float BoundingSphereRadius;
+/*0x28*/ float BBoxMinX;
+/*0x2C*/ float BBoxMinY;
+/*0x30*/ float BBoxMinZ;
+/*0x34*/ float BBoxMaxX;
+/*0x38*/ float BBoxMaxY;
+/*0x3C*/ float BBoxMaxZ;
 ```
 
 ####StringIdTable
 ```csharp
-//Total Size 0x2/2 Bytes
-0x0 0x2 StringIndex //Index into a string
+// 0x2/2 bytes long
+/*0x00*/ short StringIndex; //Index into a string
 ```
 
 This one is rather curious too. There's as many entries in the table as there are number of strings in the string table (which also matches the `SectionCount` of how many joints there are). They seem to increment from 0 to SectionCount-1 in order, without fail.
 
 ####String Table Header
 ```csharp
-//Total Size 0x4/4 Bytes
-0x0 0x2 NumEntries //Number of strings in table
-0x2 0x2 Padding
+// 0x4/4 bytes long
+/*0x00*/ short NumEntries; //Number of strings in table
+/*0x02*/ short Padding;
 ```
 
 Immediately following the `StringTableHeader` is `NumEntries` count of `StringTableData`'s.
 
 ####StringTableData
 ```csharp
-//Total Size 0x4/4 Bytes
-0x0 0x2 Hash // Hash of the string at StringOffset, see code below
-0x2 0x2 StringOffset //Offset from StringTableHeader to string.
+// 0x4/4 bytes long
+/*0x00*/ short Hash // Hash of the string at StringOffset, see code below
+/*0x02*/ short StringOffset //Offset from StringTableHeader to string.
 ```
 Finally, following the StringTableData is `NumEntries` number of null-terminated strings.
 
@@ -282,19 +282,19 @@ ushort calculateHash(string target)
 ---
 ####SHP1Header
 ```csharp
-//Total Size 0x2C/44 Bytes
-0x0 0x4 Type //'SHP1'
-0x4 0x4 ChunkSize //Total bytes of chunk
-0x8 0x2 SectionCount //How many batches there are
-0xA 0x2 Padding
-0xC 0x4 BatchDataOffset //Offset to Batch's  (Relative to SHP1Header start)
-0x10 0x4 IndexTableOffset //Offset into IndexTable... seen in other things here too.
-0x14 0x4 //Seems to usually be zero
-0x18 0x4 BatchAttribsOffset //Offset to BatchAttribs
-0x1C 0x4 MatrixTableOffset //Offset to MatrixTable
-0x20 0x4 PrimitiveDataOffset //Offset to the actual primitive data
-0x24 0x4 MatrixDataOffset //Offset to MatrixData
-0x28 0x4 PacketLocationOffset
+// 0x2C/44 bytes long
+/*0x00*/ int char[4] Magic_SHP1; //'SHP1'
+/*0x04*/ int ChunkSize; //Total bytes of chunk
+/*0x08*/ short SectionCount; //How many batches there are
+/*0x0A*/ short Padding;
+/*0x0C*/ int BatchDataOffset; //Offset to Batch's  (Relative to SHP1Header start)
+/*0x10*/ int IndexTableOffset; //Offset into IndexTable... seen in other things here too.
+/*0x14*/ int Unknown1;//Seems to usually be zero
+/*0x18*/ int BatchAttribsOffset; //Offset to BatchAttribs
+/*0x1C*/ int MatrixTableOffset; //Offset to MatrixTable
+/*0x20*/ int PrimitiveDataOffset; //Offset to the actual primitive data
+/*0x24*/ int MatrixDataOffset; //Offset to MatrixData
+/*0x28*/ int PacketLocationOffset;
 ```
 
 The SHP1 Chunk stores shapes in batches, and these batches store one or more packets. Each packet then stores a collection of primitives. Because primitives can have different attributes for rendering (ie: pos coordinate, normals, texcoords, etc.) they are broken into multiple batches by vertex attributes. Each batch can then have several "Packets" which are used for animation.
@@ -303,53 +303,53 @@ The MatrixTableOffset stores **ToDo: SectionCount amount?** an array of ushorts 
 
 ####Batch
 ```csharp
-//Total Size 0x28/40 Bytes
-0x0 0x2 Unknown //Seems to always be 0x00FF
-0x2 0x2 PacketCount //How many packets to this Batch
-0x4 0x2 AttribsOffset //Relative to SHP1Header.BatchAttribsOffset
-0x6 0x2 MatrixDataOffset //Index to 'PacketCount' consecutive indexes
-0x8 0x2 PacketDataOffset //Index to first packet ('PacketCount' consecutive Indexes)
-0xA 0x2 Padding
-0xC 0x4 BoundingSphereRadius //Float, purpose unknown
-0x10 0x4 BBoxMinX //Bounding Box Min
-0x14 0x4 BBoxMinY
-0x18 0x4 BBoxMinZ
-0x1C 0x4 BBoxMaxX //Bounding Box Max (?)
-0x20 0x4 BBoxMaxY
-0x24 0x4 BBoxMaxZ
+// 0x28/40 bytes long
+/*0x00*/ short Unknown; //Seems to always be 0x00FF
+/*0x02*/ short PacketCount; //How many packets to this Batch
+/*0x04*/ short AttribsOffset; //Relative to SHP1Header.BatchAttribsOffset
+/*0x06*/ short MatrixDataOffset; //Index to 'PacketCount' consecutive indexes
+/*0x08*/ short PacketDataOffset; //Index to first packet ('PacketCount' consecutive Indexes)
+/*0x0A*/ short Padding;
+/*0x0C*/ float BoundingSphereRadius;
+/*0x10*/ float BBoxMinX;
+/*0x14*/ float BBoxMinY;
+/*0x18*/ float BBoxMinZ;
+/*0x1C*/ float BBoxMaxX;
+/*0x20*/ float BBoxMaxY;
+/*0x24*/ float BBoxMaxZ;
 ```
 
 There are `SHP1Header.SectionCount` Batch entries stored at `SHP1Header.BatchDataOffset`.
 
 ####IndexTable
 ```csharp
-//Total Size 0x2 / 2 Bytes
-0x0 ushort Index;
+// 0x2/2 bytes long
+/*0x0*/ short Index;
 ```
 
 There are `SHP1Header.SectionCount` entries stored at `SHPHeader.IndexTableOffset`. They are a ushort long and count from 0 to `SHP1Header.SectionCount-1`.
 
 ####BatchAttrib
 ```csharp
-//Total Size 0x8/8 Bytes
-0x0 0x4 AttribType //See [ArrayTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
-0x4 0x4 DataType //See [DataTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
+// 0x8/8 bytes long
+/*0x00*/ int AttribType; //See [ArrayTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
+/*0x04*/ int DataType; //See [DataTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
 ```
 
 ####PacketLocation
 ```csharp
-//Total Size 0x4/4 Bytes
-0x0 0x4 Size //Size in bytes of the packet 
-0x4 0x4 Offset //Offset relative to `SHP1Header.PacketDataOffset`
+// 0x4/4 bytes long
+/*0x00*/ int Size; //Size in bytes of the packet 
+/*0x04*/ int Offset; //Offset relative to `SHP1Header.PacketDataOffset`
 ```
 
 The Size refers to the total size of all Primitives in the packet + their data. Offset refers to the offset relative to SHP1Header.PacketDataOffset (ie: The start of the packet data). Packets seem to end with an empty Primitive + Primitive Data, or are padded to the nearest 32 byte alignment(?).
 
 ####Primitive
 ```csharp
-//Total Size 0x3 / 3 Bytes
-0x0 0x1 PrimitiveType //See below
-0x0 0x2 VertexCount //There are VertexCount amount of vertexes in this primitive.
+// 0x3/3 bytes long
+/*0x00*/ byte PrimitiveType //See below
+/*0x01*/ short VertexCount //There are VertexCount amount of vertexes in this primitive.
 ```
 
 Below are the possible values for PrimitiveType. In most cases, primitives are stored as TriangleStrips which eliminates the need for a traditional "Face" that specifies vertex indexes. On rare occasion the primitives are stored as trifans, but traditional triangles and quads have not been seen in BMD/BDL formats. (These primitive types come from ogc/gx.h so they're what the GX is capable of which doesn't necessarily imply usage.)
@@ -368,11 +368,11 @@ public enum PrimitiveTypes
 ```
 
 ####MatrixData
-//Total Size 0x8/8 Bytes
 ```csharp
-0x0 0x2 Unknown
-0x2 0x2 Count //`Count` many consecutive indexes into MatrixTable
-0x4 0x4 Indexoffset //Relative to ??
+// 0x8/8 bytes long
+/*0x00*/ short Unknown
+/*0x02*/ short Count //`Count` many consecutive indexes into MatrixTable
+/*0x04*/ int Indexoffset //Relative to ??
 ```
 
 ##MAT3 Chunk
@@ -380,7 +380,7 @@ public enum PrimitiveTypes
 
 ####Header
 ````csharp
-//0x84/132 bytes long
+// 0x84/132 bytes long
 /*0x00*/ string "MAT3";
 /*0x04*/ int SectionSize;
 /*0x08*/ short NumMaterials;
@@ -461,7 +461,7 @@ MDL3 contains pre-compiled GX commands to speed up rendering time.
 
 ####MDL3 Header
 ````csharp
-//0x24/36 bytes long
+// 0x24/36 bytes long
 /*0x00*/ string "MDL3";
 /*0x04*/ int chunkSize;
 /*0x08*/ short numEntries;
@@ -476,7 +476,7 @@ MDL3 contains pre-compiled GX commands to speed up rendering time.
 
 ####Packet Location
 ````csharp
-//One set is 0x08/8 bytes long
+// One set is 0x08/8 bytes long
 /*0x00*/ int entryOffset;
 /*0x04*/ int entrySize;
 ````
@@ -487,7 +487,7 @@ Entries are made up of two components: BP commands and XF commands.
 
 #####BP Commands
 ````csharp
-//0x05/5 bytes long
+// 0x05/5 bytes long
 /*0x00*/ byte 0x61; // From Dolphin: GX_LOAD_BP_REG
 /*0x01*/ byte tevRegisterID;
 /*0x02*/ byte value1;
@@ -499,7 +499,7 @@ Each command begins with the identifier 0x61. This is followed by the TEV regist
 
 #####XF Commands
 ````csharp
-//Headers are 0x05/5 bytes long, data length is variable
+// Headers are 0x05/5 bytes long, data length is variable
 /*0x00*/ byte 0x10; // From Dolphin: GX_LOAD_XF_REG
 /*0x01*/ short dataLengthMultiplier - 1;
 /*0x03*/ short xfRegisterID; //Not always valid?
@@ -509,7 +509,7 @@ XF commands are denoted by a starting byte of 0x10. This is followed by multipli
 
 ####Sub-Packet Location
 ````csharp
-//0x10/16 bytes long
+// 0x10/16 bytes long
 /*0x00*/ short channelColorOffset;
 /*0x02*/ short channelControlOffset;
 /*0x04*/ short textureGenOffset;
@@ -523,7 +523,7 @@ There is one of these for each entry. They appear to affect color and alpha, but
 
 ####matrixIndexOffset
 ````csharp
-//0x08/8 bytes long
+// 0x08/8 bytes long
 /*0x00*/ float f1;
 /*0x04*/ short unknwn1;
 /*0x06*/ short unknwn2;
@@ -533,7 +533,7 @@ There is one of these for each entry. The first four bytes appear to be a float,
 
 ####Unknown0
 ````csharp
-//0x01/1 byte long
+// 0x01/1 byte long
 /*0x00*/ byte unknwn1;
 ````
 
@@ -543,7 +543,7 @@ There is a byte per entry here. The byte is typically 01 or 04.
 ---
 ####TEX1Header
 ```csharp
-//0x14/20 bytes long
+// 0x14/20 bytes long
 /*0x00*/ char[4] Magic_TEX1; //'TEX1'
 /*0x04*/ int ChunkSize; //Total bytes of chunk
 /*0x08*/ short TextureCount; //Number of textures
