@@ -6,6 +6,8 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header)
 * [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#scenegraph-inf1)
  * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-1)
+ * [Hierarchy Data](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#hirearchy-data)
+  * [Hierarchy Data Types](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#hirearchy-data-types)
 * [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#vtx1-chunk)
 * [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#evp1-chunk)
 * [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#drw1-chunk)
@@ -52,11 +54,9 @@ It begins with a header, which includes the chunk's magic, the chunk's size, the
 /*0x14*/ int HierarchyDataOffset; //Offset from start of INF1 Chunk
 ```
 
-The INF1 Chunk starts out with a `INF1Header` that defines general information about the model and the offset (`DataOffset`) to the `HierarchyData` array (which immediately proceeds the file header in practice).
+Immediately following the header is the hierarchy data, stored in an array of HierarchyData structs. The specific number of structs is not specified in the format. To load the correct number of structs, you will have to load four bytes at a time until you hit one that has a Type value of 0. An accurate approximation of the number of structs in the array cannot be made based on the ChunkSize due to the padding that may or may not exist at the end of a struct.
 
-Immediately following this is an array of `HierarchyData`'s. The specific number of `HierarchyData` is not specified in the format. To load the correct number of them you will have to load four bytes at a time until you hit a `HierarchyData` who's Type value is equal to Finish (0x0). An accurate approximation cannot be made based on the ChunkSize due to the padding that may or may not exist at the end of a struct.
-
-####HierarchyData
+###HierarchyData
 ```csharp
 // 0x4/4 bytes long
 /*0x00*/ short Type //See HierarchyDataTypes below
@@ -64,6 +64,7 @@ Immediately following this is an array of `HierarchyData`'s. The specific number
 ```
 Possible values for Type have been outlined below.
 
+#### Hierarchy Data Types
 ```csharp
 public enum HierarchyDataTypes : ushort
 {
