@@ -17,13 +17,11 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 ## Header
 ---
 
-The format's header consists of a four-character magic, a four-character model type, the file size, the number of chunks within the file, and a 16-byte "dummy" chunk.
+The format's header consists of two magics, the file size and a chunk count, and then a dummy chunk.
 
-The magic for the header in models is 'J3D2', though some animation files use 'J3D1'.
+The first magic is a specifier for the file type ("J3D") and version number (1 or 2). The second magic is the model type, either 'BMD3' or 'BDL4', depending on the file type.
 
-The model type is, in the vast majority of situations, the file type followed by a version number. Because of this, for model files, it is either BMD3 (for BMD files) or BDL4 (for BDL files).
-
-The "dummy" chunk has a magic of 'SVR3', and consists of an array of 12 bytes. These bytes are almost always -1. SVR3 is thought to be a form of padding for the header due to this lack of valid information.
+The dummy chunk has a magic of 'SVR3' and consists of an array of 12 bytes. These bytes are nearly always -1.
 
 ```csharp
 // 0x20/32 bytes long 
