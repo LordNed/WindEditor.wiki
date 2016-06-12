@@ -1,6 +1,7 @@
 The BDL/BMD file format is used in several Nintendo games (Wind Waker, Double Dash, Sunshine, etc.) to store model data. The file itself consists of a header and then various "Chunks", each of which start with a 4 byte string ('Tag') and the size of the chunk itself. The end of a chunk is padded to 32 byte alignment and filled with the following text: "This is padding data to align [...]". This padding is accounted for in the ChunkHeader's `ChunkSize` variable.
 
-The known chunk types are as follows:
+**Table of Contents**
+* [Header](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#header)
 * [INF1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#inf1-chunk) - "Info" - Overall vertex count, defines joint hierarchy
 * [VTX1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vtx1-chunk) - "Vertex" - Stores vertex arrays for positions, normals, colors, tex coords, etc. Also stores how these data types are stored ("Vertex Formats")
 * [EVP1](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#evp1-chunk) - "Envelopes" - Vertex weights for skinning
