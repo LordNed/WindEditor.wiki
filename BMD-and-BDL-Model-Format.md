@@ -15,7 +15,8 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 * [Geometry Data (SHP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#shp1-chunk)
 * [Material Data (MAT3)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#mat3-chunk)
 * [Pre-Compiled Material Data (MDL3)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#mdl3-chunk)
-* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#tex1-chunk)
+* [Texture Data (TEX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#texture-data-tex1)
+ * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-9)
 
 ## Header
 ---
@@ -558,9 +559,15 @@ There is one of these for each entry. The first four bytes appear to be a float,
 
 There is a byte per entry here. The byte is typically 01 or 04.
 
-##TEX1 Chunk
+##Texture Data (TEX1)
 ---
-####TEX1Header
+
+The TEX1 chunk contains the textures used for materials. It is made up of a header followed by a specified number of BTI images.
+
+###Header
+
+The header consists of the magic, the chunk size, the number of textures, the offset to the first image's header, and the offset to the string table.
+
 ```csharp
 // 0x14/20 bytes long
 /*0x00*/ char[4] Magic_TEX1; //'TEX1'
@@ -570,3 +577,7 @@ There is a byte per entry here. The byte is typically 01 or 04.
 /*0x0C*/ int TextureHeaderOffset; //TextureCount bti image headers are stored here. Relative to TEX1Header start.
 /*0x10*/ int StringTableOffset; //Stores one filename for each texture. Relative to TEX1Header start.
 ```
+
+###Images
+
+The images are stored in the [BTI format](https://github.com/LordNed/WindEditor/wiki/Binary-Texture-Image-BTI), but with a slight quirk. All of the images' headers are stored after the header, one after another. After the last header, the image data that corresponds to each header flows uninterrupted to the end of the chunk.
