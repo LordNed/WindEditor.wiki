@@ -60,7 +60,10 @@ The specific number of structs is not specified in the format. To load the corre
 
 An accurate approximation of the number of structs in the array cannot be made based on the chunk size alone due to the fact that chunks are padded to the nearest 32-bytes. Thus, the chunk size minus the size of the chunk's header does not necessarily reflect the size of the array in bytes.
 
-###HierarchyData
+###Hierarchy Data
+
+The struct containing the hierarchy data is composed of a type and an index into the relevant table.
+
 ```csharp
 // 0x4/4 bytes long
 /*0x00*/ HierarchyDataTypes Type //See HierarchyDataTypes below
