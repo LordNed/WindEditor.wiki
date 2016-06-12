@@ -1,9 +1,3 @@
-I'll clean this up later... documentation applies to at least J3D2 (BDL4) models, but similar/based on BMD so probably still a good starting point.
-
-This documentation is a combination of personal research/clarifications, [amnoid.de](http://www.amnoid.de/gc/bmd.txt) and [lowline's documentation](http://llref.emutalk.net/docs/?file=xml/j3d_bmd3.xml).
-
-### File Overview
----
 The BDL/BMD file format is used in several Nintendo games (Wind Waker, Double Dash, Sunshine, etc.) to store model data. The file itself consists of a header and then various "Chunks", each of which start with a 4 byte string ('Tag') and the size of the chunk itself. The end of a chunk is padded to 32 byte alignment and filled with the following text: "This is padding data to align [...]". This padding is accounted for in the ChunkHeader's `ChunkSize` variable.
 
 The known chunk types are as follows:
@@ -129,7 +123,7 @@ For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexData
 ####EVP1Header
 ````csharp
 // 0x1C/28 bytes long
-/*0x00*/ string "EVP1";
+/*0x00*/ char[4] Magic_EVP1; // 'EVP1'
 /*0x04*/ int chunkSize;
 /*0x08*/ short numIndexes;
 /*0x0A*/ short padding1;
@@ -171,12 +165,12 @@ These are the bone matrices, and as such, there is always one entry per bone. Th
 ####DRW1Header
 ```csharp
 // 0x14/20 bytes long
-/*0x00*/ string "DRW1";
-/*0x04*/ int chunkSize;
-/*0x08*/ short numElements;
-/*0x0A*/ short padding1;
-/*0x0C*/ int weightBoolsOffset;
-/*0x10*/ int indexArrayOffset;
+/*0x00*/ char[4] Magic_DRW1; // 'DRW1'
+/*0x04*/ int ChunkSize;
+/*0x08*/ short NumElements;
+/*0x0A*/ short Padding1;
+/*0x0C*/ int WeightBoolsOffset;
+/*0x10*/ int IndexArrayOffset;
 ```
 
 A vertex references a bool in this chunk. Depending on the value of the bool, something happens.
@@ -184,7 +178,7 @@ A vertex references a bool in this chunk. Depending on the value of the bool, so
 ####Weight Bools
 ```csharp
 // 0x1/1 byte long
-/*0x00*/ bool isWeighted; //one byte
+/*0x00*/ bool IsPartiallyWeighted;
 ```
 If isWeighted == false, the element in the index array that shares its index with the index of this bool is the index of a bone, and the vertex that referenced this bool moves 1:1 with the bone.
 
