@@ -5,7 +5,7 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 **Table of Contents**
 * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header)
 * [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#scenegraph-inf1)
- * [Header]()
+ * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-1)
 * [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#vtx1-chunk)
 * [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#evp1-chunk)
 * [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#drw1-chunk)
