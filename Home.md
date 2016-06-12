@@ -1,4 +1,4 @@
-Welcome to the WindEditor wiki! Here, we aim to document the structure of the data that runs The Legend of Zelda: The Wind Waker.
+Welcome to the WindEditor wiki! Here, we aim to document the structure of the data that runs *The Legend of Zelda: The Wind Waker*.
 
 ##Table of Contents
 * [Actor/Rel Lists](https://github.com/LordNed/WindEditor/wiki/Actor-and-Rel-Lists)
