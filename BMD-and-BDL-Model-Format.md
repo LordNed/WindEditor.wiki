@@ -5,6 +5,7 @@ The chunks and many fields within the chunks are padded to a 32-byte boundary wi
 **Table of Contents**
 * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header)
 * [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#scenegraph-inf1)
+ * [Header]()
 * [Vertex Attribute Data (VTX1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#vtx1-chunk)
 * [Skinning Envelopes (EVP1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#evp1-chunk)
 * [Weight Check Data (DRW1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#drw1-chunk)
@@ -35,7 +36,11 @@ The dummy chunk has a magic of 'SVR3' and consists of an array of 12 bytes. Thes
 ##Scenegraph (INF1)
 ---
 
-####INF1Header
+The scenegraph defines a hierarchy of joints, materials, and geometry used during rendering.
+
+It begins with a header, which includes the chunk's magic, the chunk's size, the number of geometry packets, the number of vertexes, and the offset to the actual hierarchy data.
+
+###Header
 ```csharp
 // 0x18/24 bytes long
 /*0x00*/ char[4] Magic_INF1;
