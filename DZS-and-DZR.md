@@ -368,65 +368,37 @@ Defines spawn points for Link.
 ###Pale
 ***
 ````csharp
-//0x2C/44 bytes long
-/*0x00*/ byte actAmbientRValue;
-/*0x01*/ byte actAmbientGValue;
-/*0x02*/ byte actAmbientBValue;
+// 0x2C/44 bytes long
+/*0x00*/ Color24 ShadowColor;
 
-/*0x03*/ byte shadowRValue;
-/*0x04*/ byte shadowGValue;
-/*0x05*/ byte shadowBValue;
+/*0x03*/ Color24 ActorAmbientColor;
 
-/*0x06*/ byte fillLightRValue;
-/*0x07*/ byte fillLightGValue;
-/*0x08*/ byte fillLightBValue;
+/*0x06*/ Color24 RoomLightColor;
 
-/*0x09*/ byte roomAmbientRValue;
-/*0x0A*/ byte roomAmbientGValue;
-/*0x0B*/ byte roomAmbientBValue;
+/*0x09*/ Color24 RoomAmbientColor;
 
-/*0x0C*/ byte waveRValue;
-/*0x0D*/ byte waveGValue;
-/*0x0E*/ byte waveBValue;
+/*0x0C*/ Color24 WaveColor;
 
-/*0x0F*/ byte oceanRValue;
-/*0x10*/ byte oceanGValue;
-/*0x11*/ byte oceanBvalue;
+/*0x0F*/ Color24 OceanColor;
 
-/*0x12*/ byte unknownWhite1RValue;
-/*0x13*/ byte unknownWhite1GValue; //Typically this is pure white or just off of it
-/*0x14*/ byte unknownWhite1BValue;
+/*0x12*/ Color24 UnknownWhite1Color; // Typically this is pure white or just off of it
 
-/*0x15*/ byte unknownWhite2RValue;
-/*0x16*/ byte unknownWhite2GValue; //Ditto here
-/*0x17*/ byte unknownWhite2BValue;
+/*0x15*/ Color24 UnknownWhite2Color; // Ditto here
 
-/*0x18*/ byte doorwayColorRValue;
-/*0x19*/ byte doorwayColorGValue;
-/*0x1A*/ byte doorwayColorBValue;
+/*0x18*/ Color24 DoorwayColor; // Some maps like Outset have models to show lighting in houses, this controls the color of those models
 
-/*0x1B*/ byte unknownColor3R;
-/*0x1C*/ byte unknownColor3G;
-/*0x1D*/ byte unknownColor3B;
+/*0x1B*/ Color24 UnknownColor3;
 
-/*0x1E*/ byte fogRValue;
-/*0x1F*/ byte fogGValue;
-/*0x20*/ byte fogBValue;
+/*0x1E*/ Color24 FogColor;
 
-/*0x21*/ byte virtIndex; //Index of Virt entry to use for skybox colors
+/*0x21*/ byte VirtIndex; // Index of Virt entry to use for skybox colors
 
 /*0x22*/ byte padding;
 /*0x23*/ byte padding;
 
-/*0x24*/ byte oceanFadeIntoRValue;
-/*0x25*/ byte oceanFadeIntoGValue;
-/*0x26*/ byte oceanFadeIntoBValue;
-/*0x27*/ byte oceanFadeIntoUnknown; //Alpha?
+/*0x24*/ float FogFarPlane;
 
-/*0x28*/ byte shoreFadeIntoRValue;
-/*0x29*/ byte shoreFadeIntoGValue;
-/*0x2A*/ byte shoreFadeIntoBValue;
-/*0x2B*/ byte shoreFadeIntoUnknown; //Alpha?
+/*0x28*/ float FogNearPlane;
 ````
 Main body of environmental lighting.
 
