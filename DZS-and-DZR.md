@@ -202,14 +202,14 @@ See [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr).
 ***
 ````csharp
 //0x8/8 bytes long
-/*0x00*/ short firstClearColoIndex; //Colo entry to use for clear weather
-/*0x01*/ short firstRainingColoIndex; //Colo entry to use for rainy weather
-/*0x02*/ short firstSnowingColoIndex; //Colo entry to use for snowy weather
-/*0x03*/ short firstUnknown2ColoIndex; //Colo entry to use for an unknown condition
-/*0x04*/ short secondClearColoIndex;
-/*0x05*/ short secondRainingColoIndex;
-/*0x06*/ short secondSnowingColoIndex;
-/*0x07*/ short secondUnknown2ColoIndex;
+/*0x00*/ byte firstClearColoIndex; //Colo entry to use for clear weather
+/*0x01*/ byte firstRainingColoIndex; //Colo entry to use for rainy weather
+/*0x02*/ byte firstSnowingColoIndex; //Colo entry to use for snowy weather
+/*0x03*/ byte firstUnknown2ColoIndex; //Colo entry to use for an unknown condition
+/*0x04*/ byte secondClearColoIndex;
+/*0x05*/ byte secondRainingColoIndex;
+/*0x06*/ byte secondSnowingColoIndex;
+/*0x07*/ byte secondUnknown2ColoIndex;
 ````
 First/weather branch for environmental lighting.
 
