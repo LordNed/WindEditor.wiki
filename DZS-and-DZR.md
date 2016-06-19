@@ -370,34 +370,23 @@ Defines spawn points for Link.
 ````csharp
 // 0x2C/44 bytes long
 /*0x00*/ Color24 ShadowColor;
-
 /*0x03*/ Color24 ActorAmbientColor;
-
 /*0x06*/ Color24 RoomLightColor;
-
 /*0x09*/ Color24 RoomAmbientColor;
-
 /*0x0C*/ Color24 WaveColor;
-
 /*0x0F*/ Color24 OceanColor;
-
 /*0x12*/ Color24 UnknownWhite1Color; // Typically this is pure white or just off of it
-
 /*0x15*/ Color24 UnknownWhite2Color; // Ditto here
-
 /*0x18*/ Color24 DoorwayColor; // Some maps like Outset have models to show lighting in houses, this controls the color of those models
 
 /*0x1B*/ Color24 UnknownColor3;
-
 /*0x1E*/ Color24 FogColor;
-
 /*0x21*/ byte VirtIndex; // Index of Virt entry to use for skybox colors
 
 /*0x22*/ byte padding;
 /*0x23*/ byte padding;
 
 /*0x24*/ float FogFarPlane;
-
 /*0x28*/ float FogNearPlane;
 ````
 Main body of environmental lighting.
@@ -719,27 +708,11 @@ It seems that only the low nybble of the byte means anything, since the high nyb
 /*0x08*/ int unknown3;
 /*0x0C*/ int unknown4;
 
-/*0x10*/ byte horizonCloudRValue;
-/*0x11*/ byte horizonCloudGValue;
-/*0x12*/ byte horizonCloudBValue;
-/*0x13*/ byte horizonCloudUnknown; //Alpha?
-
-/*0x14*/ byte centerCloudRValue;
-/*0x15*/ byte centerCloudGValue;
-/*0x16*/ byte centerCloudBValue;
-/*0x17*/ byte centerCloudUnknown; //Alpha?
-
-/*0x18*/ byte centerSkyRValue;
-/*0x19*/ byte centerSkyGValue;
-/*0x1A*/ byte centerSkyBValue;
-
-/*0x1B*/ byte horizonRValue;
-/*0x1C*/ byte horizonGValue;
-/*0x1D*/ byte horizonBValue;
-
-/*0x1E*/ byte skyFadeToRValue;
-/*0x1F*/ byte skyFadeToGValue; //Color to fade to from centerSky
-/*0x20*/ byte skyFadeToBValue;
+/*0x10*/ Color32 HorizonCloudColor; // Color of clouds on the horizon, including vr_back_cloud
+/*0x14*/ Color32 CenterCloudColor; // Color of clouds near the center of the sky
+/*0x18*/ Color24 VRSkyColor; // The color of the main sky model, vr_sky
+/*0x1B*/ Color24 VRUsoUmiColor; // The color of the ocean's horizon, or "false sea," vr_uso_umi
+/*0x1E*/ Color24 VRKasumiMaeColor; // The color of the sky's horizon, vr_kasumi_mae
 
 /*0x21*/ byte padding;
 /*0x22*/ byte padding; //Entries would be 0x21 bytes long without these. Ick.
