@@ -436,11 +436,11 @@ Entry Offsets
 Entry
 ````csharp
 //0x08 bytes long
-/*0x00*/ byte numRooms;
-/*0x01*/ short timePass; //0 means time is halted, 01 means time flows normally
-/*0x03*/ byte unknown2; //Always 0
-/*0x04*/ int tableOffset;
-//there are chunkHeader.numEntries entries.
+/*0x00*/ byte NumRooms;
+/*0x00*/ byte ReverbAmount; // Amount of reverb in this room
+/*0x02*/ byte IsTimePass; //0 means time is halted, 01 means time flows normally
+/*0x03*/ byte Unknown2; //Always 0
+/*0x04*/ int TableOffset;
 ````
 
 Table
