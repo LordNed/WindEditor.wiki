@@ -445,10 +445,7 @@ Entry
 
 Table
 ````csharp
-//numRooms bytes long
-/*0x00*/ byte currentRoom;
-/*0x01*/ byte firstLoadedRoom;
-//Copy firstLoadedRoom's structure for numRooms - 1 bytes
+byte[numRooms] LoadedRoomIndexes;
 ````
 Defines what other rooms are loaded while in any given room, and whether time flows in them.
 
