@@ -171,14 +171,19 @@ Other types that may or may not be valid (seem to be specific-case use ones)
 ###Colo
 ***
 ````csharp
-//0x06/6 bytes long
-/*0x00*/ byte dawnPaleIndex; //Index of Pale entry to use for dawn
-/*0x01*/ byte morningPaleIndex; //Index of Pale entry to use for morning
-/*0x02*/ byte noonPaleIndex; //Index of Pale entry to use for noon
-/*0x03*/ byte afternoonPaleIndex; //Index of Pale entry to use for the evening
-/*0x04*/ byte duskPaleIndex; //Index of Pale entry to use for dusk
-/*0x05*/ byte nightPaleIndex; //Index of Pale entry to use for night
-//INCORRECT, this one is actually 12 bytes long.
+//0xC/12 bytes long
+/*0x00*/ byte dawnPaleIndexA; //Index of Pale entry to use for dawn
+/*0x01*/ byte morningPaleIndexA; //Index of Pale entry to use for morning
+/*0x02*/ byte noonPaleIndexA; //Index of Pale entry to use for noon
+/*0x03*/ byte afternoonPaleIndexA; //Index of Pale entry to use for the evening
+/*0x04*/ byte duskPaleIndexA; //Index of Pale entry to use for dusk
+/*0x05*/ byte nightPaleIndexA; //Index of Pale entry to use for night
+/*0x06*/ byte dawnPaleIndexB; //Index of Pale entry to use for dawn
+/*0x07*/ byte morningPaleIndexB; //Index of Pale entry to use for morning
+/*0x08*/ byte noonPaleIndexB; //Index of Pale entry to use for noon
+/*0x09*/ byte afternoonPaleIndexB; //Index of Pale entry to use for the evening
+/*0x0A*/ byte duskPaleIndexB; //Index of Pale entry to use for dusk
+/*0x0B*/ byte nightPaleIndexB; //Index of Pale entry to use for night
 ````
 Second/time branch for environmental lighting.
 
