@@ -168,7 +168,7 @@ Other types that may or may not be valid (seem to be specific-case use ones)
 * "BigBird"
 * "DStairs"
 
-###colo
+###Colo
 ***
 ````csharp
 //0x06/6 bytes long
