@@ -374,15 +374,15 @@ Defines spawn points for Link.
 ***
 ````csharp
 // 0x2C/44 bytes long
-/*0x00*/ Color24 ShadowColor;
-/*0x03*/ Color24 ActorAmbientColor;
-/*0x06*/ Color24 RoomLightColor;
-/*0x09*/ Color24 RoomAmbientColor;
-/*0x0C*/ Color24 WaveColor;
-/*0x0F*/ Color24 OceanColor;
+/*0x00*/ Color24 ActorAmbientColor; // TEV Color0 color for actor models
+/*0x03*/ Color24 ActorLightColor; // TEV kColor0 color for actor models
+/*0x06*/ Color24 RoomAmbientColor; // TEV Color0 color for room models (model)
+/*0x09*/ Color24 RoomLightColor; // TEV kColor0 color for room models (model)
+/*0x0C*/ Color24 WaveColor; // TEV Color0 color for room models (model1)
+/*0x0F*/ Color24 OceanColor; // TEV kColor0 color (model1)
 /*0x12*/ Color24 UnknownWhite1Color; // Typically this is pure white or just off of it
 /*0x15*/ Color24 UnknownWhite2Color; // Ditto here
-/*0x18*/ Color24 DoorwayColor; // Some maps like Outset have models to show lighting in houses, this controls the color of those models
+/*0x18*/ Color24 DoorwayColor; // TEV Color0 color for room models (model3)
 
 /*0x1B*/ Color24 UnknownColor3;
 /*0x1E*/ Color24 FogColor;
