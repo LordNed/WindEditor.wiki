@@ -666,7 +666,7 @@ SCOB uses these fields to indicate scaling values for objects, but they don't ap
 /*0x18*/ short roomNum;
 /*0x1A*/ short yRot;
 /*0x1C*/ byte chestItem;
-/*0x1D*/ byte setFlag; //Set this flag when chest is opened
+/*0x1D*/ byte FlagID; // See below
 /*0x1E*/ short padding;
 ````
 
@@ -700,6 +700,11 @@ It seems that only the low nybble of the byte means anything, since the high nyb
 > * 04 - Hit chest with light beam
 > * 05 - Trigger switch 3 (Chest appears with swirling wind particles when flag is set)
 
+####FlagID
+
+This is the flag to set once the chest has been opened.
+
+The first nybble is the index of a short in memory. The second nybble is the index of the bit within that short to set. If we have a FlagID of 0x3F, for example, bit 0xF/15 in byte 6 will be set. The position of the byte in memory to manipulate can be calculated by multiplying the first nybble by two: 3 * 2 = 6.
 
 ###Virt
 ***
