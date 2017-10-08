@@ -452,7 +452,6 @@ public enum PrimitiveTypes
 ####Material Entry
 ````csharp
 // 0x14C/332 bytes long
-// These offsets are wrong. They will be fixed at a later date.
 /*0x000*/ byte Flag; //Read by patched material, always 1?
 /*0x001*/ byte CullModeIndex;
 /*0x002*/ byte NumColorChannelControlsIndex;
@@ -461,28 +460,28 @@ public enum PrimitiveTypes
 /*0x005*/ byte ZCompLocIndex;
 /*0x006*/ byte ZModeIndex;
 /*0x007*/ byte DitherIndex;
-/*0x008*/ short[2] MaterialColorIndexes;
-/*0x00C*/ short[4] ColorChannelControlIndexes;
+/*0x008*/ short[2] MaterialColorIndexes; 
+/*0x00C*/ short[4] ColorChannelControlIndexes; 
 /*0x014*/ short[2] AmbientColorIndexes;
-/*0x024*/ short[8] LightColorIndexes;
-/*0x034*/ short[8] TexGenInfoIndexes;
-/*0x044*/ short[8] PostTexGenInfoIndexes;
-/*0x058*/ short[10] TexMatrixIndexes;
-/*0x09C*/ short[20] PostTexMatrixIndexes;
-/*0x0AC*/ short[8] TextureIndexes;
-/*0x0BC*/ short[4] TevKonstColorIndexes;
-/*0x0DC*/ byte[16] TevKonstColorSels;
-/*0x0E4*/ byte[16] TevKonstAlphaSels;
-/*0x104*/ short[16] TevOrderInfoIndexes;
-/*0x124*/ short[4] TevColorIndexes;
-/*0x000*/ short[16] TevStageInfoIndexes;
-/*0x000*/ short[16] TevSwapModesInfoIndexes;
-/*0x000*/ short[4] TevSwapModeTablesIndexes;
-/*0x000*/ short[12] UnknownIndexes;
-/*0x000*/ short FogInfoIndex;
-/*0x000*/ short AlphaCompareIndex;
-/*0x000*/ short BlendModeIndex;
-/*0x000*/ short Unknown1;
+/*0x018*/ short[8] LightColorIndexes;
+/*0x028*/ short[8] TexGenInfoIndexes;
+/*0x038*/ short[8] PostTexGenInfoIndexes;
+/*0x048*/ short[10] TexMatrixIndexes;
+/*0x05C*/ short[20] PostTexMatrixIndexes;
+/*0x084*/ short[8] TextureIndexes;
+/*0x094*/ short[4] TevKonstColorIndexes;
+/*0x09C*/ byte[16] TevKonstColorSels;
+/*0x0AC*/ byte[16] TevKonstAlphaSels;
+/*0x0BC*/ short[16] TevOrderInfoIndexes;
+/*0x0DC*/ short[4] TevColorIndexes;
+/*0x0E4*/ short[16] TevStageInfoIndexes;
+/*0x104*/ short[16] TevSwapModesInfoIndexes;
+/*0x124*/ short[4] TevSwapModeTablesIndexes;
+/*0x12C*/ short[12] UnknownIndexes;
+/*0x144*/ short FogInfoIndex;
+/*0x146*/ short AlphaCompareIndex;
+/*0x148*/ short BlendModeIndex;
+/*0x14A*/ short Unknown1;
 ````
 
 ##MDL3 Chunk
