@@ -2,7 +2,7 @@ The BMD and BDL 3D model format is used in several Nintendo games, including *Th
 
 The chunks and many fields within the chunks are padded to a 32-byte boundary with the string *This is padding data to align*.
 
-##Table of Contents
+## Table of Contents
 * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header)
 * [Scenegraph (INF1)](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#scenegraph-inf1)
  * [Header](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#header-1)
@@ -40,14 +40,14 @@ The dummy chunk has a magic of 'SVR3' and consists of an array of 12 bytes. Thes
 /*0x10*/ byte[16] Padding; //Unused tag "SVR3" + FF
 ```
 
-##Scenegraph (INF1)
+## Scenegraph (INF1)
 ---
 
 The scenegraph defines a hierarchy of joints, materials, and geometry used during rendering.
 
 It begins with a header, which includes the chunk's magic, the chunk's size, the number of geometry packets, the number of vertexes, and the offset to the actual hierarchy data.
 
-###Header
+### Header
 ```csharp
 // 0x18/24 bytes long
 /*0x00*/ char[4] Magic_INF1;
@@ -65,7 +65,7 @@ The specific number of structs is not specified in the format. To load the corre
 
 An accurate approximation of the number of structs in the array cannot be made based on the chunk size alone due to the fact that chunks are padded to the nearest 32-bytes. Thus, the chunk size minus the size of the chunk's header does not necessarily reflect the size of the array in bytes.
 
-###Hierarchy Data
+### Hierarchy Data
 
 The struct containing the hierarchy data is composed of a type and an index into the relevant table.
 
@@ -91,9 +91,9 @@ public enum HierarchyDataTypes : ushort
 }
 ```
 
-##VTX1 Chunk
+## VTX1 Chunk
 ---
-####VTX1Header
+#### VTX1Header
 ```csharp
 // 0x40/64 bytes long
 /*0x00*/ char[4] Magic_VTX1; //'VTX1'
@@ -103,7 +103,7 @@ public enum HierarchyDataTypes : ushort
 ```
 Positioned at the VertexFormatOffset is an array of `VertexFormatOffset`s. The count of these is not specified in the file (and determination via ChunkSize is not possible). Instead, load `VertexFormat`s until one with an ArrayType of NullAttr (0xFF) is found.
 
-####VertexFormat
+#### VertexFormat
 ```csharp
 // 0x10/16 bytes long
 /*0x00*/ int ArrayType; //Defines what type of VertexFormat this is (See below)
@@ -148,9 +148,9 @@ public enum DataTypesAlt
 
 For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexDataOffsets` offset. You don't need to know how many coords/normals/colors/texCoords are stored because these arrays are indexed by tristrips in the `SHP1Header` section.
 
-##Skinning Envelopes (EVP1)
+## Skinning Envelopes (EVP1)
 ---
-####EVP1Header
+#### EVP1Header
 ````csharp
 // 0x1C/28 bytes long
 /*0x00*/ char[4] Magic_EVP1; // 'EVP1'
@@ -164,38 +164,38 @@ For each ArrayFormat, the data is stored at corresponding `VTX1Header.VertexData
 ````
 
 
-####Index Count Array
+#### Index Count Array
 ```csharp
 // 0x01/1 bytes long
 /*0x00*/ byte numBones;
 ```
 This gives the number of bones that influence the desired vertex. The index of this count is the index of the vertex's data in the index data array. Therefore, to get the offset into the index data array of the indexes for the desired vertex, you must add up all of the previous counts and multiply the result by 2.
 
-####Index Data Array
+#### Index Data Array
 ```csharp
 //Variable size. Lowest is 2.
 ```
 This holds the indexes of the bone matrices that the desired vertex belongs to.
 
-####Weights
+#### Weights
 ````csharp
 // 0x4/4 bytes long
 /*0x00*/ float weight;
 ````
 The entries in this section are the scale values for a bone's influence on the vertex. It appears that each index in the vertex's index array takes a weight based on the index's **own** index. For instance, if a vertex has two bone matrix indexes with indexes into the index data array at 3 and 4, those bone matrices will be scaled by weights 3 and 4.
 
-####Bone Matrices
+#### Bone Matrices
 ```csharp
 // 0x30/48 bytes long
 ```
 These are the bone matrices, and as such, there is always one entry per bone. They define how each vertex is transformed from its original position in relation to the bone. They are 3x4 matrices.
 
-##Weight Check Data (DRW1)
+## Weight Check Data (DRW1)
 ---
 
 This chunk helps the geometry determine if it is partially weighted or not. It consists of a header followed by the partial weight array and an index array.
 
-###Header
+### Header
 
 The header is made up of the magic, the chunk size, the number of boolean values in the boolean array, the offset to the partial weight array, and the offset to the index array.
 
@@ -209,7 +209,7 @@ The header is made up of the magic, the chunk size, the number of boolean values
 /*0x10*/ int IndexArrayOffset;
 ```
 
-###Partial Weight Array
+### Partial Weight Array
 
 This is an array of boolean values.
 
@@ -221,7 +221,7 @@ If IsPartiallyWeighted is false, the element in the index array that shares its 
 
 If IsPartiallyWeighted is true, the element in the index array that shares its index with the index of this bool is the index of an [EVP1](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format#skinning-envelopes-evp1) index array element.
 
-####Index Array
+#### Index Array
 ```csharp
 // 0x2/2 bytes long
 /*0x00*/ short index;
@@ -229,9 +229,9 @@ If IsPartiallyWeighted is true, the element in the index array that shares its i
 
 For every bool in the weight bools section above that is true, there is an index to an EVP1 element. It appears that the IsPartiallyWeighted == true bools and indexes are stored twice. The reason for this is unknown.
 
-##Joint Data (JNT1)
+## Joint Data (JNT1)
 ---
-####JNT1Header
+#### JNT1Header
 ```csharp
 // 0x18/24 bytes long
 /*0x00*/ char[4] Magic_JNT1; //'JNT1'
@@ -245,7 +245,7 @@ For every bool in the weight bools section above that is true, there is an index
 
 The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. This is followed by an the UnknownOffset data which is always the numbers 0 to (count -1) (in that order). It may be a index-to-stringtable-index map, or it may be something [similar to DZB's strange section](https://github.com/LordNed/WindEditor/wiki/DZB#spatial-list).
 
-####JointEntry
+#### JointEntry
 ```csharp
 // 0x40/64 bytes long
 /*0x00*/ short Unknown1; //Always 0, 1 or 2
@@ -269,7 +269,7 @@ The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. 
 /*0x3C*/ float BBoxMaxZ;
 ```
 
-####StringIdTable
+#### StringIdTable
 ```csharp
 // 0x2/2 bytes long
 /*0x00*/ short StringIndex; //Index into a string
@@ -277,7 +277,7 @@ The JointEntryOffset points to a `SectionCount` number of `JointEntry` structs. 
 
 This one is rather curious too. There's as many entries in the table as there are number of strings in the string table (which also matches the `SectionCount` of how many joints there are). They seem to increment from 0 to SectionCount-1 in order, without fail.
 
-####String Table Header
+#### String Table Header
 ```csharp
 // 0x4/4 bytes long
 /*0x00*/ short NumEntries; //Number of strings in table
@@ -286,7 +286,7 @@ This one is rather curious too. There's as many entries in the table as there ar
 
 Immediately following the `StringTableHeader` is `NumEntries` count of `StringTableData`'s.
 
-####StringTableData
+#### StringTableData
 ```csharp
 // 0x4/4 bytes long
 /*0x00*/ short Hash // Hash of the string at StringOffset, see code below
@@ -294,7 +294,7 @@ Immediately following the `StringTableHeader` is `NumEntries` count of `StringTa
 ```
 Finally, following the StringTableData is `NumEntries` number of null-terminated strings.
 
-###String hash generation
+### String hash generation
 Nintendo generates the hash referenced above in the following manner: First start with a hash value of zero, then multiply the original value by 3, and add the current character, increment into the string.
 Repeat until all of the characters in the string are consumed.
 ```csharp
@@ -310,9 +310,9 @@ ushort calculateHash(string target)
 	return hash;
 }
 ```
-##SHP1 Chunk
+## SHP1 Chunk
 ---
-####SHP1Header
+#### SHP1Header
 ```csharp
 // 0x2C/44 bytes long
 /*0x00*/ int char[4] Magic_SHP1; //'SHP1'
@@ -333,7 +333,7 @@ The SHP1 Chunk stores shapes in batches, and these batches store one or more pac
 
 The MatrixTableOffset stores **ToDo: SectionCount amount?** an array of ushorts which map from the MatrixData indexes to the DRW1Data array indexes. If a batch contains multiple packets, the 2nd/3rd/etc. may contain 0xFFFF values which means that the corresponding index from the previous packet should be used.
 
-####Batch
+#### Batch
 ```csharp
 // 0x28/40 bytes long
 /*0x00*/ short Unknown; //Seems to always be 0x00FF
@@ -353,7 +353,7 @@ The MatrixTableOffset stores **ToDo: SectionCount amount?** an array of ushorts 
 
 There are `SHP1Header.SectionCount` Batch entries stored at `SHP1Header.BatchDataOffset`.
 
-####IndexTable
+#### IndexTable
 ```csharp
 // 0x2/2 bytes long
 /*0x0*/ short Index;
@@ -361,14 +361,14 @@ There are `SHP1Header.SectionCount` Batch entries stored at `SHP1Header.BatchDat
 
 There are `SHP1Header.SectionCount` entries stored at `SHPHeader.IndexTableOffset`. They are a ushort long and count from 0 to `SHP1Header.SectionCount-1`.
 
-####BatchAttrib
+#### BatchAttrib
 ```csharp
 // 0x8/8 bytes long
 /*0x00*/ int AttribType; //See [ArrayTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
 /*0x04*/ int DataType; //See [DataTypes](https://github.com/LordNed/WindEditor/wiki/J3D-Documentation#vertexformat)
 ```
 
-####PacketLocation
+#### PacketLocation
 ```csharp
 // 0x4/4 bytes long
 /*0x00*/ int Size; //Size in bytes of the packet 
@@ -377,7 +377,7 @@ There are `SHP1Header.SectionCount` entries stored at `SHPHeader.IndexTableOffse
 
 The Size refers to the total size of all Primitives in the packet + their data. Offset refers to the offset relative to SHP1Header.PacketDataOffset (ie: The start of the packet data). Packets seem to end with an empty Primitive + Primitive Data, or are padded to the nearest 32 byte alignment(?).
 
-####Primitive
+#### Primitive
 ```csharp
 // 0x3/3 bytes long
 /*0x00*/ byte PrimitiveType //See below
@@ -399,7 +399,7 @@ public enum PrimitiveTypes
 }
 ```
 
-####MatrixData
+#### MatrixData
 ```csharp
 // 0x8/8 bytes long
 /*0x00*/ short Unknown
@@ -407,10 +407,10 @@ public enum PrimitiveTypes
 /*0x04*/ int Indexoffset //Relative to ??
 ```
 
-##MAT3 Chunk
+## MAT3 Chunk
 ---
 
-####Header
+#### Header
 ````csharp
 // 0x84/132 bytes long
 /*0x00*/ string "MAT3";
@@ -449,7 +449,7 @@ public enum PrimitiveTypes
 /*0x80*/ int NBTScaleInfoOffset;
 ````
 
-####Material Entry
+#### Material Entry
 ````csharp
 // 0x14C/332 bytes long
 /*0x000*/ byte Flag; //Read by patched material, always 1?
@@ -484,13 +484,13 @@ public enum PrimitiveTypes
 /*0x14A*/ short Unknown1;
 ````
 
-##MDL3 Chunk
+## MDL3 Chunk
 ---
 MDL3 is only found in BDL models. It is the only major difference between BMD and BDL; if this chunk is removed, the header of the file is changed from J3D2BDL4 to J3D2BMD3, and the ChunkCount is changed from 9 to 8, a BDL file can function exactly like a BMD file.
 
 MDL3 contains pre-compiled GX commands to speed up rendering time.
 
-####MDL3 Header
+#### MDL3 Header
 ````csharp
 // 0x24/36 bytes long
 /*0x00*/ string "MDL3";
@@ -505,7 +505,7 @@ MDL3 contains pre-compiled GX commands to speed up rendering time.
 /*0x20*/ int stringTableOffset; //See JNT1
 ````
 
-####Packet Location
+#### Packet Location
 ````csharp
 // One set is 0x08/8 bytes long
 /*0x00*/ int entryOffset;
@@ -513,10 +513,10 @@ MDL3 contains pre-compiled GX commands to speed up rendering time.
 ````
 In the header of the entries subsection, there is an offset to an entry followed by its size for each entry. NOTE: Each offset starts from the beginning of the offset itself, NOT the start of the header.
 
-####Entries
+#### Entries
 Entries are made up of two components: BP commands and XF commands.
 
-#####BP Commands
+##### BP Commands
 ````csharp
 // 0x05/5 bytes long
 /*0x00*/ byte 0x61; // From Dolphin: GX_LOAD_BP_REG
@@ -528,7 +528,7 @@ Entries are made up of two components: BP commands and XF commands.
 
 Each command begins with the identifier 0x61. This is followed by the TEV register ID. The data stored in value1, value2, and value3 is put into the specified TEV register. Depending on the nature of the register, the values will cause different things to happen.
 
-#####XF Commands
+##### XF Commands
 ````csharp
 // Headers are 0x05/5 bytes long, data length is variable
 /*0x00*/ byte 0x10; // From Dolphin: GX_LOAD_XF_REG
@@ -538,7 +538,7 @@ Each command begins with the identifier 0x61. This is followed by the TEV regist
 ````
 XF commands are denoted by a starting byte of 0x10. This is followed by multiplier for data size - 1, the XF register ID, and the data to store there. Multiplying 4 by dataLengthMultiplier will give the size of the actual data.
 
-####Sub-Packet Location
+#### Sub-Packet Location
 ````csharp
 // 0x10/16 bytes long
 /*0x00*/ short channelColorOffset;
@@ -552,7 +552,7 @@ XF commands are denoted by a starting byte of 0x10. This is followed by multipli
 
 There is one of these for each entry. They appear to affect color and alpha, but how is not understood as of yet.
 
-####matrixIndexOffset
+#### matrixIndexOffset
 ````csharp
 // 0x08/8 bytes long
 /*0x00*/ float f1;
@@ -562,7 +562,7 @@ There is one of these for each entry. They appear to affect color and alpha, but
 
 There is one of these for each entry. The first four bytes appear to be a float, but it is so small that it may not be. The shorts may also be other data types.
 
-####Unknown0
+#### Unknown0
 ````csharp
 // 0x01/1 byte long
 /*0x00*/ byte unknwn1;
@@ -570,12 +570,12 @@ There is one of these for each entry. The first four bytes appear to be a float,
 
 There is a byte per entry here. The byte is typically 01 or 04.
 
-##Texture Data (TEX1)
+## Texture Data (TEX1)
 ---
 
 The TEX1 chunk contains the textures used for materials. It is made up of a header followed by a specified number of BTI images.
 
-###Header
+### Header
 
 The header consists of the magic, the chunk size, the number of textures, the offset to the first image's header, and the offset to the string table.
 
@@ -589,6 +589,6 @@ The header consists of the magic, the chunk size, the number of textures, the of
 /*0x10*/ int StringTableOffset; //Stores one filename for each texture. Relative to TEX1Header start.
 ```
 
-###Images
+### Images
 
 The images are stored in the [BTI format](https://github.com/LordNed/WindEditor/wiki/Binary-Texture-Image-(BTI)), but with a slight quirk. All of the images' headers are stored one after another. After the last header, the image data that corresponds to each header flows uninterrupted to the end of the chunk.
