@@ -1,6 +1,6 @@
 Welcome to the WindEditor wiki! Here, we aim to document the structure of the data that runs *The Legend of Zelda: The Wind Waker*.
 
-##Table of Contents
+## Table of Contents
 * [Actor/Rel Lists](https://github.com/LordNed/WindEditor/wiki/Actor-and-Rel-Lists)
 * [BMD/BDL Model Format](https://github.com/LordNed/WindEditor/wiki/BMD-and-BDL-Model-Format)
 * [BMD/BDL Animation Formats](https://github.com/LordNed/WindEditor/wiki/J3D-Animation)
