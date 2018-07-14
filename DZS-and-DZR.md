@@ -47,7 +47,7 @@ Chunk List:
 * [RPAT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rpat) - Waypoint Series Definition
 * [RPPN](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rppn) - Path Waypoint Coordinates
 * [RTBL](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#rtbl) - Defines what rooms are loaded from the room the player is currently in
-* [SCLS] (https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scls) - Exit List 
+* [SCLS](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scls) - Exit List 
 * [SCOB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#scob) - Environmental Actors (ie: Light)
 * [SHIP](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ship) - King of Red Lions spawn points.
 * [SOND](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#sond) - Ambient Sound Settings
@@ -57,7 +57,7 @@ Chunk List:
 * [Virt](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#virt) - Part of Environment Lighting
 * [LGTV](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lgtv) - Light source for shadow behavior
 
-###2DMA
+### 2DMA
 ***
 ````csharp
 //0x38/56 bytes long
@@ -81,7 +81,7 @@ Chunk List:
 ````
 Settings for the minimap.
 
-###ACTR
+### ACTR
 ***
 ````csharp
 //0x20/32 bytes long
@@ -102,7 +102,7 @@ Settings for the minimap.
 Defines the actors that appear within the scene.
 
 
-###AROB
+### AROB
 ***
 ````csharp
 //0x14/20 bytes long
@@ -117,7 +117,7 @@ Defines the actors that appear within the scene.
 Camera waypoints for the RCAM and CAMR chunks.
 
 
-###CAMR
+### CAMR
 ***
 ````csharp
 //0x14/20 bytes long
@@ -168,7 +168,7 @@ Other types that may or may not be valid (seem to be specific-case use ones)
 * "BigBird"
 * "DStairs"
 
-###Colo
+### Colo
 ***
 ````csharp
 //0xC/12 bytes long
@@ -188,7 +188,7 @@ Other types that may or may not be valid (seem to be specific-case use ones)
 Second/time branch for environmental lighting.
 
 
-###DMAP
+### DMAP
 ***
 ````csharp
 //0x10/16 bytes long
@@ -199,11 +199,11 @@ Second/time branch for environmental lighting.
 ````
 Settings for the dungeon maps accessed by pressing up on the D-pad.
 
-###DOOR
+### DOOR
 ***
 See [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr).
 
-###EnvR
+### EnvR
 ***
 ````csharp
 //0x8/8 bytes long
@@ -219,7 +219,7 @@ See [TGDR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#tgdr).
 First/weather branch for environmental lighting.
 
 
-###EVNT
+### EVNT
 ***
 ````csharp
 //0x18/24 bytes long
@@ -237,7 +237,7 @@ First/weather branch for environmental lighting.
 Definitions for the events within a scene.
 
 
-###FILI
+### FILI
 ***
 ````csharp
 //0x08/8 bytes long
@@ -261,7 +261,7 @@ Masks for the parameters section were pulled from the Dolphin Debugger. Unknown 
 * Wind use check: AND by 0xC0000 and shift right by 18 bits
 * Draw depth: AND by 0x7F80 and shift right by 7 bits
 
-###FLOR
+### FLOR
 ***
 ````csharp
 //0x14/20 bytes long
@@ -271,7 +271,7 @@ Masks for the parameters section were pulled from the Dolphin Debugger. Unknown 
 ````
 Defines different floors for dungeon map purposes.
 
-###LGHT
+### LGHT
 ***
 ````csharp
 //0x1C/28 bytes long
@@ -289,13 +289,13 @@ Defines different floors for dungeon map purposes.
 Defines a dynamic light source in the map. Does not cast shadows, only adds color to nearby objects within the radius.
 
 
-###LGTV
+### LGTV
 ***
 See [LGHT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#lght)
 
 Uses the same structure as LGHT, but has a Radius of 1,1,1 and a color that is transparent white. Used to define where shadows should cast from in the scene.
 
-###LBNK
+### LBNK
 ***
 ````csharp
 //0x01/1 bytes long
@@ -304,7 +304,7 @@ Uses the same structure as LGHT, but has a Radius of 1,1,1 and a color that is t
 Only one byte in length, usually 0xFF but some maps have different amounts. May be related to which layer to load, ie: some form of layer remap table to load a different layer (of the 12) than the original layer index.
 
 
-###MECO
+### MECO
 ***
 ````csharp
 //0x02/2 bytes long
@@ -314,7 +314,7 @@ Only one byte in length, usually 0xFF but some maps have different amounts. May 
 Assigns rooms to a MEMA entry.
 
 
-###MEMA
+### MEMA
 ***
 ````csharp
 //0x04/4 bytes long
@@ -323,7 +323,7 @@ Assigns rooms to a MEMA entry.
 Defines the amount of memory to allocate for a room.
 
 
-###MULT
+### MULT
 ***
 ````csharp
 //0x0C/12 bytes long
@@ -335,7 +335,7 @@ Defines the amount of memory to allocate for a room.
 ````
 Translates a room model to fit the collision mesh. Unknown1 may be a scalar multiplier for Water Height, as the calling function for dStage_stageDt_c::getMulti(const(void)) calls SetInf__25daSea_WaterHeightInfo, right after accessing it. It seems reasonable, I do think some areas of the sea have naturally higher wave heights all the time than others.
 
-###PATH
+### PATH
 ***
 ````csharp
 //0x0C/12 bytes long
@@ -349,7 +349,7 @@ Translates a room model to fit the collision mesh. Unknown1 may be a scalar mult
 Groups PPNT entries.
 
 
-###PLYR
+### PLYR
 ***
 ````csharp
 //0x20/32 bytes long
@@ -370,7 +370,7 @@ Groups PPNT entries.
 Defines spawn points for Link.
 
 
-###Pale
+### Pale
 ***
 ````csharp
 // 0x2C/44 bytes long
@@ -397,7 +397,7 @@ Defines spawn points for Link.
 Main body of environmental lighting.
 
 
-###PPNT
+### PPNT
 ***
 ````csharp
 //0x10/16 bytes long
@@ -409,27 +409,27 @@ Main body of environmental lighting.
 Defines waypoints.
 
 
-###RARO
+### RARO
 ***
 See [AROB](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#arob)
 
 
-###RCAM
+### RCAM
 ***
 See [CAMR](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#camr)
 
 
-###RPAT
+### RPAT
 ***
 See [PATH](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#path)
 
 
-###RPPN
+### RPPN
 ***
 See [PPNT](https://github.com/LordNed/WindEditor/wiki/DZS-and-DZR#ppnt)
 
 
-###RTBL
+### RTBL
 ***
 Entry Offsets
 ````csharp
@@ -456,7 +456,7 @@ Defines what other rooms are loaded while in any given room, and whether time fl
 
 The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of these lists the offset (from the start of the DZS file itself) to an associated RTBL Entry. The RTBL Entry `numRooms` specifies the number of rooms that are to be co-loaded (currently active room included), while `tableOffset` points to an RTBL Table element (from the start of the DZS file). The RTBL Table elements are set up where they are of `numRooms` length. The roomId of the current room is the first byte followed by a byte for the ID of each concurrently loaded room.
 
-###SCLS
+### SCLS
 ***
 ````csharp
 //0xC/12 bytes long
@@ -469,7 +469,7 @@ The RTBL section is composed of `chunkHeader.numEntries` RTBL offsets. Each of t
 Defines the exits in a scene. byte at 0x8 might be two 4 bit values, overworld has lots of values in the 100-105 range which seems awfully high. If split into two chunks, gives you two indexes in more sane ranges (0-10)
 
 
-###SCOB
+### SCOB
 ****
 ````csharp
 //0x24/36 bytes long
@@ -493,7 +493,7 @@ Defines the exits in a scene. byte at 0x8 might be two 4 bit values, overworld h
 Short for SCalable OBject. Deals with objects that require trigger radii or scaling.
 
 
-###SHIP
+### SHIP
 ***
 ````csharp
 //0x10/16 bytes long
@@ -506,7 +506,7 @@ Short for SCalable OBject. Deals with objects that require trigger radii or scal
 ````
 Defines spawn points for the King of Red Lions.
 
-###SOND
+### SOND
 ***
 ````csharp
 //0x1C/28 bytes long
@@ -527,7 +527,7 @@ Defines ambient noises in a scene. SoundID might be relative to the room in some
 execute__8dEnvSe_cF, dPath_GetRoomPath__Fii, dEnvSe_getNearPathPos__FP4cXyzP4CxyzP5dPath, dPath_GetNextRoomPath__FP5dPathi. Seems to find the nearest Path.
 
 
-###STAG
+### STAG
 ***
 ````csharp
 //0x14/20 bytes long
@@ -557,7 +557,7 @@ Bit masks for the field at 0x10:
 0000 0000 1111 1111 0000 0000 0000 0000 - SetSchBit
 0000 0000 0000 0000 1111 1111 1111 1111 - View_Setup
 
-###TGDR
+### TGDR
 ***
 
 This chunk defines the doors in a scene.
@@ -578,9 +578,9 @@ This chunk defines the doors in a scene.
 /*0x23*/ byte Unknown9;
 ````
 
-####Notes
+#### Notes
 
-#####UnlockSwitch:
+##### UnlockSwitch:
 
 This holds the ID for a switch. When that switch is activated, the door will be unlocked.
 
@@ -590,7 +590,7 @@ The mask for this field is:
 0000 1111 1111 0000 0000 0000 0000 0000	(0x0FF00000)
 ````
 
-#####EventNo:
+##### EventNo:
 
 Seems to be the index of an event from the EVNT chunk to play, but it doesn't seem to be used.
 
@@ -600,7 +600,7 @@ The mask for this field is:
 0000 0000 0000 1111 1111 0000 0000 0000	(0x000FF000)
 ````
 
-#####DoorType:
+##### DoorType:
 
 This value is the door type. The types are defined below.
 
@@ -618,7 +618,7 @@ The mask for this field is:
 0000 0000 0000 0000 0000 1111 0000 0000	(0x00000F00)
 ````
 
-#####SwitchID:
+##### SwitchID:
 
 The exact purpose of this field is unknown, but it appears to specify a region of memory that indicates whether the door should be locked or unlocked.
 Hypothetically, this region of memory would be initialized to zero, which indicates a locked door, and is then set to one when the door is unlocked.
@@ -629,7 +629,7 @@ The mask for this field is:
 0000 0000 0000 0000 0000 0000 1111 1111	(0x000000FF)
 ````
 
-#####RoomLoadingParams:
+##### RoomLoadingParams:
 
 This short is a bit field that indicates what room the door leads to and what room Link is leaving. The masks for these values are as follows:
 
@@ -639,19 +639,19 @@ This short is a bit field that indicates what room the door leads to and what ro
 0000 0000 0011 1111	(0x003F)	-	Room that Link is leaving
 ````
 
-#####Arg1:
+##### Arg1:
 
 This appears to specify what model to use for doors in the Earth and Wind Temples, since they don't keep their door models in their Stage.arcs. It's most heavily used in the Wind Temple (kaze) where most have 0x0A/10, while the miniboss door uses 0x0B/11 and the boss door has 0x0C/12. The Earth Temple mostly uses 0xFF/255, but the miniboss door uses 8 and the boss door uses 9.
 
-#####ShipID:
+##### ShipID:
 
 The assumption is that this value indicates the ID of a SHIP entry to load the King of Red Lions at.
 
-#####ScaleX, ScaleY, ScaleZ:
+##### ScaleX, ScaleY, ScaleZ:
 
 SCOB uses these fields to indicate scaling values for objects, but they don't appear to affect the size of the door.
 
-###TRES
+### TRES
 ***
 ````csharp
 //0x20/32 bytes long
@@ -672,7 +672,7 @@ SCOB uses these fields to indicate scaling values for objects, but they don't ap
 
 Defines treasure chests on land.
 
-####chestTypeAndFlagNyb1
+#### chestTypeAndFlagNyb1
 
 The high nybble controls the chest type:
 
@@ -683,13 +683,13 @@ The high nybble controls the chest type:
 
 The low nybble is actually the high nybble of the flag to check for before the chest either spawns or is able to be opened.
 
-####flagNyb2AndUnknown
+#### flagNyb2AndUnknown
 
 The high nybble of this parameter is actually the low nybble of the flag that is checked before the chest will be accessible.
 
 If there is a chestTypeAndFlagNyb1 of 0x2E, and a flagNyb2AndUnknown of 0x30, making for a sequence of 0x2E30, the flag to check is actually 0xE3.
 
-####appearCondition
+#### appearCondition
 
 It seems that only the low nybble of the byte means anything, since the high nybble has been observed to be both 0 and 8, with no unique behavior.
 
@@ -700,13 +700,13 @@ It seems that only the low nybble of the byte means anything, since the high nyb
 > * 04 - Hit chest with light beam
 > * 05 - Trigger switch 3 (Chest appears with swirling wind particles when flag is set)
 
-####FlagID
+#### FlagID
 
 This is the flag to set once the chest has been opened.
 
 The first nybble is the index of a short in memory. The second nybble is the index of the bit within that short to set. If we have a FlagID of 0x3F, for example, bit 0xF/15 in byte 6 will be set. The position of the byte in memory to manipulate can be calculated by multiplying the first nybble by two: 3 * 2 = 6.
 
-###Virt
+### Virt
 ***
 ````csharp
 //0x24/36 bytes long
