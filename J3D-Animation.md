@@ -19,7 +19,7 @@ This header is found at the beginning of all animation files.
 /*0x0C*/ int numChunks; //If numChunks == 2, then there is an SVR3 chunk before the actual data. See below
 ````
 
-####SVR3
+#### SVR3
 Some animation types have a null chunk called SVR3 before the chunk containing the actual data. It consists of the string ``SVR3`` followed by 0x0C/12 null bytes.
 
 Even if there is no SVR3 chunk, there is still a field of 0x10/16 null bytes between the end of the standard header and the data chunks.
