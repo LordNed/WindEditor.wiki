@@ -121,13 +121,18 @@ These object names are for the archives found at *res/Object*. These may not ref
 | Btk | Gohma |
 | bb | Kargaroc |
 | bk | Bokoblin |
+| ebrock | Giant Rocks |
+| ekao | Stone Head |
+| ekskz | Gale statue |
+| eskban | Dragon Roost water rock |
 | kui | Grappling Hook targets, Tower of the Gods Bell |
 | Logo | Nintendo logo, Dolby logo, progressive scan images |
-| title | Japanese title screen resources |
-| title_e | Multi-regional title screen resources |
+| mkdan | Dragon Roost stair
+| Mo1 | Moblin |
+| Rd | Redead |
 | Opening_1 | Legend images/screen layout, part 1 |
 | Opening_2 | Legend images/screen layout, part 2 |
 | Opening_3 | Legend images/screen layout, part 3 |
 | Opening | All legend images/screen layout |
-| Rd | Redead |
-| Mo1 | Moblin |
+| title | Japanese title screen resources |
+| title_e | Multi-regional title screen resources |
